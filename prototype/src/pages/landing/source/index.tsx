@@ -3,20 +3,20 @@ import { Leaf, Sprout } from 'lucide-react';
 import { useSessionStore } from '@/stores/sessionStore';
 
 export default function LandingPage() {
-  const { hasSavedSession, isFinished, candidatePool, startOver } = useSessionStore();
+  const { hasSavedSession, isFinished, candidatePool, startOver, setStep } = useSessionStore();
 
   const handleStart = () => {
     startOver();
-    (window as any).App?.transitionTo('select_fruits');
+    setStep('select_fruits');
   };
 
   const handleResume = () => {
     if (isFinished) {
-      (window as any).App?.transitionTo('card');
+      setStep('card');
     } else if (candidatePool.length > 0) {
-      (window as any).App?.transitionTo('compare');
+      setStep('compare');
     } else {
-      (window as any).App?.transitionTo('select_fruits');
+      setStep('select_fruits');
     }
   };
 
