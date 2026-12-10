@@ -16,7 +16,7 @@ const SITE_URL_PLACEHOLDER = 'https://fruit-atlas-si.vercel.app';
 const isSiteUrlConfigured = () => SITE_URL !== SITE_URL_PLACEHOLDER;
 
 export default function CardPage() {
-  const { winningFruit, getUserPersonalResult, startOver } = useSessionStore();
+  const { winningFruit, getUserPersonalResult, startOver, setStep } = useSessionStore();
 
   const [exporting, setExporting] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -391,8 +391,7 @@ export default function CardPage() {
 
   const handleStartOver = () => {
     startOver();
-    // @ts-ignore - runtime window.App API
-    window.App?.transitionTo('landing');
+    setStep('landing');
   };
 
   return (
