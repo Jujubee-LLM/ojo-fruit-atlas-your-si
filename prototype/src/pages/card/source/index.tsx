@@ -11,7 +11,7 @@ import { BotanicalFruitFrame } from '@/components';
 // with your real domain. This value is used in the share text
 // and in the exported image footer.
 // ─────────────────────────────────────────────────────────────
-const SITE_URL = 'https://your-domain.com'; // ← REPLACE WITH YOUR DEPLOYED DOMAIN
+const SITE_URL = 'https://fruit-atlas-si.vercel.app'; // ← REPLACE WITH YOUR DEPLOYED DOMAIN
 const SITE_URL_PLACEHOLDER = 'https://your-domain.com';
 const isSiteUrlConfigured = () => SITE_URL !== SITE_URL_PLACEHOLDER;
 
