@@ -1,0 +1,114 @@
+{
+  "changed_files": [
+    "prototype/delivery/artifacts/page-plan.json",
+    "prototype/src/pages/card/source/index.tsx",
+    "prototype/src/pages/compare/source/index.tsx",
+    "prototype/src/pages/discover/source/index.tsx",
+    "prototype/src/pages/landing/source/index.tsx",
+    "prototype/src/pages/reveal/source/index.tsx",
+    "prototype/src/pages/select_fruits/source/index.tsx",
+    "prototype/src/pages/card/dist/card.html",
+    "prototype/src/pages/card/dist/card.js",
+    "prototype/src/pages/card/entry.page.tsx",
+    "prototype/src/pages/compare/dist/compare.html",
+    "prototype/src/pages/compare/dist/compare.js",
+    "prototype/src/pages/compare/entry.page.tsx",
+    "prototype/src/pages/discover/dist/discover.html",
+    "prototype/src/pages/discover/dist/discover.js",
+    "prototype/src/pages/discover/entry.page.tsx",
+    "prototype/src/pages/landing/dist/landing.html",
+    "prototype/src/pages/landing/dist/landing.js",
+    "prototype/src/pages/landing/entry.page.tsx",
+    "prototype/src/pages/reveal/dist/reveal.html",
+    "prototype/src/pages/reveal/dist/reveal.js",
+    "prototype/src/pages/reveal/entry.page.tsx",
+    "prototype/src/pages/select_fruits/dist/select_fruits.html",
+    "prototype/src/pages/select_fruits/dist/select_fruits.js",
+    "prototype/src/pages/select_fruits/entry.page.tsx"
+  ],
+  "delivery_plan": {
+    "current_stage": "card",
+    "path": "prototype/delivery/artifacts/page-plan.json"
+  },
+  "delivery_review": {
+    "complete": true,
+    "contract": "compact_v1",
+    "evidence_kind": "source_and_build",
+    "plan_path": "prototype/delivery/artifacts/page-plan.json",
+    "pruned_review": true,
+    "qualified_page_ids": [
+      "landing",
+      "select_fruits",
+      "discover",
+      "compare",
+      "reveal",
+      "card"
+    ]
+  },
+  "delivery_summary": {
+    "delivered": 6,
+    "failed": 0,
+    "planned": 6,
+    "status": "complete"
+  },
+  "mark_ready": {
+    "publish_step_id": "publish_prototype_dist",
+    "route_path": "/card",
+    "stage_id": "card",
+    "status": "passed",
+    "summary": "prototype dist package assembled and validated by mark_prototype_stage_ready"
+  },
+  "page_stages": [
+    {
+      "id": "landing",
+      "page_id": "landing",
+      "path": "/",
+      "status": "online"
+    },
+    {
+      "id": "select_fruits",
+      "page_id": "select_fruits",
+      "path": "/select_fruits",
+      "status": "online"
+    },
+    {
+      "id": "discover",
+      "page_id": "discover",
+      "path": "/discover",
+      "status": "online"
+    },
+    {
+      "id": "compare",
+      "page_id": "compare",
+      "path": "/compare",
+      "status": "online"
+    },
+    {
+      "id": "reveal",
+      "page_id": "reveal",
+      "path": "/reveal",
+      "status": "online"
+    },
+    {
+      "id": "card",
+      "page_id": "card",
+      "path": "/card",
+      "status": "online"
+    }
+  ],
+  "routes": [
+    "/",
+    "/select_fruits",
+    "/discover",
+    "/compare",
+    "/reveal",
+    "/card"
+  ],
+  "stage_verification": {
+    "plan_path": "prototype/delivery/artifacts/page-plan.json",
+    "receipt_path": "prototype/delivery/artifacts/receipt.json",
+    "route_path": "/card",
+    "stage_id": "card",
+    "status": "passed"
+  }
+}

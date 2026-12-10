@@ -1,0 +1,12 @@
+{
+  "components": [
+    {
+      "component_id": "botanical-fruit-frame",
+      "path": "prototype/src/components/BotanicalFruitFrame.tsx",
+      "export": "BotanicalFruitFrame",
+      "ownership": [
+        "Renders a fruit emoji within a styled circular or oval botanical frame with decorative antique brass borders and leaf flourishes"
+      ]
+    }
+  ]
+}

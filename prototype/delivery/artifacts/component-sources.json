@@ -1,0 +1,163 @@
+{
+  "component_manifest_path": "prototype/delivery/artifacts/component-manifest.json",
+  "components": [
+    {
+      "component_id": "botanical-fruit-frame",
+      "export": "BotanicalFruitFrame",
+      "kind": "product",
+      "navigation_targets": [],
+      "path": "prototype/src/components/BotanicalFruitFrame.tsx",
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emoji",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "highlighted",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "shape",
+          "required": false,
+          "type": "\"circle\" | \"oval\" | undefined"
+        },
+        {
+          "name": "showFlourishes",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | undefined"
+        }
+      ],
+      "type": "({ emoji, size, shape, highlighted, showFlourishes, className, ariaLabel, }: BotanicalFruitFrameProps) => import(\"/workspace/prototype/node_modules/.pnpm/@types+react@18.3.29/node_modules/@types/react/jsx-runtime\").JSX.Element",
+      "usage_pages": [
+        "select_fruits",
+        "compare",
+        "reveal",
+        "card"
+      ]
+    }
+  ],
+  "exports": [
+    "BotanicalFruitFrame",
+    "BotanicalFruitFrameProps",
+    "ComparisonChoice",
+    "ComparisonRecord",
+    "Fruit",
+    "FruitCategory",
+    "FruitStats",
+    "PERSONALITY_DISCLAIMER_EN",
+    "PERSONALITY_DISCLAIMER_ZH",
+    "SessionState",
+    "StrategyBreakdown",
+    "UserPersonalResult",
+    "fruitMap",
+    "fruitsData",
+    "useSessionStore"
+  ],
+  "file_count": 6,
+  "files": [
+    {
+      "byte_count": 2597,
+      "component_id": "botanical-fruit-frame",
+      "evidence_source": "build_shared_workspace",
+      "export": "BotanicalFruitFrame",
+      "line_count": 74,
+      "ownership": "generate_shared_component_kit/build_shared",
+      "path": "prototype/src/components/BotanicalFruitFrame.tsx",
+      "read_when": "Before editing this shared component or changing the manifest contract that describes it.",
+      "responsibility": "Implements the public shared component contract for botanical-fruit-frame.",
+      "role": "shared_component_source",
+      "sha256": "352e4caa78713a5115c62ae92a2677b4cdd425aed05dfe46d2e2bfe1e6d03a6d",
+      "source_contract": {
+        "component_id": "botanical-fruit-frame",
+        "component_signature": "export function BotanicalFruitFrame({ emoji, size = 'md', shape = 'circle', highlighted = false, showFlourishes = true, className = '', ariaLabel, }: BotanicalFruitFrameProps)",
+        "export": "BotanicalFruitFrame",
+        "path": "prototype/src/components/BotanicalFruitFrame.tsx",
+        "public_types": [
+          "export interface BotanicalFruitFrameProps { emoji: string; size?: 'sm' | 'md' | 'lg' | 'xl'; shape?: 'circle' | 'oval'; highlighted?: boolean; showFlourishes?: boolean; className?: string; ariaLabel?: string; }"
+        ],
+        "schema": "prototype.shared_component_source_contract.v1",
+        "source_sha256": "352e4caa78713a5115c62ae92a2677b4cdd425aed05dfe46d2e2bfe1e6d03a6d"
+      }
+    },
+    {
+      "byte_count": 117,
+      "evidence_source": "build_shared_workspace",
+      "line_count": 3,
+      "ownership": "generate_shared_component_kit/build_shared",
+      "path": "prototype/src/components/index.ts",
+      "read_when": "Before changing public shared exports or diagnosing @/components import failures.",
+      "responsibility": "Exports every public shared component imported by page workers through @/components.",
+      "role": "shared_barrel",
+      "sha256": "774d26e634b2cf84cc26d8485dd9ed572d7797d08c0d6c2d8d4d18398126aae9"
+    },
+    {
+      "byte_count": 3292,
+      "evidence_source": "build_shared_workspace",
+      "line_count": 125,
+      "ownership": "generate_shared_component_kit/build_shared",
+      "path": "prototype/src/global.css",
+      "read_when": "Before changing shared/global theme variables, resets, or shared style primitives.",
+      "responsibility": "Materializes the locked theme reset, global CSS variables, and shared visual primitives.",
+      "role": "shared_global_css",
+      "sha256": "2b8db07acb47cafd274c27e167f7fcb0b01dc9a7290ae2d3374fc69e5e0798b9"
+    },
+    {
+      "byte_count": 61414,
+      "evidence_source": "build_shared_workspace",
+      "line_count": 1357,
+      "ownership": "generate_shared_component_kit/build_shared",
+      "path": "prototype/src/stores/fruitsData.ts",
+      "read_when": "Before editing this shared-kit support source.",
+      "responsibility": "Implements shared component kit source used by the shared barrel.",
+      "role": "shared_support_source",
+      "sha256": "08747d1e44fead265e56c9d4c41fae843f4fafc4958beaac3ee21820f5564e19"
+    },
+    {
+      "byte_count": 26840,
+      "evidence_source": "build_shared_workspace",
+      "line_count": 724,
+      "ownership": "generate_shared_component_kit/build_shared",
+      "path": "prototype/src/stores/sessionStore.ts",
+      "read_when": "Before editing this shared-kit support source.",
+      "responsibility": "Implements shared component kit source used by the shared barrel.",
+      "role": "shared_support_source",
+      "sha256": "b7ff2d579e6b613e392d150f177bf704a6ff16d45e8cb8dbc6851f693c28607b"
+    },
+    {
+      "byte_count": 398,
+      "evidence_source": "build_shared_workspace",
+      "line_count": 8,
+      "ownership": "generate_shared_component_kit/build_shared",
+      "path": "prototype/src/fonts.css",
+      "read_when": "Before editing this shared-kit support source.",
+      "responsibility": "Implements shared component kit source used by the shared barrel.",
+      "role": "shared_support_source",
+      "sha256": "eece53c7215ecd17f1d4602dbc4f0b8d20acb6b2ec0dcbd3740ff6224553393a"
+    }
+  ],
+  "page_plan_contract": "compact_v1",
+  "schema": "prototype.shared_source_manifest.v1",
+  "shared_kit_entry_path": "prototype/src/components/index.ts",
+  "source": "build_shared",
+  "source_manifest_path": "prototype/delivery/artifacts/component-sources.json",
+  "source_root": "prototype/src/components",
+  "verified_at": "2026-12-10T06:14:31Z",
+  "verified_by": "build_shared"
+}
