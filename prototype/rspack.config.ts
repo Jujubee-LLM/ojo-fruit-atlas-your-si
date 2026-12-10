@@ -378,6 +378,9 @@ initPage(PageComponent);
       },
       {} as Record<string, string>
     );
+// ── Standard SPA entry (for static hosting: Vercel / Netlify / Cloudflare) ──
+const spaEntryPath = path.resolve(__dirname, 'src/index.tsx');
+const spaEntry = fs.existsSync(spaEntryPath) ? { index: spaEntryPath } : {};
 
 const { pageTemplate, legacyStylesheetPatterns } = require('./tools/page-html-template.cjs')(__dirname);
 const htmlPlugins = isSharedBundleBuild
@@ -393,6 +396,17 @@ const htmlPlugins = isSharedBundleBuild
         minify: !isDev,
       });
     });
+const spaHtmlPlugin = fs.existsSync(spaEntryPath)
+  ? [
+      new rspack.HtmlRspackPlugin({
+        template: path.resolve(__dirname, 'index.html'),
+        filename: 'index.html',
+        chunks: ['index'],
+        inject: 'body',
+        minify: !isDev,
+      }),
+    ]
+  : [];
 
 const publicStylesheets = legacyStylesheetPatterns(pageFiles.map((page) => page.name));
 
@@ -600,7 +614,7 @@ export default defineConfig({
     errorDetails: true,
     moduleTrace: true,
   },
-  entry,
+  entry: { ...entry, ...spaEntry },
   output: {
     path: buildOutputPath,
     filename: isDev || isFastBundleBuild ? '[name].js' : '[name].[contenthash].js',
@@ -686,10 +700,11 @@ export default defineConfig({
   },
   plugins: [
     ...htmlPlugins,
+    ...spaHtmlPlugin,
     ...(publicStylesheets.length ? [new rspack.CopyRspackPlugin({ patterns: publicStylesheets })] : []),
     new InlineAssetsPlugin(),
     ...(!isDev && !isSharedBundleBuild && !isFastPageScopedBuild
-      ? [new rspack.optimize.LimitChunkCountPlugin({ maxChunks: pageFiles.length })]
+      ? [new rspack.optimize.LimitChunkCountPlugin({ maxChunks: pageFiles.length + (fs.existsSync(spaEntryPath) ? 1 : 0) })]
       : []),
     new rspack.NormalModuleReplacementPlugin(
       /^react\/jsx-dev-runtime$/,
