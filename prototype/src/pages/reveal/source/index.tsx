@@ -17,6 +17,7 @@ export default function RevealPage() {
   const candidatePool = useSessionStore((state) => state.candidatePool);
   const fruitStats = useSessionStore((state) => state.fruitStats);
   const setSavedStep = useSessionStore((state) => state.setSavedStep);
+  const setStep = useSessionStore((state) => state.setStep);
 
   // Derive the best candidate if winningFruit is not explicitly set in store
   const resolvedWinnerId =
@@ -77,8 +78,7 @@ export default function RevealPage() {
     if (typeof setSavedStep === 'function') {
       setSavedStep('card');
     }
-    // @ts-ignore
-    window.App?.transitionTo('card');
+    setStep('card');
   };
 
   // Botanical Petal & Leaf Burst Animation
