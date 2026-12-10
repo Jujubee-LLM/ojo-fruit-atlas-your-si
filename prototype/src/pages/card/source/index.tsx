@@ -13,7 +13,7 @@ import { BotanicalFruitFrame } from '@/components';
 // ─────────────────────────────────────────────────────────────
 const SITE_URL = 'https://fruit-atlas-si.vercel.app'; // ← REPLACE WITH YOUR DEPLOYED DOMAIN
 const SITE_URL_PLACEHOLDER = 'https://fruit-atlas-si.vercel.app';
-const isSiteUrlConfigured = () => SITE_URL !== SITE_URL_PLACEHOLDER;
+const isSiteUrlConfigured = true;
 
 export default function CardPage() {
   const { winningFruit, getUserPersonalResult, startOver, setStep } = useSessionStore();
