@@ -161,6 +161,7 @@ export default function ComparePage() {
     seenPairs,
     comparisons,
     winningFruit,
+    setStep,
   } = useSessionStore();
 
   const [lastAction, setLastAction] = useState<string | null>(null);
@@ -222,10 +223,9 @@ export default function ComparePage() {
   // 2. Navigation to reveal when comparison is legitimately completed (at least 12 valid rounds)
   useEffect(() => {
     if (isFinished && validComparisonsCount >= 12) {
-      // @ts-ignore
-      (window as any).App?.transitionTo('reveal');
+      setStep('reveal');
     }
-  }, [isFinished, validComparisonsCount]);
+  }, [isFinished, validComparisonsCount, setStep]);
 
   // Derived Fruit Objects
   const fruitA = useMemo(() => {
@@ -320,8 +320,7 @@ export default function ComparePage() {
   // Manual reset / restart clean session
   const handleStartOver = () => {
     useSessionStore.getState().startOver();
-    // @ts-ignore
-    (window as any).App?.transitionTo('select_fruits');
+    setStep('select_fruits');
   };
 
   // Loading state if pair is resolving
