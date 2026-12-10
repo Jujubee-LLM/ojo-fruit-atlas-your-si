@@ -257,13 +257,20 @@ export const useSessionStore = create<SessionState>((set, get) => {
         (f) => !seedCategories.has(f.category)
       );
 
-      // Fallback if pool is under 20: fill with highest serendipity
-      while (pool.size < 20) {
-        const remaining = fruitsData.filter((f) => !pool.has(f.id));
-        if (remaining.length === 0) break;
-        const nextFruit = remaining[Math.floor(Math.random() * remaining.length)];
-        pool.add(nextFruit.id);
-        discoverySources[nextFruit.id] = 'Serendipity';
+      // Deterministic fallback: fill by serendipity score, never randomly
+      if (pool.size < 20) {
+        const remaining = fruitsData
+          .filter((f) => !pool.has(f.id))
+          .map((f) => ({
+            fruit: f,
+            score: f.vibeTags.filter((v) => seedVibes.has(v)).length,
+          }))
+          .sort((a, b) => b.score - a.score || a.fruit.id.localeCompare(b.fruit.id));
+        for (const item of remaining) {
+          if (pool.size >= 20) break;
+          pool.add(item.fruit.id);
+          discoverySources[item.fruit.id] = 'Serendipity';
+        }
       }
 
       const candidateList = Array.from(pool);
@@ -343,6 +350,18 @@ export const useSessionStore = create<SessionState>((set, get) => {
       type ScoredPair = { pair: [string, string]; score: number };
       const availablePairs: ScoredPair[] = [];
 
+      // Count how often the user actually chose each fruit
+      const { comparisons, selectedFruits } = get();
+      const chosenCount: Record<string, number> = {};
+      comparisons.forEach((c) => {
+        if (c.choice === 'A') chosenCount[c.pair[0]] = (chosenCount[c.pair[0]] || 0) + 1;
+        else if (c.choice === 'B') chosenCount[c.pair[1]] = (chosenCount[c.pair[1]] || 0) + 1;
+        else if (c.choice === 'Both') {
+          chosenCount[c.pair[0]] = (chosenCount[c.pair[0]] || 0) + 1;
+          chosenCount[c.pair[1]] = (chosenCount[c.pair[1]] || 0) + 1;
+        }
+      });
+
       for (let i = 0; i < candidatePool.length; i++) {
         for (let j = i + 1; j < candidatePool.length; j++) {
           const idA = candidatePool[i];
@@ -362,14 +381,11 @@ export const useSessionStore = create<SessionState>((set, get) => {
           // 2. Ranking uncertainty
           const uncertaintyBonus = ((statsA.uncertainty + statsB.uncertainty) / 700) * 30;
 
-          // 3. Competitive potential
+          // 3. Competitive potential (no rating-based self-reinforcement)
           let competitiveBonus = 0;
           if (validComparisonsCount >= 6) {
             const ratingDiff = Math.abs(statsA.rating - statsB.rating);
             competitiveBonus = Math.max(0, 30 - ratingDiff / 10);
-            if (statsA.rating > 1050 && statsB.rating > 1050) {
-              competitiveBonus += 25;
-            }
           }
 
           // 4. Consecutive repetition penalty
@@ -378,7 +394,14 @@ export const useSessionStore = create<SessionState>((set, get) => {
             recencyPenalty = -25;
           }
 
-          const score = explorationBonus + uncertaintyBonus + competitiveBonus + recencyPenalty;
+          // 5. User preference signal: seeds and user-chosen fruits get priority
+          let preferenceBonus = 0;
+          const seedA = selectedFruits.includes(idA) ? 1 : 0;
+          const seedB = selectedFruits.includes(idB) ? 1 : 0;
+          preferenceBonus += (seedA + seedB) * 18;
+          preferenceBonus += Math.min(30, ((chosenCount[idA] || 0) + (chosenCount[idB] || 0)) * 10);
+
+          const score = explorationBonus + uncertaintyBonus + competitiveBonus + recencyPenalty + preferenceBonus;
           availablePairs.push({ pair: [idA, idB], score });
         }
       }
@@ -388,7 +411,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
         return;
       }
 
-      availablePairs.sort((a, b) => b.score - a.score + (Math.random() * 4 - 2));
+      availablePairs.sort((a, b) => b.score - a.score);
       const chosen = availablePairs[0].pair;
       const finalPair: [string, string] =
         Math.random() > 0.5 ? [chosen[0], chosen[1]] : [chosen[1], chosen[0]];
@@ -492,10 +515,18 @@ export const useSessionStore = create<SessionState>((set, get) => {
         (a, b) => (fruitStats[b]?.rating || 0) - (fruitStats[a]?.rating || 0)
       );
 
-      const topFruit = sorted[0] || null;
-      const runnerUp = sorted[1] || null;
+      // Champion must be a fruit the user actually chose (win or tie).
+      // Fruits only ever skipped/neither'd cannot win.
+      const eligible = sorted.filter((id) => {
+        const s = fruitStats[id];
+        return s && (s.wins > 0 || s.ties > 0);
+      });
+      const ranking = eligible.length > 0 ? eligible : sorted;
+
+      const topFruit = ranking[0] || null;
+      const runnerUp = ranking[1] || null;
       const gap = topFruit && runnerUp ? (fruitStats[topFruit]?.rating || 0) - (fruitStats[runnerUp]?.rating || 0) : 100;
-      const isProvisional = validComparisonsCount < 16 && gap < 70;
+      const isProvisional = eligible.length === 0 || (validComparisonsCount < 16 && gap < 70);
 
       set({
         isFinished: true,
