@@ -76,6 +76,7 @@ export function Discover() {
   const selectedFruits = useSessionStore((state) => state.selectedFruits);
   const confirmSelection = useSessionStore((state) => state.confirmSelection);
   const setSavedStep = useSessionStore((state) => state.setSavedStep);
+  const setStep = useSessionStore((state) => state.setStep);
   const getDiscoveryBreakdown = useSessionStore((state) => state.getDiscoveryBreakdown);
 
   // Fallback candidate pool initialization if entered directly without seed
@@ -115,9 +116,7 @@ export function Discover() {
   }, [currentIndex]);
 
   const handleNavigateToCompare = () => {
-    if (typeof window !== 'undefined' && (window as any).App) {
-      (window as any).App.transitionTo('compare');
-    }
+    setStep('compare');
   };
 
   const breakdowns = useMemo(() => {
