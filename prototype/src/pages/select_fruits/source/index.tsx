@@ -12,6 +12,7 @@ export default function SelectFruitsPage() {
   const toggleFruit = useSessionStore(state => state.toggleFruit);
   const confirmSelection = useSessionStore(state => state.confirmSelection);
   const startOver = useSessionStore(state => state.startOver);
+  const setStep = useSessionStore(state => state.setStep);
   const isFinished = useSessionStore(state => state.isFinished);
   const validComparisonsCount = useSessionStore(state => state.validComparisonsCount);
 
@@ -43,16 +44,12 @@ export default function SelectFruitsPage() {
   const handleConfirm = () => {
     if (selectedFruits.length === 4) {
       confirmSelection();
-      if (typeof window !== 'undefined' && (window as any).App) {
-        (window as any).App.transitionTo('discover');
-      }
+      setStep('discover');
     }
   };
 
   const handleBack = () => {
-    if (typeof window !== 'undefined' && (window as any).App) {
-      (window as any).App.transitionTo('landing');
-    }
+    setStep('landing');
   };
 
   const selectedFruitObjects = selectedFruits
