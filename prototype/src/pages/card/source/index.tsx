@@ -11,9 +11,7 @@ import { BotanicalFruitFrame } from '@/components';
 // with your real domain. This value is used in the share text
 // and in the exported image footer.
 // ─────────────────────────────────────────────────────────────
-const SITE_URL = 'https://fruit-atlas-si.vercel.app'; // ← REPLACE WITH YOUR DEPLOYED DOMAIN
-const SITE_URL_PLACEHOLDER = 'https://fruit-atlas-si.vercel.app';
-const isSiteUrlConfigured = true;
+const SITE_URL = 'https://fruit-atlas-si.vercel.app'; 
 
 export default function CardPage() {
   const { winningFruit, getUserPersonalResult, startOver, setStep } = useSessionStore();
@@ -306,7 +304,7 @@ export default function CardPage() {
         // Site Link Footer
         ctx.font = '15px "EB Garamond", "PingFang SC", serif';
         ctx.fillStyle = accentSecondary;
-        ctx.fillText(`${isSiteUrlConfigured() ? SITE_URL : 'your-domain.com'}  ·  寻找你的本命水果`, canvas.width / 2, canvas.height - 108);
+        ctx.fillText('FRUIT ATLAS · 寻找你的本命水果', canvas.width / 2, canvas.height - 108);
 
         // Disclaimer Footnote
         ctx.font = '13px "EB Garamond", "PingFang SC", serif';
@@ -339,17 +337,15 @@ export default function CardPage() {
     setStatus(null);
     setManualShareText(null);
 
-    const siteLink = isSiteUrlConfigured() ? SITE_URL : window.location.href;
-
     // PART 1: personal result
     const part1 = `【我的本命水果 · ${fruit.name} ${fruit.nameZh}】\n${fruit.personalityTitleZh} · ${fruit.personalityTitleEn}\n“${fruit.personalityTaglineEn}”\n${result.matchRationaleZh}`;
 
     // PART 2: invitation + site link
-    const part2 = `— — —\n想知道你的本命水果是哪一颗吗？\n来 FRUIT ATLAS 寻找你的本命水果 → ${siteLink}`;
+    const part2 = `— — —\n想知道你的本命水果是哪一颗吗？\n来 FRUIT ATLAS 寻找你的本命水果 → ${SITE_URL}`;
 
     const shareText = `${part1}\n\n${part2}`;
     const shareTitle = `我的本命水果是 ${fruit.name}（${fruit.nameZh}）· FRUIT ATLAS`;
-    const shareData = { title: shareTitle, text: shareText, url: siteLink };
+    const shareData = { title: shareTitle, text: shareText, url: SITE_URL };
 
     // 1. Native share: only when navigator.canShare is supported and accepts shareData
     if (
@@ -600,16 +596,6 @@ export default function CardPage() {
 
         {/* Action Controls */}
         <div className="flex flex-col w-full gap-[var(--spacing-snug)] pt-2">
-          {/* Configuration Notice */}
-          {!isSiteUrlConfigured() && (
-            <div className="flex items-start gap-2 p-3 rounded-sm border border-[var(--border-color)]/40 bg-[var(--background-surface)] text-[var(--accent-secondary)] text-xs sm:text-sm font-[family-name:var(--font-family-caption)]">
-              <Compass className="w-4 h-4 shrink-0 mt-0.5" />
-              <span className="leading-relaxed">
-                站点链接待配置 · Site link not configured — 部署后请在 card 页面顶部将 SITE_URL 替换为你的真实域名，分享内容会自动带上该链接。
-              </span>
-            </div>
-          )}
-
           {/* Inline Status Message */}
           {status && (
             <div
