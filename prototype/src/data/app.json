@@ -1,6 +1,11 @@
 {
   "entryPage": "landing",
   "pages": [
-    "landing"
+    "landing",
+    "select_fruits",
+    "discover",
+    "compare",
+    "reveal",
+    "card"
   ]
 }
