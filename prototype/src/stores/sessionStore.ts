@@ -48,6 +48,7 @@ export interface UserPersonalResult {
 export interface SessionState {
   hasSavedSession: boolean;
   savedStep: 'landing' | 'select_fruits' | 'discover' | 'compare' | 'reveal' | 'card';
+  setStep: (step: SessionState['savedStep']) => void;
   selectedFruits: string[]; // exactly 4 fruit IDs
   candidatePool: string[]; // 20 fruit IDs (4 seed + 16 discovered)
   discoverySources: Record<string, string>; // fruitId -> discovery strategy
@@ -161,6 +162,11 @@ export const useSessionStore = create<SessionState>((set, get) => {
     },
 
     setSavedStep: (step) => {
+      set({ savedStep: step });
+      savePersistedState(get());
+    },
+
+    setStep: (step) => {
       set({ savedStep: step });
       savePersistedState(get());
     },
