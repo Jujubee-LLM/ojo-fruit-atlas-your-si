@@ -12,7 +12,7 @@ import { BotanicalFruitFrame } from '@/components';
 // and in the exported image footer.
 // ─────────────────────────────────────────────────────────────
 const SITE_URL = 'https://fruit-atlas-si.vercel.app'; // ← REPLACE WITH YOUR DEPLOYED DOMAIN
-const SITE_URL_PLACEHOLDER = 'https://your-domain.com';
+const SITE_URL_PLACEHOLDER = 'https://fruit-atlas-si.vercel.app';
 const isSiteUrlConfigured = () => SITE_URL !== SITE_URL_PLACEHOLDER;
 
 export default function CardPage() {
