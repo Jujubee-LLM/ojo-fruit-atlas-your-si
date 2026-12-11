@@ -3,6 +3,7 @@ import { Search, ArrowLeft, Check, Sparkles, X, Leaf } from 'lucide-react';
 import { fruitsData, FruitCategory, Fruit } from '@/stores/fruitsData';
 import { useSessionStore } from '@/stores/sessionStore';
 import { BotanicalFruitFrame } from '@/components';
+import { useRef }
 
 export default function SelectFruitsPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -17,7 +18,10 @@ export default function SelectFruitsPage() {
   const validComparisonsCount = useSessionStore(state => state.validComparisonsCount);
 
   // Clear stale session if the user arrives here after already playing or finishing a run
+  const hasInitialized = useRef(false);
   useEffect(() => {
+    if (hasInitialized.current) return;
+    hasInitialized.current = true;
     if (isFinished || validComparisonsCount > 0) {
       startOver();
     }
