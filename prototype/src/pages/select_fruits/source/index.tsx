@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Search, ArrowLeft, Check, Sparkles, X, Leaf } from 'lucide-react';
 import { fruitsData, FruitCategory, Fruit } from '@/stores/fruitsData';
 import { useSessionStore } from '@/stores/sessionStore';
 import { BotanicalFruitFrame } from '@/components';
-import { useRef }
 
 export default function SelectFruitsPage() {
   const [searchQuery, setSearchQuery] = useState('');
