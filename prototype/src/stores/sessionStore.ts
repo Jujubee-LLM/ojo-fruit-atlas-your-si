@@ -138,7 +138,11 @@ export const useSessionStore = create<SessionState>((set, get) => {
   const persisted = loadPersistedState();
 
   const initialState: SessionState = {
-    hasSavedSession: Boolean(persisted?.hasSavedSession && persisted.selectedFruits?.length === 4),
+    hasSavedSession: Boolean(
+      persisted?.hasSavedSession &&
+      persisted.selectedFruits?.length === 4 &&
+      persisted.candidatePool?.length >= 2
+    ),
     savedStep: persisted?.savedStep || 'landing',
     selectedFruits: persisted?.selectedFruits || [],
     candidatePool: persisted?.candidatePool || [],
@@ -246,7 +250,10 @@ export const useSessionStore = create<SessionState>((set, get) => {
 
       // 4. Visual Strategy (10% -> 2 fruits)
       pickCandidates('Visual Harmony', 2, (f) => {
-        return seedColors.has(f.color) ? 2 : 1;
+        let score = 0;
+        if (seedColors.has(f.color)) score += 3;
+        score += f.vibeTags.filter((v) => seedVibes.has(v)).length;
+        return score;
       });
 
       // 5. Season & Context Strategy (10% -> 2 fruits)
@@ -335,26 +342,48 @@ export const useSessionStore = create<SessionState>((set, get) => {
 
       if (candidatePool.length < 2) return;
 
+      // Stopping Condition 0: Absolute total-round ceiling.
+      // Skip does not increment validComparisonsCount, so without this a user
+      // who skips repeatedly could loop far past the intended length.
+      const totalRounds = get().comparisons.length;
+      if (totalRounds >= 36) {
+        get().finishGame();
+        return;
+      }
+      
       // Stopping Condition 1: Absolute ceiling of 24 valid comparisons
       if (validComparisonsCount >= 24) {
         get().finishGame();
         return;
       }
 
-      // Stopping Condition 2: Min 12, typically 12-20 valid comparisons with clear decisive winner
+      // Stopping Condition 2: Min 12, typically 12-20 valid comparisons.
+      // Uses confidence intervals instead of a fixed rating gap, because the
+      // Elo K-factor (up to 48) can open 40+ points in a single match — a fixed
+      // 80-point threshold would stop too early on thin evidence.
       if (validComparisonsCount >= 12) {
         const sorted = [...candidatePool].sort(
           (a, b) => (fruitStats[b]?.rating || 0) - (fruitStats[a]?.rating || 0)
         );
         const leader = sorted[0];
         const runnerUp = sorted[1];
-        const diff = (fruitStats[leader]?.rating || 0) - (fruitStats[runnerUp]?.rating || 0);
-        const leaderGames = fruitStats[leader]?.comparisons || 0;
+        const leaderStats = fruitStats[leader];
+        const runnerUpStats = fruitStats[runnerUp];
 
-        // Decisive win: separation > 80 rating points and leader has played at least 3 matches
-        if (validComparisonsCount >= 20 || (diff >= 80 && leaderGames >= 3 && validComparisonsCount >= 14)) {
-          get().finishGame();
-          return;
+        if (leaderStats && runnerUpStats) {
+          const diff = leaderStats.rating - runnerUpStats.rating;
+          const leaderGames = leaderStats.comparisons || 0;
+          // Standard error approximated as uncertainty / 2
+          const combinedSe = (leaderStats.uncertainty + runnerUpStats.uncertainty) / 4;
+
+          // Statistically separable: gap exceeds combined standard error,
+          // leader has played enough matches, and we are past the minimum.
+          const isSeparable = diff > combinedSe && leaderGames >= 3;
+
+          if (validComparisonsCount >= 20 || (isSeparable && validComparisonsCount >= 14)) {
+            get().finishGame();
+            return;
+          }
         }
       }
 
@@ -423,8 +452,13 @@ export const useSessionStore = create<SessionState>((set, get) => {
 
       availablePairs.sort((a, b) => b.score - a.score);
       const chosen = availablePairs[0].pair;
+      // Deterministic ordering: higher-rated fruit on the left, id as tiebreak
+      const ratingA = fruitStats[chosen[0]]?.rating ?? 1000;
+      const ratingB = fruitStats[chosen[1]]?.rating ?? 1000;
       const finalPair: [string, string] =
-        Math.random() > 0.5 ? [chosen[0], chosen[1]] : [chosen[1], chosen[0]];
+        ratingA > ratingB || (ratingA === ratingB && chosen[0] < chosen[1])
+          ? [chosen[0], chosen[1]]
+          : [chosen[1], chosen[0]];
 
       set({ currentPair: finalPair, savedStep: 'compare' });
       savePersistedState(get());
@@ -484,11 +518,17 @@ export const useSessionStore = create<SessionState>((set, get) => {
           statsB.rating = Math.round(statsB.rating + kB * (0.5 - expectedB));
           statsA.uncertainty = Math.max(50, Math.round(statsA.uncertainty * 0.88));
           statsB.uncertainty = Math.max(50, Math.round(statsB.uncertainty * 0.88));
-        } else if (choice === 'Neither') {
+         } else if (choice === 'Neither') {
           statsA.neitherCount += 1;
           statsB.neitherCount += 1;
-          statsA.rating = Math.max(600, statsA.rating - 25);
-          statsB.rating = Math.max(600, statsB.rating - 25);
+          // Model "Neither" as both fruits losing to a virtual neutral baseline.
+          // This keeps the penalty proportional to each fruit's current rating
+          // and still creates no relative ranking between A and B.
+          const VIRTUAL_BASELINE = 1200;
+          const expectedAvsBaseline = 1 / (1 + Math.pow(10, (VIRTUAL_BASELINE - statsA.rating) / 400));
+          const expectedBvsBaseline = 1 / (1 + Math.pow(10, (VIRTUAL_BASELINE - statsB.rating) / 400));
+          statsA.rating = Math.round(statsA.rating + kA * (0 - expectedAvsBaseline));
+          statsB.rating = Math.round(statsB.rating + kB * (0 - expectedBvsBaseline));
           statsA.uncertainty = Math.max(50, Math.round(statsA.uncertainty * 0.92));
           statsB.uncertainty = Math.max(50, Math.round(statsB.uncertainty * 0.92));
         }
@@ -536,7 +576,15 @@ export const useSessionStore = create<SessionState>((set, get) => {
       const topFruit = ranking[0] || null;
       const runnerUp = ranking[1] || null;
       const gap = topFruit && runnerUp ? (fruitStats[topFruit]?.rating || 0) - (fruitStats[runnerUp]?.rating || 0) : 100;
-      const isProvisional = eligible.length === 0 || (validComparisonsCount < 16 && gap < 70);
+      const topStats = topFruit ? fruitStats[topFruit] : null;
+      const runnerStats = runnerUp ? fruitStats[runnerUp] : null;
+      const combinedSe = topStats && runnerStats
+        ? (topStats.uncertainty + runnerStats.uncertainty) / 4
+        : 0;
+      const isProvisional =
+        eligible.length === 0 ||
+        validComparisonsCount < 14 ||
+        gap <= combinedSe;
 
       set({
         isFinished: true,
@@ -636,8 +684,15 @@ export const useSessionStore = create<SessionState>((set, get) => {
         (a, b) => (fruitStats[b]?.rating || 0) - (fruitStats[a]?.rating || 0)
       );
 
-      const winnerId = winningFruit || sorted[0];
-      if (!winnerId || !fruitMap[winnerId]) return null;
+      // Mirror finishGame's eligibility rule so the card never shows a fruit
+      // the user never actually chose.
+      const eligible = sorted.filter((id) => {
+        const s = fruitStats[id];
+        return s && (s.wins > 0 || s.ties > 0);
+      });
+      const ranking = eligible.length > 0 ? eligible : sorted;
+
+      const winnerId = winningFruit || ranking[0];
 
       const champion = fruitMap[winnerId];
       const stats = fruitStats[winnerId] || {
@@ -653,7 +708,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
         discoverySource: discoverySources[winnerId] || 'Initial Selection',
       };
 
-      const runnerUpId = sorted.find((id) => id !== winnerId);
+      const runnerUpId = ranking.find((id) => id !== winnerId);
       const runnerUpFruit = runnerUpId ? fruitMap[runnerUpId] : null;
       const runnerUp = runnerUpFruit
         ? {
