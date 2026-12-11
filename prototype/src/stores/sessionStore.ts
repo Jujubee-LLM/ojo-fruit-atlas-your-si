@@ -400,7 +400,9 @@ export const useSessionStore = create<SessionState>((set, get) => {
           }
         }
       }
-
+      
+      const { comparisons, selectedFruits } = get();
+      
       // Seed coverage guarantee: in the first 8 rounds, any seed fruit that
       // has not yet appeared gets priority. This ensures the user's own
       // selections are always actually tested, regardless of scoring.
@@ -452,7 +454,6 @@ export const useSessionStore = create<SessionState>((set, get) => {
       const availablePairs: ScoredPair[] = [];
 
       // Count how often the user actually chose each fruit
-      const { comparisons, selectedFruits } = get();
       const chosenCount: Record<string, number> = {};
       comparisons.forEach((c) => {
         if (c.choice === 'A') chosenCount[c.pair[0]] = (chosenCount[c.pair[0]] || 0) + 1;
