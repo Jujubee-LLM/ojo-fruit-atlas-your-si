@@ -187,7 +187,7 @@ export default function ComparePage() {
     }
 
     // Verify selected 4 seeds
-    let seeds = store.selectedFruits;
+    let seeds = useSessionStore.getState().selectedFruits;
     if (!seeds || seeds.length !== 4) {
       try {
         const raw = window.localStorage.getItem('fruit-atlas-session');
@@ -203,18 +203,23 @@ export default function ComparePage() {
       }
     }
 
-    // If still empty (e.g. direct URL entry), pick 4 diverse fruit anchors across families
+    // Only use fallback seeds when there is genuinely no selection at all
     if (!seeds || seeds.length !== 4) {
       seeds = ['mango', 'strawberry', 'lemon', 'peach'];
       useSessionStore.setState({ selectedFruits: seeds });
     }
 
     // Ensure candidatePool exists and includes the chosen seeds
-    const needsPool = !store.candidatePool || store.candidatePool.length < 2 || !seeds.every(s => store.candidatePool.includes(s));
-    if (needsPool) {
-      store.confirmSelection();
-    } else if (!store.currentPair) {
-      store.nextRound();
+    const live = useSessionStore.getState();
+    const poolHasSeeds =
+      live.candidatePool &&
+      live.candidatePool.length >= 2 &&
+      seeds.every((s) => live.candidatePool.includes(s));
+
+    if (!poolHasSeeds) {
+      live.confirmSelection();
+    } else if (!live.currentPair) {
+      live.nextRound();
     }
 
     setIsInitialized(true);
