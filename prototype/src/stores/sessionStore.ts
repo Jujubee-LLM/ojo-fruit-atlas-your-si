@@ -230,8 +230,8 @@ export const useSessionStore = create<SessionState>((set, get) => {
         }
       };
 
-      // 1. Similarity Strategy (25% -> 4 fruits)
-      pickCandidates('Similarity', 4, (f) => {
+      // 1. Similarity Strategy (25% -> 5 fruits)
+      pickCandidates('Similarity', 5, (f) => {
         let score = 0;
         if (seedCategories.has(f.category)) score += 3;
         if (f.relatedFruitIds.some((r) => selectedFruits.includes(r))) score += 2;
@@ -264,31 +264,43 @@ export const useSessionStore = create<SessionState>((set, get) => {
         return score;
       });
 
-      // 6. Serendipity Strategy (20% -> 2 fruits)
+      // 6. Serendipity Strategy (10% -> 1 fruit)
+      // Narrowed: prefer a different category that still shares a flavor or
+      // texture trait, instead of excluding the seed category entirely.
       pickCandidates(
         'Serendipity',
-        2,
+        1,
         (f) => {
           let score = 1;
           score += f.vibeTags.filter((v) => seedVibes.has(v)).length;
+          score += f.flavorTags.filter((t) => seedFlavors.has(t)).length * 2;
           return score;
         },
-        (f) => !seedCategories.has(f.category)
+        (f) =>
+          !seedCategories.has(f.category) &&
+          (f.flavorTags.some((t) => seedFlavors.has(t)) ||
+            f.textureTags.some((t) => seedTextures.has(t)))
       );
 
-      // Deterministic fallback: fill by serendipity score, never randomly
+      // Deterministic fallback: fill by multi-dimensional similarity to the
+      // user's seeds, never randomly. Category match weighs most, then flavor,
+      // then texture, then vibe.
       if (pool.size < 20) {
         const remaining = fruitsData
           .filter((f) => !pool.has(f.id))
           .map((f) => ({
             fruit: f,
-            score: f.vibeTags.filter((v) => seedVibes.has(v)).length,
+            score:
+              (seedCategories.has(f.category) ? 3 : 0) +
+              f.flavorTags.filter((t) => seedFlavors.has(t)).length * 2 +
+              f.textureTags.filter((t) => seedTextures.has(t)).length +
+              f.vibeTags.filter((v) => seedVibes.has(v)).length,
           }))
           .sort((a, b) => b.score - a.score || a.fruit.id.localeCompare(b.fruit.id));
         for (const item of remaining) {
           if (pool.size >= 20) break;
           pool.add(item.fruit.id);
-          discoverySources[item.fruit.id] = 'Serendipity';
+          discoverySources[item.fruit.id] = 'Similarity';
         }
       }
 
@@ -387,6 +399,39 @@ export const useSessionStore = create<SessionState>((set, get) => {
         }
       }
 
+      // Seed coverage guarantee: in the first 8 rounds, any seed fruit that
+      // has not yet appeared gets priority. This ensures the user's own
+      // selections are always actually tested, regardless of scoring.
+      const seedCoveragePair = (() => {
+        if (validComparisonsCount >= 8) return null;
+        const uncovered = selectedFruits.filter(
+          (id) => (fruitStats[id]?.comparisons || 0) === 0
+        );
+        if (uncovered.length === 0) return null;
+        const seedId = uncovered[0];
+        // Pair it with the highest-uncertainty partner not yet compared
+        const partners = candidatePool
+          .filter((id) => id !== seedId)
+          .filter((id) => !seenPairs.includes([seedId, id].sort().join('::')))
+          .sort(
+            (a, b) =>
+              (fruitStats[b]?.uncertainty || 0) - (fruitStats[a]?.uncertainty || 0)
+          );
+        if (partners.length === 0) return null;
+        return [seedId, partners[0]] as [string, string];
+      })();
+
+      if (seedCoveragePair) {
+        const [sa, sb] = seedCoveragePair;
+        const ra = fruitStats[sa]?.rating ?? 1000;
+        const rb = fruitStats[sb]?.rating ?? 1000;
+        const ordered: [string, string] =
+          ra > rb || (ra === rb && sa < sb) ? [sa, sb] : [sb, sa];
+        set({ currentPair: ordered, savedStep: 'compare' });
+        savePersistedState(get());
+        return;
+      }
+      
       // Adaptive Pair Selection:
       type ScoredPair = { pair: [string, string]; score: number };
       const availablePairs: ScoredPair[] = [];
@@ -436,8 +481,8 @@ export const useSessionStore = create<SessionState>((set, get) => {
           let preferenceBonus = 0;
           const seedA = selectedFruits.includes(idA) ? 1 : 0;
           const seedB = selectedFruits.includes(idB) ? 1 : 0;
-          const decay = Math.max(0, 1 - validComparisonsCount / 16);
-          preferenceBonus += (seedA + seedB) * 12 * decay;
+          const decay = Math.max(0, 1 - validComparisonsCount / 24);
+          preferenceBonus += (seedA + seedB) * 16 * decay;
           preferenceBonus += Math.min(20, ((chosenCount[idA] || 0) + (chosenCount[idB] || 0)) * 6) * decay;
 
           const score = explorationBonus + uncertaintyBonus + competitiveBonus + recencyPenalty + preferenceBonus;
@@ -632,12 +677,12 @@ export const useSessionStore = create<SessionState>((set, get) => {
       const { candidatePool, discoverySources } = get();
       const strategies: Array<{ name: string; weight: string }> = [
         { name: 'Initial Selection', weight: 'Seed' },
-        { name: 'Similarity', weight: '25%' },
+        { name: 'Similarity', weight: '30%' },
         { name: 'Flavor Profile', weight: '20%' },
         { name: 'Texture Affinity', weight: '15%' },
         { name: 'Visual Harmony', weight: '10%' },
         { name: 'Seasonal Context', weight: '10%' },
-        { name: 'Serendipity', weight: '20%' },
+        { name: 'Serendipity', weight: '5%' },
       ];
 
       return strategies.map(({ name, weight }) => {
