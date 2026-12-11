@@ -79,6 +79,7 @@ export interface SessionState {
 }
 
 const STORAGE_KEY = 'fruit-atlas-session';
+const SCHEMA_VERSION = 1;
 
 const loadPersistedState = (): Partial<SessionState> | null => {
   if (typeof window === 'undefined') return null;
@@ -86,9 +87,13 @@ const loadPersistedState = (): Partial<SessionState> | null => {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
-    if (data && typeof data === 'object') {
-      return data;
+    if (!data || typeof data !== 'object') return null;
+    // Discard saves from an incompatible schema instead of producing NaN
+    if (data.schemaVersion !== SCHEMA_VERSION) {
+      window.localStorage.removeItem(STORAGE_KEY);
+      return null;
     }
+    return data;
   } catch (err) {
     console.warn('Failed to parse fruit-atlas-session from localStorage:', err);
   }
@@ -99,6 +104,7 @@ const savePersistedState = (state: SessionState) => {
   if (typeof window === 'undefined') return;
   try {
     const payload = {
+      schemaVersion: SCHEMA_VERSION,
       hasSavedSession: state.hasSavedSession,
       savedStep: state.savedStep,
       selectedFruits: state.selectedFruits,
@@ -362,10 +368,6 @@ export const useSessionStore = create<SessionState>((set, get) => {
       comparisons.forEach((c) => {
         if (c.choice === 'A') chosenCount[c.pair[0]] = (chosenCount[c.pair[0]] || 0) + 1;
         else if (c.choice === 'B') chosenCount[c.pair[1]] = (chosenCount[c.pair[1]] || 0) + 1;
-        else if (c.choice === 'Both') {
-          chosenCount[c.pair[0]] = (chosenCount[c.pair[0]] || 0) + 1;
-          chosenCount[c.pair[1]] = (chosenCount[c.pair[1]] || 0) + 1;
-        }
       });
 
       for (let i = 0; i < candidatePool.length; i++) {
@@ -400,12 +402,14 @@ export const useSessionStore = create<SessionState>((set, get) => {
             recencyPenalty = -25;
           }
 
-          // 5. User preference signal: seeds and user-chosen fruits get priority
+          // 5. User preference signal: decays over rounds so late-stage
+          //    selection is driven by uncertainty, not by past choices.
           let preferenceBonus = 0;
           const seedA = selectedFruits.includes(idA) ? 1 : 0;
           const seedB = selectedFruits.includes(idB) ? 1 : 0;
-          preferenceBonus += (seedA + seedB) * 18;
-          preferenceBonus += Math.min(30, ((chosenCount[idA] || 0) + (chosenCount[idB] || 0)) * 10);
+          const decay = Math.max(0, 1 - validComparisonsCount / 16);
+          preferenceBonus += (seedA + seedB) * 12 * decay;
+          preferenceBonus += Math.min(20, ((chosenCount[idA] || 0) + (chosenCount[idB] || 0)) * 6) * decay;
 
           const score = explorationBonus + uncertaintyBonus + competitiveBonus + recencyPenalty + preferenceBonus;
           availablePairs.push({ pair: [idA, idB], score });
