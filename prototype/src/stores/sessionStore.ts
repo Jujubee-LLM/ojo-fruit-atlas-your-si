@@ -141,7 +141,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
     hasSavedSession: Boolean(
       persisted?.hasSavedSession &&
       persisted.selectedFruits?.length === 4 &&
-      persisted.candidatePool?.length >= 2
+      (persisted.candidatePool?.length ?? 0) >= 2
     ),
     savedStep: persisted?.savedStep || 'landing',
     selectedFruits: persisted?.selectedFruits || [],
