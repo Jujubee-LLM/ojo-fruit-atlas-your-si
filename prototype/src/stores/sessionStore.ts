@@ -326,6 +326,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
       });
 
       const nextState: Partial<SessionState> = {
+        selectedFruits,
         candidatePool: candidateList,
         discoverySources,
         fruitStats: initialStats,
@@ -408,7 +409,12 @@ export const useSessionStore = create<SessionState>((set, get) => {
       // selections are always actually tested, regardless of scoring.
       const seedCoveragePair = (() => {
         if (validComparisonsCount >= 8) return null;
-        const uncovered = selectedFruits.filter(
+        // Fall back to the first 4 pool entries if selectedFruits is missing,
+        // because confirmSelection always seeds the pool with them first.
+        const seeds = selectedFruits.length === 4
+          ? selectedFruits
+          : candidatePool.slice(0, 4);
+        const uncovered = seeds.filter(
           (id) => (fruitStats[id]?.comparisons || 0) === 0
         );
         if (uncovered.length === 0) return null;
@@ -417,9 +423,9 @@ export const useSessionStore = create<SessionState>((set, get) => {
         // shared flavor, then shared texture. Uncertainty is useless here
         // because all candidates start at an identical 350.
         const seedFruit = fruitMap[seedId];
-        const seedCats = new Set(selectedFruits.map((id) => fruitMap[id]?.category).filter(Boolean));
-        const seedFlav = new Set(selectedFruits.flatMap((id) => fruitMap[id]?.flavorTags || []));
-        const seedTex = new Set(selectedFruits.flatMap((id) => fruitMap[id]?.textureTags || []));
+        const seedCats = new Set(seeds.map((id) => fruitMap[id]?.category).filter(Boolean));
+        const seedFlav = new Set(seeds.flatMap((id) => fruitMap[id]?.flavorTags || []));
+        const seedTex = new Set(seeds.flatMap((id) => fruitMap[id]?.textureTags || []));
 
         const partners = candidatePool
           .filter((id) => id !== seedId)
