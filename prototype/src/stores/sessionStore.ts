@@ -244,8 +244,10 @@ export const useSessionStore = create<SessionState>((set, get) => {
       });
 
       // 3. Texture Strategy (15% -> 3 fruits)
+      // Require at least 2 shared texture tags, not just 1.
       pickCandidates('Texture Affinity', 3, (f) => {
-        return f.textureTags.filter((t) => seedTextures.has(t)).length;
+        const shared = f.textureTags.filter((t) => seedTextures.has(t)).length;
+        return shared >= 2 ? shared : 0;
       });
 
       // 4. Visual Strategy (10% -> 2 fruits)
@@ -257,11 +259,11 @@ export const useSessionStore = create<SessionState>((set, get) => {
       });
 
       // 5. Season & Context Strategy (10% -> 2 fruits)
+      // Require a shared season AND a shared context tag.
       pickCandidates('Seasonal Context', 2, (f) => {
-        let score = 0;
-        if (seedSeasons.has(f.season)) score += 1;
-        score += f.contextTags.filter((c) => seedContexts.has(c)).length;
-        return score;
+        const seasonMatch = seedSeasons.has(f.season) ? 1 : 0;
+        const contextMatch = f.contextTags.filter((c) => seedContexts.has(c)).length;
+        return seasonMatch + contextMatch >= 2 ? seasonMatch + contextMatch : 0;
       });
 
       // 6. Serendipity Strategy (10% -> 1 fruit)
@@ -409,14 +411,27 @@ export const useSessionStore = create<SessionState>((set, get) => {
         );
         if (uncovered.length === 0) return null;
         const seedId = uncovered[0];
-        // Pair it with the highest-uncertainty partner not yet compared
+        // Pair with the most relevant partner: prefer same category, then
+        // shared flavor, then shared texture. Uncertainty is useless here
+        // because all candidates start at an identical 350.
+        const seedFruit = fruitMap[seedId];
+        const seedCats = new Set(selectedFruits.map((id) => fruitMap[id]?.category).filter(Boolean));
+        const seedFlav = new Set(selectedFruits.flatMap((id) => fruitMap[id]?.flavorTags || []));
+        const seedTex = new Set(selectedFruits.flatMap((id) => fruitMap[id]?.textureTags || []));
+
         const partners = candidatePool
           .filter((id) => id !== seedId)
           .filter((id) => !seenPairs.includes([seedId, id].sort().join('::')))
-          .sort(
-            (a, b) =>
-              (fruitStats[b]?.uncertainty || 0) - (fruitStats[a]?.uncertainty || 0)
-          );
+          .map((id) => {
+            const f = fruitMap[id];
+            let relevance = 0;
+            if (f && seedCats.has(f.category)) relevance += 3;
+            if (f) relevance += f.flavorTags.filter((t) => seedFlav.has(t)).length * 2;
+            if (f) relevance += f.textureTags.filter((t) => seedTex.has(t)).length;
+            return { id, relevance };
+          })
+          .sort((a, b) => b.relevance - a.relevance || a.id.localeCompare(b.id))
+          .map((item) => item.id);
         if (partners.length === 0) return null;
         return [seedId, partners[0]] as [string, string];
       })();
