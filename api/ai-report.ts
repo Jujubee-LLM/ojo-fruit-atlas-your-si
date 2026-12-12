@@ -1,9 +1,5 @@
 import { createHash } from 'node:crypto';
-import rawReportData from './_data/zhihu-report-data.json';
-
-const reportData: any = (rawReportData as any)?.fruits
-  ? rawReportData
-  : (rawReportData as any)?.default ?? rawReportData;
+import reportData from './_data/zhihu-report-data';
 
 type Choice = 'A' | 'B' | 'Both' | 'Neither' | 'Skip';
 
