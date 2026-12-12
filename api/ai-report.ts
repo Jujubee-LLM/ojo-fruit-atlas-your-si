@@ -1,5 +1,9 @@
 import { createHash } from 'node:crypto';
-import reportData from './_data/zhihu-report-data.json';
+import rawReportData from './_data/zhihu-report-data.json';
+
+const reportData: any = (rawReportData as any)?.fruits
+  ? rawReportData
+  : (rawReportData as any)?.default ?? rawReportData;
 
 type Choice = 'A' | 'B' | 'Both' | 'Neither' | 'Skip';
 
@@ -258,7 +262,7 @@ function rateLimited(key: string) {
   return entry.count > RATE_LIMIT;
 }
 
-export default async function handler(req: any, res: any) {
+async function run(req: any, res: any) {
   cors(res);
   if (req.method === 'GET') {
     const ps = providers();
@@ -280,8 +284,10 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
+  const forwardedRaw = req.headers?.['x-forwarded-for'];
+  const forwarded = Array.isArray(forwardedRaw) ? forwardedRaw[0] : forwardedRaw;
   const ip =
-    (req.headers?.['x-forwarded-for'] || '').split(',')[0].trim() ||
+    String(forwarded || '').split(',')[0].trim() ||
     req.socket?.remoteAddress ||
     'unknown';
   if (rateLimited(ip)) {
@@ -375,3 +381,19 @@ export default async function handler(req: any, res: any) {
 }
 
 export const config = { maxDuration: 60 };
+
+export default async function handler(req: any, res: any) {
+  try {
+    await run(req, res);
+  } catch (error: any) {
+    const detail = String(error?.stack || error?.message || error).slice(0, 1500);
+    console.error(JSON.stringify({ event: 'ai_report_crash', detail }));
+    if (!res.headersSent) {
+      res.status(500).json({
+        ok: false,
+        error: 'internal_error',
+        detail: process.env.VERCEL_ENV === 'production' ? undefined : detail,
+      });
+    }
+  }
+}
