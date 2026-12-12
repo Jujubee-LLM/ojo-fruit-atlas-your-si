@@ -1,10 +1,78 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
+import { join } from 'node:path';
 import * as apiModule from '../../api/ai-report.ts';
+import { fruitsData } from '../src/stores/fruitsData';
 
 const handler: any =
   (apiModule as any).default?.default ??
   (apiModule as any).default ??
   (apiModule as any)['module.exports']?.default;
-import { fruitsData } from '../src/stores/fruitsData';
+
+function installCliFetch() {
+  const cli =
+    process.env.ZHIHU_CLI ||
+    join(homedir(), 'Library', 'Application Support', 'zhihu-cli', 'current', 'zhihu-cli');
+  if (!existsSync(cli)) {
+    throw new Error(`zhihu-cli not found at ${cli}; set ZHIHU_CLI`);
+  }
+  const realFetch = globalThis.fetch;
+  const cliEnv = { ...process.env };
+  delete cliEnv.ZHIHU_ACCESS_SECRET;
+  globalThis.fetch = (async (url: any, init: any) => {
+    if (String(url).includes('developer.zhihu.com/v1/chat/completions')) {
+      const dir = mkdtempSync(join(tmpdir(), 'zhihu-eval-'));
+      const file = join(dir, 'body.json');
+      try {
+        writeFileSync(file, String(init?.body || '{}'));
+        if (process.env.EVAL_DEBUG === '1') console.error('[cli] request', String(url));
+        const out = execFileSync(
+          cli,
+          ['http', 'request', '--method', 'POST', '--url', String(url), '--body-file', file, '--timeout', '90s'],
+          { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 95000, env: cliEnv }
+        );
+        let parsed: any;
+        try {
+          parsed = JSON.parse(out);
+        } catch (error) {
+          if (process.env.EVAL_DEBUG === '1') console.error('[cli] bad output', out.slice(0, 1000));
+          throw error;
+        }
+        if (process.env.EVAL_DEBUG === '1') {
+          console.error('[cli] status', parsed.http_status, JSON.stringify(parsed.body).slice(0, 4000));
+        }
+        return new Response(JSON.stringify(parsed.body), {
+          status: Number(parsed.http_status) || 502,
+          headers: { 'content-type': 'application/json' },
+        });
+      } catch (error: any) {
+        const raw = String(error?.stdout || '');
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (process.env.EVAL_DEBUG === '1') {
+              console.error('[cli] status', parsed.http_status, JSON.stringify(parsed.body).slice(0, 4000));
+            }
+            return new Response(JSON.stringify(parsed.body), {
+              status: Number(parsed.http_status) || 502,
+              headers: { 'content-type': 'application/json' },
+            });
+          } catch {
+            // fall through
+          }
+        }
+        if (process.env.EVAL_DEBUG === '1') {
+          console.error('[cli] failed', error?.message || error, String(error?.stderr || '').slice(0, 1000));
+        }
+        throw error;
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }
+    return realFetch(url, init);
+  }) as any;
+}
 
 type Case = {
   championId: string;
@@ -58,6 +126,11 @@ function buildCases(limit: number): Case[] {
 }
 
 async function main() {
+  if (process.env.EVAL_USE_CLI === '1') {
+    process.env.ZHIHU_ACCESS_SECRET = process.env.ZHIHU_ACCESS_SECRET || 'cli-auth';
+    process.env.AI_REPORT_PROVIDER = process.env.AI_REPORT_PROVIDER || 'zhihu';
+    installCliFetch();
+  }
   if (!process.env.ZHIHU_ACCESS_SECRET && !process.env.GEMINI_API_KEY) {
     console.log('SKIPPED: set ZHIHU_ACCESS_SECRET or GEMINI_API_KEY to run the AI report evaluation.');
     return;

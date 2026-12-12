@@ -5,7 +5,7 @@
   "outputDirectory": "prototype/dist",
   "env": {
     "AI_REPORT_PROVIDER": "auto",
-    "ZHIHU_AI_MODEL": "zhida-thinking-1p5",
+    "ZHIHU_AI_MODEL": "zhida-fast-1p5",
     "GEMINI_MODEL": "gemini-4-hydrogen"
   },
   "build": {

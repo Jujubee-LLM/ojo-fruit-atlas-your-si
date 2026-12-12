@@ -149,14 +149,27 @@ function validateReport(raw: any, citations: Citation[]): Report | null {
   };
 }
 
-async function fetchJson(url: string, init: RequestInit, timeoutMs = 8000) {
+async function fetchJson(url: string, init: RequestInit, timeoutMs = 15000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, { ...init, signal: controller.signal });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      console.error(
+        JSON.stringify({ event: 'ai_provider_http_error', status: res.status, body: body.slice(0, 500) })
+      );
+      return null;
+    }
     return await res.json();
-  } catch {
+  } catch (error: any) {
+    console.error(
+      JSON.stringify({
+        event: 'ai_provider_error',
+        message: String(error?.message || error).slice(0, 300),
+        aborted: Boolean(error?.name === 'AbortError'),
+      })
+    );
     return null;
   } finally {
     clearTimeout(timer);
@@ -173,7 +186,7 @@ function stripJson(text: string) {
 async function callZhihu(system: string, user: string) {
   const secret = process.env.ZHIHU_ACCESS_SECRET;
   if (!secret) return null;
-  const model = process.env.ZHIHU_AI_MODEL || 'zhida-thinking-1p5';
+  const model = process.env.ZHIHU_AI_MODEL || 'zhida-fast-1p5';
   const json: any = await fetchJson('https://developer.zhihu.com/v1/chat/completions', {
     method: 'POST',
     headers: {
@@ -189,7 +202,7 @@ async function callZhihu(system: string, user: string) {
         { role: 'user', content: user },
       ],
     }),
-  });
+  }, 20000);
   const content = json?.choices?.[0]?.message?.content;
   if (!content) return null;
   try {
@@ -213,7 +226,8 @@ async function callGemini(system: string, user: string) {
         contents: [{ role: 'user', parts: [{ text: user }] }],
         generationConfig: { temperature: 0.6, responseMimeType: 'application/json' },
       }),
-    }
+    },
+    15000
   );
   const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) return null;
@@ -246,6 +260,17 @@ function rateLimited(key: string) {
 
 export default async function handler(req: any, res: any) {
   cors(res);
+  if (req.method === 'GET') {
+    const ps = providers();
+    res.status(200).json({
+      ok: true,
+      configured: ps.length > 0,
+      providers: ps,
+      zhihuModel: process.env.ZHIHU_AI_MODEL || 'zhida-fast-1p5',
+      geminiModel: process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
+    });
+    return;
+  }
   if (req.method === 'OPTIONS') {
     res.status(204).end();
     return;
@@ -349,4 +374,4 @@ export default async function handler(req: any, res: any) {
   res.status(200).json({ ok: true, report, meta });
 }
 
-export const config = { maxDuration: 20 };
+export const config = { maxDuration: 60 };
