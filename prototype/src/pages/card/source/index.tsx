@@ -4,6 +4,7 @@ import { useSessionStore, UserPersonalResult } from '@/stores/sessionStore';
 import { fruitsData, fruitMap, PERSONALITY_DISCLAIMER_ZH, PERSONALITY_DISCLAIMER_EN, Fruit } from '@/stores/fruitsData';
 import { BotanicalFruitFrame } from '@/components';
 import { ZhihuInsightCard } from '@/components/ZhihuInsightCard';
+import { AiReportSection } from '@/components/AiReportSection';
 import { getInsightsForFruits, getFruitCommunityNote, getFruitZhihuPortrait, getZhihuPortraitLabel, getZhihuSearchUrl } from '@/stores/zhihuInsights';
 import { shareResult, exportImage } from '@/core/minitool';
 
@@ -79,6 +80,19 @@ export default function CardPage() {
   const communityNote = getFruitCommunityNote(fruit.id);
   const zhihuPortrait = getFruitZhihuPortrait(fruit.id);
   const zhihuSearchUrl = getZhihuSearchUrl(`${fruit.nameZh || fruit.name} 性格`);
+  const aiReportPayload = useMemo(() => {
+    const session = useSessionStore.getState();
+    return {
+      championId: fruit.id,
+      runnerUpId: result.runnerUp?.fruit.id || null,
+      selectedFruits: session.selectedFruits,
+      comparisons: session.comparisons.map((c) => ({
+        round: c.round,
+        pair: c.pair,
+        choice: c.choice,
+      })),
+    };
+  }, [fruit.id, result.runnerUp]);
 
   const handleExport = () => {
     setStatus(null);
@@ -602,6 +616,8 @@ export default function CardPage() {
                 </div>
               )}
             </div>
+
+            <AiReportSection payload={aiReportPayload} />
 
           </section>
 

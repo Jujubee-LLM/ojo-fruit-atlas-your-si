@@ -2,5 +2,15 @@
   "framework": null,
   "installCommand": "cd prototype && npm ci",
   "buildCommand": "cd prototype && npm run build",
-  "outputDirectory": "prototype/dist"
+  "outputDirectory": "prototype/dist",
+  "env": {
+    "AI_REPORT_PROVIDER": "auto",
+    "ZHIHU_AI_MODEL": "zhida-thinking-1p5",
+    "GEMINI_MODEL": "gemini-4-hydrogen"
+  },
+  "build": {
+    "env": {
+      "AI_REPORT_ENDPOINT": "/api/ai-report"
+    }
+  }
 }

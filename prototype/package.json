@@ -14,6 +14,8 @@
     "typecheck": "tsc --noEmit",
     "dev": "tsc --noEmit && rspack serve",
     "build": "tsc --noEmit && rspack build",
+    "test:algo": "tsx ./tools/test-session-algo.ts",
+    "eval:ai": "tsx ./tools/eval-ai-report.ts",
     "build:bundle": "tsx ./tools/build-page-bundle.ts",
     "theme:classes": "tsx ./tools/build-theme-classes.ts",
     "preview": "rspack preview"

@@ -535,6 +535,7 @@ export default defineConfig({
       __APP_INITIAL_STORE__: JSON.stringify(initialStoreData),
       __APP_INITIAL_THEME__: JSON.stringify(initialThemeData),
       __APP_CONFIG__: JSON.stringify(appRuntimeConfig),
+      __AI_REPORT_ENDPOINT__: JSON.stringify(process.env.AI_REPORT_ENDPOINT || ''),
       __INLINE_DATA_AVAILABLE__: JSON.stringify(
         !isDev && fs.existsSync(path.resolve(__dirname, 'src/data/store.json'))
       ),
