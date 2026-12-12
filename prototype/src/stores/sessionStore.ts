@@ -183,7 +183,14 @@ export const useSessionStore = create<SessionState>((set, get) => {
 
     confirmSelection: () => {
       const { selectedFruits } = get();
-      if (selectedFruits.length !== 4) return;
+      // 必须正好 4 个、互不重复、且都是真实水果，避免持久化/URL 注入脏数据。
+      if (
+        selectedFruits.length !== 4 ||
+        new Set(selectedFruits).size !== 4 ||
+        selectedFruits.some((id) => !fruitMap[id])
+      ) {
+        return;
+      }
 
       const seedFruits = selectedFruits.map((id) => fruitMap[id]).filter(Boolean);
       const pool = new Set<string>(selectedFruits);
@@ -355,7 +362,10 @@ export const useSessionStore = create<SessionState>((set, get) => {
         currentPair: prevPair,
       } = get();
 
-      if (candidatePool.length < 2) return;
+      if (candidatePool.length < 2) {
+        get().finishGame();
+        return;
+      }
 
       // Stopping Condition 0: Absolute total-round ceiling.
       // Skip does not increment validComparisonsCount, so without this a user
@@ -614,12 +624,13 @@ export const useSessionStore = create<SessionState>((set, get) => {
         timestamp: Date.now(),
       };
 
+      // 保留 currentPair 供 nextRound 计算“上一轮重复惩罚”，
+      // nextRound 会同步替换成新的一对或清空（finishGame）。
       set({
         fruitStats: nextFruitStats,
         comparisons: [...comparisons, record],
         validComparisonsCount: nextValidCount,
         seenPairs: nextSeenPairs,
-        currentPair: null,
       });
 
       savePersistedState(get());
@@ -629,7 +640,9 @@ export const useSessionStore = create<SessionState>((set, get) => {
     finishGame: () => {
       const { candidatePool, fruitStats, validComparisonsCount } = get();
       const sorted = [...candidatePool].sort(
-        (a, b) => (fruitStats[b]?.rating || 0) - (fruitStats[a]?.rating || 0)
+        (a, b) =>
+          (fruitStats[b]?.rating || 0) - (fruitStats[a]?.rating || 0) ||
+          a.localeCompare(b)
       );
 
       // Champion must be a fruit the user actually chose (win or tie).
@@ -638,7 +651,10 @@ export const useSessionStore = create<SessionState>((set, get) => {
         const s = fruitStats[id];
         return s && (s.wins > 0 || s.ties > 0);
       });
-      const ranking = eligible.length > 0 ? eligible : sorted;
+      // 如果没有任何“赢/平”，至少从实际比较过的水果里选，避免未上场的水果
+      // 仅因初始 1000 分而成为冠军。
+      const played = sorted.filter((id) => (fruitStats[id]?.comparisons || 0) > 0);
+      const ranking = eligible.length > 0 ? eligible : played.length > 0 ? played : sorted;
 
       const topFruit = ranking[0] || null;
       const runnerUp = ranking[1] || null;
@@ -748,7 +764,9 @@ export const useSessionStore = create<SessionState>((set, get) => {
       const { winningFruit, candidatePool, fruitStats, comparisons, selectedFruits, discoverySources, validComparisonsCount } = get();
 
       const sorted = [...candidatePool].sort(
-        (a, b) => (fruitStats[b]?.rating || 0) - (fruitStats[a]?.rating || 0)
+        (a, b) =>
+          (fruitStats[b]?.rating || 0) - (fruitStats[a]?.rating || 0) ||
+          a.localeCompare(b)
       );
 
       // Mirror finishGame's eligibility rule so the card never shows a fruit
@@ -757,9 +775,11 @@ export const useSessionStore = create<SessionState>((set, get) => {
         const s = fruitStats[id];
         return s && (s.wins > 0 || s.ties > 0);
       });
-      const ranking = eligible.length > 0 ? eligible : sorted;
+      const played = sorted.filter((id) => (fruitStats[id]?.comparisons || 0) > 0);
+      const ranking = eligible.length > 0 ? eligible : played.length > 0 ? played : sorted;
 
       const winnerId = winningFruit || ranking[0];
+      if (!winnerId || !fruitMap[winnerId]) return null;
 
       const champion = fruitMap[winnerId];
       const stats = fruitStats[winnerId] || {

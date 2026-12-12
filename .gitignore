@@ -13,3 +13,4 @@ prototype/_aiworks-build/
 
 .env
 .env.*
+!.env.example
