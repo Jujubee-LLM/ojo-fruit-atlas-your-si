@@ -2,9 +2,13 @@ import React from 'react';
 import { Leaf } from 'lucide-react';
 import { useSessionStore } from '@/stores/sessionStore';
 import { fruitsData } from '@/stores/fruitsData';
+import { getFeaturedInsights, getKnowledgeStats } from '@/stores/zhihuInsights';
+import { ZhihuInsightCard } from '@/components/ZhihuInsightCard';
 
 export default function LandingPage() {
   const { hasSavedSession, isFinished, candidatePool, startOver, setStep } = useSessionStore();
+  const zhihuFeatured = getFeaturedInsights(2);
+  const kbStats = getKnowledgeStats();
 
   const handleStart = () => {
     startOver();
@@ -51,8 +55,8 @@ export default function LandingPage() {
           
           <div className="flex flex-row items-start mb-8">
             <h1 
-              className="text-[var(--text-primary)] font-[family-name:var(--font-family-display)] font-[number:var(--font-weight-display)] leading-[1.1]"
-              style={{ fontSize: 'clamp(4rem, 8vw, 7.5rem)', letterSpacing: 'var(--letter-spacing-display)' }}
+              className="text-[var(--text-primary)] font-[family-name:var(--font-family-display)] font-[number:var(--font-weight-display)] leading-[1.1] text-[3.5rem] sm:text-[5.5rem] lg:text-[7.5rem]"
+              style={{ letterSpacing: 'var(--letter-spacing-display)' }}
             >
               FRUIT<br />ATLAS
             </h1>
@@ -106,7 +110,7 @@ export default function LandingPage() {
             {fruitsData.slice(0, 12).map((fruit, idx) => {
               const displayNum = String(idx + 1).padStart(2, '0');
               return (
-                <div key={fruit.id} className="relative aspect-square border-r border-b border-[var(--border-color)] flex flex-col items-center justify-center p-2 bg-transparent">
+                <div key={fruit.id} className="relative min-h-[96px] sm:min-h-[120px] border-r border-b border-[var(--border-color)] flex flex-col items-center justify-center p-2 bg-transparent">
                   <div className="absolute top-2 left-2 text-[10px] text-[var(--text-secondary)] font-[family-name:var(--font-family-caption)]">
                     Pl. {displayNum}
                   </div>
@@ -133,6 +137,20 @@ export default function LandingPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="mt-10">
+            <div className="text-center text-[var(--text-secondary)] tracking-[0.1em] text-sm mb-4 uppercase font-[family-name:var(--font-family-caption)]">
+              知乎怎么说 · FROM ZHIHU
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {zhihuFeatured.map((insight) => (
+                <ZhihuInsightCard key={insight.url} insight={insight} />
+              ))}
+            </div>
+            <p className="mt-3 text-center text-[11px] text-[var(--text-secondary)]/80 font-[family-name:var(--font-family-caption)]">
+              知识库来自知乎 {kbStats.knowledgeTotal} 条内容（{kbStats.answers} 回答 + {kbStats.articles} 文章），此处展示精选引用
+            </p>
           </div>
         </div>
       </div>

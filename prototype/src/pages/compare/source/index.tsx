@@ -15,6 +15,7 @@ import {
 import { useSessionStore, ComparisonChoice, FruitStats, ComparisonRecord } from '@/stores/sessionStore';
 import { fruitsData, Fruit, fruitMap } from '@/stores/fruitsData';
 import { BotanicalFruitFrame } from '@/components';
+import { getFruitCommunityNote, getFruitZhihuPortrait, getZhihuPortraitLabel } from '@/stores/zhihuInsights';
 
 const CONTEXT_MESSAGES = [
   'Exploring your flavor intuitions and texture affinities...',
@@ -52,6 +53,9 @@ const FruitPanel: React.FC<FruitPanelProps> = ({
   disabled = false 
 }) => {
   if (!fruit) return null;
+
+  const communityNote = getFruitCommunityNote(fruit.id);
+  const zhihuPortrait = getFruitZhihuPortrait(fruit.id);
 
   return (
     <div 
@@ -122,9 +126,22 @@ const FruitPanel: React.FC<FruitPanelProps> = ({
       </div>
       
       {/* Literary Character Note */}
-      <p className="text-[var(--text-primary)] text-xs sm:text-sm font-[family-name:var(--font-family-body)] leading-relaxed mb-5 max-w-[280px] line-clamp-3">
+      <p className="text-[var(--text-primary)] text-xs sm:text-sm font-[family-name:var(--font-family-body)] leading-relaxed mb-3 max-w-[280px] line-clamp-3">
         {fruit.personalityDescriptionZh || fruit.personalityDescription}
       </p>
+
+      {communityNote && (
+        <p className="text-[11px] text-[var(--accent-secondary)]/90 font-[family-name:var(--font-family-body)] leading-relaxed mb-2 max-w-[280px] italic line-clamp-2">
+          口味印象：{communityNote}
+        </p>
+      )}
+
+      {zhihuPortrait && (
+        <p className="text-[11px] text-[var(--accent-primary)]/90 font-[family-name:var(--font-family-body)] leading-relaxed mb-4 max-w-[280px] line-clamp-3">
+          <span className="font-semibold">{getZhihuPortraitLabel(zhihuPortrait.basis)}</span>
+          {zhihuPortrait.text}
+        </p>
+      )}
 
       {/* Primary CTA Button */}
       <div className="mt-auto w-full pt-1">
@@ -169,7 +186,7 @@ export default function ComparePage() {
   const [isInitialized, setIsInitialized] = useState(false);
 
   // 1. Session Isolation & Independent Test Guarantee
-  // Ensures every round is fresh without interference from stale localStorage cache
+  // Ensures every round is fresh without interference from a stale cached session
   useEffect(() => {
     const store = useSessionStore.getState();
 
@@ -188,20 +205,6 @@ export default function ComparePage() {
 
     // Verify selected 4 seeds
     let seeds = useSessionStore.getState().selectedFruits;
-    if (!seeds || seeds.length !== 4) {
-      try {
-        const raw = window.localStorage.getItem('fruit-atlas-session');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.selectedFruits) && parsed.selectedFruits.length === 4) {
-            seeds = parsed.selectedFruits;
-            useSessionStore.setState({ selectedFruits: seeds });
-          }
-        }
-      } catch (err) {
-        // Fallback
-      }
-    }
 
     // Only use fallback seeds when there is genuinely no selection at all
     if (!seeds || seeds.length !== 4) {

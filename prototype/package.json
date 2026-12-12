@@ -3,11 +3,17 @@
   "version": "0.1.31",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "browserslist": [
+    "Chrome >= 61",
+    "ios_saf >= 18.4"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "dev": "pnpm --ignore-workspace run typecheck && rspack serve",
-    "build": "pnpm --ignore-workspace run typecheck && rspack build",
+    "dev": "tsc --noEmit && rspack serve",
+    "build": "tsc --noEmit && rspack build",
     "build:bundle": "tsx ./tools/build-page-bundle.ts",
     "theme:classes": "tsx ./tools/build-theme-classes.ts",
     "preview": "rspack preview"

@@ -1,4 +1,41 @@
-# Sample App
+# 果相图鉴 · FRUIT ATLAS
 
-This fixture gives `irise-agent` a deterministic local workspace for dry-run
-inspection, interactive testing, and batch verification.
+一场用“两两对决”寻找本命水果的互动游戏。我们把知乎上关于“水果性格”的真实回答，做成了一个可以亲手玩的水果人格图鉴。
+
+## 它是什么
+
+从 60 种水果里选出 4 种，接着每次只出现两颗水果，凭直觉选择更喜欢的一颗。经过多轮对决后，得到你的「本命水果」、一份味觉人格报告，以及一张可分享的结果海报。
+
+## 知乎内容怎么参与
+
+项目从知乎的「水果性格」「从爱吃的水果看性格」等主题中整理了 **3123 条真实内容**（2170 条回答 + 953 篇文章），并在此基础上：
+
+- 为 60 种水果建立口味印象与引用覆盖；
+- 为 31 种水果撰写「知乎画像」，另外 29 种用「口味延伸」补足；
+- 结果页按“与本命水果的贴合度”展示知乎引用；
+- 只有多水果顺带提及的内容会标注“同时提到多种水果”；
+- 没有相关引用时不硬凑，改为提供知乎搜索入口。
+
+## 技术栈
+
+React 18 · TypeScript · Rspack · Tailwind CSS · Zustand
+
+纯前端静态应用，数据在构建期整理并随包发布。
+
+## 目录
+
+- `prototype/` — 应用主体
+  - `src/pages/` — 落地、选四、对决、揭晓、结果卡页面
+  - `src/stores/` — 会话状态与知乎数据封装
+  - `src/data/` — 知乎知识库、口味印象、画像与精选引用
+  - `tools/` — 数据整理脚本（如 `build-zhihu-notes.py`）
+- `components/`、`business/`、`lib/`、`specs/`、`supabase/` — 工作区其他资料
+
+## 链接
+
+- 知乎项目页：https://www.zhihu.com/project/detail/241026
+- 在线体验：https://qcznmiau4jnz.aiworks.site
+
+## 说明
+
+水果性格描述为趣味文学隐喻，不构成心理学或性格评估；引用的知乎内容均标注来源，版权归原作者所有。「知乎画像」与「口味延伸」为归纳概括，不复制原文。

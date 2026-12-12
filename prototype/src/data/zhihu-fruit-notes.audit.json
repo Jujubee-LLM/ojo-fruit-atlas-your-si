@@ -1,0 +1,1117 @@
+{
+ "knowledgeTotal": 3123,
+ "fruits": [
+  {
+   "id": "apple",
+   "knowledgeCount": 550,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 88
+    },
+    {
+     "trait": "自由",
+     "count": 29
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱清甜、清爽；偏爱脆爽、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/13379513557/answer/1891798297724831063",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093373257550505664"
+   ]
+  },
+  {
+   "id": "grape",
+   "knowledgeCount": 337,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 52
+    },
+    {
+     "trait": "自由",
+     "count": 20
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱清甜、酸甜；偏爱硬实、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083634544037589068",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083571932801274677"
+   ]
+  },
+  {
+   "id": "peach",
+   "knowledgeCount": 335,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 50
+    },
+    {
+     "trait": "细腻",
+     "count": 29
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清甜、花香；偏爱柔软、带绒毛的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/13379513557/answer/129968304839",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2078430757278822768"
+   ]
+  },
+  {
+   "id": "pear",
+   "knowledgeCount": 331,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 57
+    },
+    {
+     "trait": "细腻",
+     "count": 24
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清甜、柔和；偏爱柔软、颗粒感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2078430757278822768",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083268212775564945"
+   ]
+  },
+  {
+   "id": "orange",
+   "knowledgeCount": 300,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 60
+    },
+    {
+     "trait": "细腻",
+     "count": 29
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清甜、柑橘香；偏爱多汁、果肉感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/13379513557/answer/2071611122571010914",
+    "https://www.zhihu.com/question/13379513557/answer/1888202505193771539"
+   ]
+  },
+  {
+   "id": "watermelon",
+   "knowledgeCount": 270,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 31
+    },
+    {
+     "trait": "自由",
+     "count": 13
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱清甜、水润；偏爱爽脆、清爽的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093373257550505664",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2096596463845373660"
+   ]
+  },
+  {
+   "id": "tangerine",
+   "knowledgeCount": 258,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 40
+    },
+    {
+     "trait": "简单",
+     "count": 19
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱清甜、辛香；偏爱多汁、细嫩的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093373257550505664",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083268212775564945"
+   ]
+  },
+  {
+   "id": "strawberry",
+   "knowledgeCount": 258,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 33
+    },
+    {
+     "trait": "自由",
+     "count": 17
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱清甜、酸甜；偏爱柔软、带籽感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2082983773348553419",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2084041733059375539"
+   ]
+  },
+  {
+   "id": "pomelo",
+   "knowledgeCount": 216,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 21
+    },
+    {
+     "trait": "细腻",
+     "count": 4
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清淡、清甜；偏爱硬实、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093736462978117859",
+    "https://zhuanlan.zhihu.com/p/584900804?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "blueberry",
+   "knowledgeCount": 210,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 36
+    },
+    {
+     "trait": "自由",
+     "count": 27
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱清甜、清淡；偏爱Pop、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2094431726642766909",
+    "https://www.zhihu.com/question/1939135045672632602/answer/1959650461016621857"
+   ]
+  },
+  {
+   "id": "banana",
+   "knowledgeCount": 198,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 28
+    },
+    {
+     "trait": "自由",
+     "count": 14
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱清甜、奶香；偏爱柔软、顺滑的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093965901137818969",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2074981496528684635"
+   ]
+  },
+  {
+   "id": "tomato",
+   "knowledgeCount": 191,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 28
+    },
+    {
+     "trait": "简单",
+     "count": 13
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱咸鲜、酸爽；偏爱柔软、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083208624193659131",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2073805517705823304"
+   ]
+  },
+  {
+   "id": "lychee",
+   "knowledgeCount": 190,
+   "traits": [
+    {
+     "trait": "敏感",
+     "count": 35
+    },
+    {
+     "trait": "直接",
+     "count": 35
+    }
+   ],
+   "note": "常被形容为敏感、直接；偏爱花香、清甜；偏爱胶质感、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083571932801274677",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083294775655060109"
+   ]
+  },
+  {
+   "id": "lemon",
+   "knowledgeCount": 187,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 42
+    },
+    {
+     "trait": "自由",
+     "count": 18
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱微酸、辛香；偏爱多汁、硬实的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/13379513557/answer/115948247978",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093736462978117859"
+   ]
+  },
+  {
+   "id": "plum",
+   "knowledgeCount": 183,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 38
+    },
+    {
+     "trait": "细腻",
+     "count": 20
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清甜、酸甜；偏爱柔软、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093965901137818969",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083571932801274677"
+   ]
+  },
+  {
+   "id": "date",
+   "knowledgeCount": 178,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 55
+    },
+    {
+     "trait": "细腻",
+     "count": 15
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱蜜甜、浓郁；偏爱有嚼劲、黏糯的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2048569809902866515",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093736462978117859"
+   ]
+  },
+  {
+   "id": "kiwi",
+   "knowledgeCount": 177,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 30
+    },
+    {
+     "trait": "自由",
+     "count": 9
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱酸爽、清甜；偏爱柔软、带籽感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093373257550505664",
+    "https://www.zhihu.com/question/1939135045672632602/answer/1947426062301651424"
+   ]
+  },
+  {
+   "id": "apricot",
+   "knowledgeCount": 172,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 34
+    },
+    {
+     "trait": "细腻",
+     "count": 19
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清淡、清甜；偏爱柔软、丝绒感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/2025311283877004741/answer/2041172504799073237",
+    "https://www.zhihu.com/question/2061781030810415848/answer/2066892190693979067?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "cherry",
+   "knowledgeCount": 168,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 16
+    },
+    {
+     "trait": "自由",
+     "count": 13
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱清甜、酸甜；偏爱硬实、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2094431726642766909",
+    "https://www.zhihu.com/question/2088662158947115538/answer/2093471408181592169"
+   ]
+  },
+  {
+   "id": "pineapple",
+   "knowledgeCount": 151,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 27
+    },
+    {
+     "trait": "热情",
+     "count": 10
+    }
+   ],
+   "note": "常被形容为直接、热情；偏爱酸爽、清甜；偏爱纤维感、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2074981496528684635",
+    "https://www.zhihu.com/question/1939135045672632602/answer/1939259097330485119"
+   ]
+  },
+  {
+   "id": "mango",
+   "knowledgeCount": 144,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 29
+    },
+    {
+     "trait": "简单",
+     "count": 16
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱清甜、浓郁；偏爱柔软、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083571932801274677",
+    "https://www.zhihu.com/question/1939135045672632602/answer/1939259097330485119"
+   ]
+  },
+  {
+   "id": "persimmon",
+   "knowledgeCount": 139,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 26
+    },
+    {
+     "trait": "简单",
+     "count": 7
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱清甜、浓郁；偏爱柔软、果冻感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2048569809902866515",
+    "https://www.zhihu.com/question/1939135045672632602/answer/1959650461016621857"
+   ]
+  },
+  {
+   "id": "durian",
+   "knowledgeCount": 136,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 21
+    },
+    {
+     "trait": "简单",
+     "count": 7
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱浓郁、咸鲜；偏爱蛋奶般、柔软的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2093373257550505664",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2073809407801046877"
+   ]
+  },
+  {
+   "id": "dragon_fruit",
+   "knowledgeCount": 103,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 9
+    },
+    {
+     "trait": "细腻",
+     "count": 7
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清淡、清甜；偏爱脆爽、柔软的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2095125335620831015",
+    "https://www.zhihu.com/question/1939135045672632602/answer/1946130413450925288"
+   ]
+  },
+  {
+   "id": "blackberry",
+   "knowledgeCount": 102,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 21
+    },
+    {
+     "trait": "自由",
+     "count": 10
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱浓郁、泥土感；偏爱柔软、带籽感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/12997417328/answer/118460783063",
+    "https://www.zhihu.com/question/2038016067528872127/answer/2091453970170564822"
+   ]
+  },
+  {
+   "id": "mulberry",
+   "knowledgeCount": 95,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 13
+    },
+    {
+     "trait": "简单",
+     "count": 9
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱清甜、清淡；偏爱柔软、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/14471969531/answer/2105934721469490156?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/2061781030810415848/answer/2066892190693979067?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "olive",
+   "knowledgeCount": 92,
+   "traits": [
+    {
+     "trait": "敏感",
+     "count": 15
+    },
+    {
+     "trait": "直接",
+     "count": 13
+    }
+   ],
+   "note": "常被形容为敏感、直接；偏爱咸鲜、微苦；偏爱硬实、油润的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/12938644307/answer/130445713141?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://zhuanlan.zhihu.com/p/1950993259762546562?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "cranberry",
+   "knowledgeCount": 91,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 18
+    },
+    {
+     "trait": "自由",
+     "count": 8
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱酸甜、微苦；偏爱硬实、爆汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/637310305/answer/3516464641?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://zhuanlan.zhihu.com/p/438499888?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "elderberry",
+   "knowledgeCount": 87,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 35
+    },
+    {
+     "trait": "独立",
+     "count": 15
+    }
+   ],
+   "note": "常被形容为直接、独立；偏爱泥土感、酸甜；偏爱Small、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/580572747/answer/2063311541806665831?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://zhuanlan.zhihu.com/p/10942848446?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "guava",
+   "knowledgeCount": 85,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 21
+    },
+    {
+     "trait": "热情",
+     "count": 5
+    }
+   ],
+   "note": "常被形容为直接、热情；偏爱清甜、麝香；偏爱沙沙感、柔软的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083339350528602661",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2048569809902866515"
+   ]
+  },
+  {
+   "id": "papaya",
+   "knowledgeCount": 85,
+   "traits": [
+    {
+     "trait": "热情",
+     "count": 6
+    },
+    {
+     "trait": "细腻",
+     "count": 6
+    }
+   ],
+   "note": "常被形容为热情、细腻；偏爱清淡、清甜；偏爱奶油般、柔软的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/2088662158947115538/answer/2091830238154174646",
+    "https://www.zhihu.com/question/1936019172518794323/answer/2108471854314935524"
+   ]
+  },
+  {
+   "id": "fig",
+   "knowledgeCount": 84,
+   "traits": [
+    {
+     "trait": "自由",
+     "count": 11
+    },
+    {
+     "trait": "敏感",
+     "count": 10
+    }
+   ],
+   "note": "常被形容为自由、敏感；偏爱清甜、泥土感；偏爱果酱感、带籽感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083339350528602661",
+    "https://www.zhihu.com/question/1897606091640112638/answer/2103969975740512078"
+   ]
+  },
+  {
+   "id": "cantaloupe",
+   "knowledgeCount": 81,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 9
+    },
+    {
+     "trait": "细腻",
+     "count": 5
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清甜、麝香；偏爱柔软、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/1939259097330485119",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083506357458703386"
+   ]
+  },
+  {
+   "id": "raspberry",
+   "knowledgeCount": 79,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 15
+    },
+    {
+     "trait": "自由",
+     "count": 8
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱酸甜、清甜；偏爱空心、柔软的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083298565703603663",
+    "https://www.zhihu.com/question/1899844214986094319/answer/1971859758001657727"
+   ]
+  },
+  {
+   "id": "honeydew",
+   "knowledgeCount": 76,
+   "traits": [
+    {
+     "trait": "细腻",
+     "count": 15
+    },
+    {
+     "trait": "直接",
+     "count": 15
+    }
+   ],
+   "note": "常被形容为细腻、直接；偏爱清淡、清甜；偏爱顺滑、硬实的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083506357458703386",
+    "https://www.zhihu.com/question/1936019172518794323/answer/2108458354452460395?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "loquat",
+   "knowledgeCount": 75,
+   "traits": [
+    {
+     "trait": "敏感",
+     "count": 17
+    },
+    {
+     "trait": "细腻",
+     "count": 11
+    }
+   ],
+   "note": "常被形容为敏感、细腻；偏爱酸爽、清甜；偏爱细嫩、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/1959650461016621857",
+    "https://www.zhihu.com/question/2061781030810415848/answer/2066892190693979067?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "lingonberry",
+   "knowledgeCount": 75,
+   "traits": [
+    {
+     "trait": "自由",
+     "count": 19
+    },
+    {
+     "trait": "直接",
+     "count": 17
+    }
+   ],
+   "note": "常被形容为自由、直接；偏爱酸甜、锐利；偏爱硬实、多汁的口感。",
+   "sampleUrls": [
+    "https://zhuanlan.zhihu.com/p/438499888?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/626284185/answer/3251537876?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "lime",
+   "knowledgeCount": 75,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 21
+    },
+    {
+     "trait": "简单",
+     "count": 8
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱微酸、微苦；偏爱多汁、硬实的口感。",
+   "sampleUrls": [
+    "https://zhuanlan.zhihu.com/p/438499888?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/626284185/answer/3251537876?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "pomegranate",
+   "knowledgeCount": 74,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 16
+    },
+    {
+     "trait": "自由",
+     "count": 14
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱酸甜、清甜；偏爱脆爽、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1913467665378423921/answer/1967182694531179694?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://zhuanlan.zhihu.com/p/128662870?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "crabapple",
+   "knowledgeCount": 72,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 9
+    },
+    {
+     "trait": "自由",
+     "count": 5
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱酸甜、涩感；偏爱爽脆、硬实的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1893665347841795018/answer/2112413580100477547?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/1937165207483941285/answer/2115095216864638502?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "kumquat",
+   "knowledgeCount": 69,
+   "traits": [
+    {
+     "trait": "简单",
+     "count": 7
+    },
+    {
+     "trait": "直接",
+     "count": 7
+    }
+   ],
+   "note": "常被形容为简单、直接；偏爱微酸、清甜；偏爱有嚼劲、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1924943584555164046/answer/1944354532097242746",
+    "https://www.zhihu.com/question/394178515/answer/1239509354?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "jackfruit",
+   "knowledgeCount": 66,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 10
+    },
+    {
+     "trait": "热情",
+     "count": 2
+    }
+   ],
+   "note": "常被形容为直接、热情；偏爱清甜、热带果香；偏爱纤维感、有嚼劲的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2110811163302834214",
+    "https://www.zhihu.com/question/12938644307/answer/130445713141?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "mangosteen",
+   "knowledgeCount": 63,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 6
+    },
+    {
+     "trait": "热情",
+     "count": 3
+    }
+   ],
+   "note": "常被形容为直接、热情；偏爱清甜、酸爽；偏爱柔软、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083571932801274677",
+    "https://www.zhihu.com/question/1939135045672632602/answer/1959650461016621857"
+   ]
+  },
+  {
+   "id": "blood_orange",
+   "knowledgeCount": 63,
+   "traits": [
+    {
+     "trait": "细腻",
+     "count": 15
+    },
+    {
+     "trait": "直接",
+     "count": 7
+    }
+   ],
+   "note": "常被形容为细腻、直接；偏爱莓果香、柑橘香；偏爱多汁、果肉感的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083571932801274677",
+    "https://www.zhihu.com/question/1939135045672632602/answer/2005967265250681290"
+   ]
+  },
+  {
+   "id": "rambutan",
+   "knowledgeCount": 62,
+   "traits": [
+    {
+     "trait": "敏感",
+     "count": 34
+    },
+    {
+     "trait": "直接",
+     "count": 19
+    }
+   ],
+   "note": "常被形容为敏感、直接；偏爱清甜、清淡；偏爱柔软、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2083571932801274677",
+    "https://www.zhihu.com/question/1939135045672632602/answer/1959650461016621857"
+   ]
+  },
+  {
+   "id": "starfruit",
+   "knowledgeCount": 55,
+   "traits": [
+    {
+     "trait": "温柔",
+     "count": 11
+    },
+    {
+     "trait": "直接",
+     "count": 11
+    }
+   ],
+   "note": "常被形容为温柔、直接；偏爱清爽、酸甜；偏爱脆爽、水润的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/633718022/answer/3340950277?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/2107472305957900807/answer/2109208590464585948"
+   ]
+  },
+  {
+   "id": "coconut",
+   "knowledgeCount": 54,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 8
+    },
+    {
+     "trait": "简单",
+     "count": 4
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱坚果香、清甜；偏爱硬、水润的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/1939259097330485119",
+    "https://www.zhihu.com/question/1924943584555164046/answer/1944354532097242746"
+   ]
+  },
+  {
+   "id": "nectarine",
+   "knowledgeCount": 50,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 12
+    },
+    {
+     "trait": "细腻",
+     "count": 6
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清甜、酸爽；偏爱顺滑、硬实的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/12997417328/answer/2061463900751712569",
+    "https://www.zhihu.com/question/1994080605533660864/answer/2020455789677007228"
+   ]
+  },
+  {
+   "id": "passion_fruit",
+   "knowledgeCount": 47,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 10
+    },
+    {
+     "trait": "简单",
+     "count": 5
+    }
+   ],
+   "note": "常被形容为直接、简单；偏爱酸甜、浓烈；偏爱带籽感、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1939135045672632602/answer/2095125335620831015",
+    "https://www.zhihu.com/question/2088662158947115538/answer/2091830238154174646"
+   ]
+  },
+  {
+   "id": "grapefruit",
+   "knowledgeCount": 43,
+   "traits": [
+    {
+     "trait": "热情",
+     "count": 8
+    },
+    {
+     "trait": "直接",
+     "count": 6
+    }
+   ],
+   "note": "常被形容为热情、直接；偏爱微苦、清甜；偏爱多汁、果肉感的口感。",
+   "sampleUrls": [
+    "https://zhuanlan.zhihu.com/p/446886922?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://zhuanlan.zhihu.com/p/25725909?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "avocado",
+   "knowledgeCount": 36,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 10
+    },
+    {
+     "trait": "细腻",
+     "count": 2
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱浓郁、坚果香；偏爱奶油般、顺滑的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/2088662158947115538/answer/2088776993722590411",
+    "https://zhuanlan.zhihu.com/p/256339874?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "quince",
+   "knowledgeCount": 36,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 9
+    },
+    {
+     "trait": "细腻",
+     "count": 4
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱酸甜、花香；偏爱硬实、紧实的口感。",
+   "sampleUrls": [
+    "https://zhuanlan.zhihu.com/p/2048706515343876193?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://zhuanlan.zhihu.com/p/689904562?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "boysenberry",
+   "knowledgeCount": 35,
+   "traits": [
+    {
+     "trait": "自由",
+     "count": 12
+    },
+    {
+     "trait": "直接",
+     "count": 8
+    }
+   ],
+   "note": "常被形容为自由、直接；偏爱清甜、酸爽；偏爱柔软、带籽感的口感。",
+   "sampleUrls": [
+    "https://zhuanlan.zhihu.com/p/567935776?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/1955757944860817114/answer/1956002551364294484?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "gooseberry",
+   "knowledgeCount": 31,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 12
+    },
+    {
+     "trait": "自由",
+     "count": 7
+    }
+   ],
+   "note": "常被形容为直接、自由；偏爱酸甜、微酸；偏爱硬实、多汁的口感。",
+   "sampleUrls": [
+    "https://zhuanlan.zhihu.com/p/1965677186808804341?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/554555039/answer/3460915493?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "pluot",
+   "knowledgeCount": 30,
+   "traits": [
+    {
+     "trait": "细腻",
+     "count": 8
+    },
+    {
+     "trait": "直接",
+     "count": 6
+    }
+   ],
+   "note": "常被形容为细腻、直接；偏爱清甜、层次丰富；偏爱硬实、多汁的口感。",
+   "sampleUrls": [
+    "https://zhuanlan.zhihu.com/p/22020334?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/585075811/answer/2910420346?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "medlar",
+   "knowledgeCount": 28,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 12
+    },
+    {
+     "trait": "细腻",
+     "count": 1
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱清甜、酒香；偏爱柔软、软糯的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/38329399/answer/3447868271?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/637310305/answer/3516464641?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "yuzu",
+   "knowledgeCount": 27,
+   "traits": [
+    {
+     "trait": "直接",
+     "count": 7
+    },
+    {
+     "trait": "细腻",
+     "count": 1
+    }
+   ],
+   "note": "常被形容为直接、细腻；偏爱酸甜、香气足；偏爱多汁、硬实的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/1897982853477806330/answer/1904421202237317888?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/1954181385620252148/answer/1957537530946786788?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "galia_melon",
+   "knowledgeCount": 5,
+   "traits": [],
+   "note": "在社区讨论里常被提起，偏爱清甜、香气足；偏爱柔软、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/549661834/answer/2776560334?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://zhuanlan.zhihu.com/p/97895958?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "canary_melon",
+   "knowledgeCount": 4,
+   "traits": [],
+   "note": "在社区讨论里常被提起，偏爱清甜、酸爽；偏爱硬实、多汁的口感。",
+   "sampleUrls": [
+    "https://www.zhihu.com/question/661704757/answer/1938924365946290618?utm_medium=openapi_platform&utm_source=b38f6831b176",
+    "https://www.zhihu.com/question/303648644/answer/543435532?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  },
+  {
+   "id": "clementine",
+   "knowledgeCount": 1,
+   "traits": [],
+   "note": "在社区讨论里常被提起，偏爱蜜甜、清淡；偏爱多汁、细嫩的口感。",
+   "sampleUrls": [
+    "https://zhuanlan.zhihu.com/p/60406147?utm_medium=openapi_platform&utm_source=b38f6831b176"
+   ]
+  }
+ ]
+}

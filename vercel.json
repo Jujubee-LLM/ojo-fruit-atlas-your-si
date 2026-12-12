@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "cd prototype && npm ci",
+  "buildCommand": "cd prototype && npm run build",
+  "outputDirectory": "prototype/dist"
+}

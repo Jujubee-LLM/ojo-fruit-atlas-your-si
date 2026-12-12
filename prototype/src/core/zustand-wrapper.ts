@@ -373,7 +373,11 @@ const toSafeStatePayload = (state: unknown) => {
 };
 
 const postStoreUpdate = (state: unknown) => {
-  if (typeof window === 'undefined' || !window.parent) {
+  if (typeof window === 'undefined' || !window.parent || window.parent === window) {
+    return;
+  }
+  // 仅小工具容器需要向宿主广播状态；普通网页 / AI Works 不发送。
+  if (!(window as any).xhs) {
     return;
   }
   window.parent.postMessage(

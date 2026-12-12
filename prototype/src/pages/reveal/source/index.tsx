@@ -9,6 +9,7 @@ import {
   PERSONALITY_DISCLAIMER_EN,
 } from '@/stores/fruitsData';
 import { BotanicalFruitFrame } from '@/components';
+import { getFruitCommunityNote, getFruitZhihuPortrait, getZhihuPortraitLabel } from '@/stores/zhihuInsights';
 import { Leaf, Sparkles, AlertCircle, ArrowRight, Award, Compass, Feather } from 'lucide-react';
 
 export default function RevealPage() {
@@ -36,6 +37,9 @@ export default function RevealPage() {
     fruitMap[resolvedWinnerId] ||
     fruitsData.find((f) => f.id === resolvedWinnerId) ||
     fruitsData[0];
+
+  const communityNote = getFruitCommunityNote(fruit.id);
+  const zhihuPortrait = getFruitZhihuPortrait(fruit.id);
 
   const [phase, setPhase] = useState<'countdown' | 'reveal'>('countdown');
   const [count, setCount] = useState(3);
@@ -338,6 +342,33 @@ export default function RevealPage() {
                 </p>
               )}
             </motion.div>
+
+            {communityNote && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.15, duration: 0.5 }}
+                className="max-w-md mx-auto mb-2"
+              >
+                <p className="text-[11px] text-[var(--accent-secondary)]/90 font-[family-name:var(--font-family-body)] leading-relaxed italic">
+                  口味印象：{communityNote}
+                </p>
+              </motion.div>
+            )}
+
+            {zhihuPortrait && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.22, duration: 0.5 }}
+                className="max-w-md mx-auto mb-4"
+              >
+                <p className="text-[11px] text-[var(--accent-primary)]/90 font-[family-name:var(--font-family-body)] leading-relaxed">
+                  <span className="font-semibold">{getZhihuPortraitLabel(zhihuPortrait.basis)}</span>
+                  {zhihuPortrait.text}
+                </p>
+              </motion.div>
+            )}
 
             {/* Personality System Disclaimer */}
             <motion.div

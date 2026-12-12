@@ -3,21 +3,14 @@ import { Download, Share2, RotateCcw, Leaf, Sparkles, Compass, Award, Check, Ale
 import { useSessionStore, UserPersonalResult } from '@/stores/sessionStore';
 import { fruitsData, fruitMap, PERSONALITY_DISCLAIMER_ZH, PERSONALITY_DISCLAIMER_EN, Fruit } from '@/stores/fruitsData';
 import { BotanicalFruitFrame } from '@/components';
-
-// ─────────────────────────────────────────────────────────────
-// SITE LINK CONFIGURATION
-// After deploying this project to your own hosting (Vercel,
-// Netlify, GitHub Pages, etc.), replace the placeholder below
-// with your real domain. This value is used in the share text
-// and in the exported image footer.
-// ─────────────────────────────────────────────────────────────
-const SITE_URL = 'https://fruit-atlas-si.vercel.app'; 
+import { ZhihuInsightCard } from '@/components/ZhihuInsightCard';
+import { getInsightsForFruits, getFruitCommunityNote, getFruitZhihuPortrait, getZhihuPortraitLabel, getZhihuSearchUrl } from '@/stores/zhihuInsights';
+import { shareResult, exportImage } from '@/core/minitool';
 
 export default function CardPage() {
   const { winningFruit, getUserPersonalResult, startOver, setStep } = useSessionStore();
 
   const [exporting, setExporting] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<{ kind: 'success' | 'error' | 'info'; message: string } | null>(null);
   const [manualShareText, setManualShareText] = useState<string | null>(null);
 
@@ -82,11 +75,15 @@ export default function CardPage() {
   }, [getUserPersonalResult, winningFruit]);
 
   const fruit = result.champion;
+  const zhihuNotes = getInsightsForFruits([fruit.id], 2);
+  const communityNote = getFruitCommunityNote(fruit.id);
+  const zhihuPortrait = getFruitZhihuPortrait(fruit.id);
+  const zhihuSearchUrl = getZhihuSearchUrl(`${fruit.nameZh || fruit.name} 性格`);
 
   const handleExport = () => {
     setStatus(null);
     setExporting(true);
-    setTimeout(() => {
+    setTimeout(async () => {
       try {
         const canvas = document.createElement('canvas');
         canvas.width = 1000;
@@ -315,15 +312,17 @@ export default function CardPage() {
         ctx.fillText(PERSONALITY_DISCLAIMER_EN, canvas.width / 2, canvas.height - 58);
         ctx.globalAlpha = 1.0;
 
-        // Export download
-        const url = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `fruit-atlas-${fruit.name.toLowerCase().replace(/\s+/g, '-')}-card.png`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setStatus({ kind: 'success', message: 'Monograph PNG downloaded. • 海报已成功导出' });
+        // 小工具：保存到相册；网页：浏览器下载。
+        const dataUrl = canvas.toDataURL('image/png');
+        const filename = `fruit-atlas-${fruit.name.toLowerCase().replace(/\s+/g, '-')}-card.png`;
+        const outcome = await exportImage(dataUrl, filename);
+        if (outcome === 'album') {
+          setStatus({ kind: 'success', message: 'Saved to album. • 海报已保存到相册' });
+        } else if (outcome === 'downloaded') {
+          setStatus({ kind: 'success', message: 'Monograph PNG downloaded. • 海报已下载' });
+        } else {
+          setStatus({ kind: 'info', message: '当前环境不支持直接保存，请在小红书 App 内重试。' });
+        }
       } catch (err) {
         console.error('Failed to export canvas:', err);
         setStatus({ kind: 'error', message: 'Export failed. Please try again. • 导出失败，请重试' });
@@ -340,48 +339,29 @@ export default function CardPage() {
     // PART 1: personal result
     const part1 = `【我的本命水果 · ${fruit.name} ${fruit.nameZh}】\n${fruit.personalityTitleZh} · ${fruit.personalityTitleEn}\n“${fruit.personalityTaglineEn}”\n${result.matchRationaleZh}`;
 
-    // PART 2: invitation + site link
-    const part2 = `— — —\n想知道你的本命水果是哪一颗吗？\n来 FRUIT ATLAS 寻找你的本命水果 → ${SITE_URL}`;
+    // PART 2: invitation
+    const part2 = `— — —\n想知道你的本命水果是哪一颗吗？\n来小红书小工具 FRUIT ATLAS 寻找你的本命水果`;
 
     const shareText = `${part1}\n\n${part2}`;
-    const shareTitle = `我的本命水果是 ${fruit.name}（${fruit.nameZh}）· FRUIT ATLAS`;
-    const shareData = { title: shareTitle, text: shareText, url: SITE_URL };
 
-    // 1. Native share: only when navigator.canShare is supported and accepts shareData
-    if (
-      typeof navigator !== 'undefined' &&
-      typeof navigator.canShare === 'function' &&
-      navigator.canShare(shareData) &&
-      typeof navigator.share === 'function'
-    ) {
-      try {
-        await navigator.share(shareData);
-        setStatus({ kind: 'success', message: 'Shared successfully! • 分享成功' });
-        return;
-      } catch (err) {
-        // User canceled or preview rejected; proceed directly to clipboard fallback
-      }
+    const outcome = await shareResult({
+      title: `我的本命水果是 ${fruit.name}（${fruit.nameZh}）· 果相图鉴`,
+      text: shareText,
+    });
+    if (outcome === 'shared') {
+      setStatus({ kind: 'success', message: 'Share panel opened. • 已拉起分享面板' });
+      return;
+    }
+    if (outcome === 'copied') {
+      setStatus({ kind: 'success', message: 'Copied to clipboard! • 已复制到剪贴板' });
+      return;
     }
 
-    // 2. Clipboard fallback
-    const fullShareContent = shareText;
-    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(fullShareContent);
-        setCopied(true);
-        setStatus({ kind: 'success', message: 'Copied link to clipboard! • 结果已复制到剪贴板' });
-        setTimeout(() => setCopied(false), 2500);
-        return;
-      } catch (err) {
-        // Clipboard writeText failed (e.g. iframe permission denied)
-      }
-    }
-
-    // 3. Manual fallback when both share and clipboard fail
-    setManualShareText(fullShareContent);
+    // 降级：展示可选中文本，由用户长按/选择手动复制。
+    setManualShareText(shareText);
     setStatus({
       kind: 'info',
-      message: 'Automatic copy was blocked in this preview. Please copy the text below manually: • 预览环境限制自动写入，请手动复制下方内容：',
+      message: '当前环境不支持一键分享，请长按选择并复制下方文本。',
     });
   };
 
@@ -577,6 +557,52 @@ export default function CardPage() {
               })}
             </div>
 
+            {communityNote && (
+              <p className="w-full text-left text-xs text-[var(--accent-secondary)]/90 font-[family-name:var(--font-family-body)] italic mb-2">
+                口味印象：{communityNote}
+              </p>
+            )}
+
+            {zhihuPortrait && (
+              <p className="w-full text-left text-xs text-[var(--accent-primary)]/90 font-[family-name:var(--font-family-body)] leading-relaxed">
+                <span className="font-semibold">{getZhihuPortraitLabel(zhihuPortrait.basis)}</span>
+                {zhihuPortrait.text}
+              </p>
+            )}
+
+            {/* Zhihu community notes */}
+            <div className="w-full text-left">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs uppercase tracking-[0.15em] text-[var(--text-secondary)] font-[family-name:var(--font-family-caption)]">
+                  知乎er怎么说 · {fruit.nameZh || fruit.name}
+                </span>
+                <span className="text-[10px] text-[var(--border-color)] font-[family-name:var(--font-family-caption)]">
+                  来自知乎真实回答
+                </span>
+              </div>
+              {zhihuNotes.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {zhihuNotes.map((insight) => (
+                    <ZhihuInsightCard key={insight.url} insight={insight} />
+                  ))}
+                </div>
+              ) : (
+                <div className="border border-dashed border-[var(--border-color)]/50 rounded-sm p-4 text-center">
+                  <p className="text-xs text-[var(--text-secondary)] font-[family-name:var(--font-family-body)]">
+                    暂无该水果相关的知乎引用
+                  </p>
+                  <a
+                    href={zhihuSearchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-block text-xs text-[var(--accent-primary)] underline underline-offset-2 hover:text-[var(--accent-secondary)] font-[family-name:var(--font-family-body)]"
+                  >
+                    在知乎搜索「{fruit.nameZh || fruit.name}」相关讨论 ↗
+                  </a>
+                </div>
+              )}
+            </div>
+
           </section>
 
           {/* Footnote / Disclaimer */}
@@ -636,17 +662,8 @@ export default function CardPage() {
               onClick={handleShare}
               className="flex-1 flex items-center justify-center gap-2 border-2 border-[var(--accent-primary)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/5 active:bg-[var(--accent-primary)]/10 py-3 px-5 rounded-sm font-[family-name:var(--font-family-button)] text-[length:var(--font-size-button)] font-[number:var(--font-weight-button)] tracking-[var(--letter-spacing-button)] transition-colors cursor-pointer"
             >
-              {copied ? (
-                <>
-                  <Check className="w-5 h-5 text-[var(--accent-primary)]" />
-                  <span className="font-semibold">Copied Link! • 已复制链接</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="w-5 h-5" />
-                  <span>Share Result • 分享结果</span>
-                </>
-              )}
+              <Share2 className="w-5 h-5" />
+              <span>Share Result • 分享结果</span>
             </button>
 
             <button
@@ -662,7 +679,7 @@ export default function CardPage() {
           {manualShareText && (
             <div className="w-full flex flex-col gap-1.5 p-3 rounded-sm border border-[var(--border-color)]/50 bg-[var(--background-surface)]">
               <label className="text-xs font-serif font-medium text-[var(--accent-primary)]">
-                Shareable text & link • 可复制分享文本：
+                可复制分享文本：
               </label>
               <textarea
                 readOnly
@@ -672,7 +689,7 @@ export default function CardPage() {
                 className="w-full text-xs sm:text-sm font-[family-name:var(--font-family-body)] p-2.5 rounded-sm border border-[var(--border-color)]/40 bg-[var(--background-app)] text-[var(--text-primary)] resize-none focus:outline-none focus:border-[var(--accent-primary)]"
               />
               <span className="text-[11px] text-[var(--accent-secondary)] italic font-[family-name:var(--font-family-caption)]">
-                Tip: Click text above to select all, then press Ctrl+C / Cmd+C to copy.
+                提示：长按上方文本选择并复制。
               </span>
             </div>
           )}

@@ -76,7 +76,7 @@ export function BotanicalFruitFrame({
       <span 
         className="relative z-10 leading-none transition-transform duration-400 ease-out hover:scale-110"
         style={{
-          filter: 'saturate(0.82) sepia(0.12) contrast(1.05) drop-shadow(2px 2px 2px color-mix(in srgb, var(--text-primary) 18%, transparent))'
+          filter: 'saturate(0.82) sepia(0.12) contrast(1.05) drop-shadow(2px 2px 2px rgba(44, 24, 16, 0.18))'
         }}
       >
         {emoji}

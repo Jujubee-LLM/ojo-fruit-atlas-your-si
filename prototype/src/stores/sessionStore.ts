@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { setLocalData, getLocalData, removeLocalData } from '@/core/minitool';
 import { Fruit, fruitsData, fruitMap, PERSONALITY_DISCLAIMER_ZH, PERSONALITY_DISCLAIMER_EN } from './fruitsData';
 
 export type ComparisonChoice = 'A' | 'B' | 'Both' | 'Neither' | 'Skip';
@@ -81,80 +82,79 @@ export interface SessionState {
 const STORAGE_KEY = 'fruit-atlas-session';
 const SCHEMA_VERSION = 1;
 
-const loadPersistedState = (): Partial<SessionState> | null => {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const data = JSON.parse(raw);
-    if (!data || typeof data !== 'object') return null;
-    // Discard saves from an incompatible schema instead of producing NaN
-    if (data.schemaVersion !== SCHEMA_VERSION) {
-      window.localStorage.removeItem(STORAGE_KEY);
-      return null;
-    }
-    return data;
-  } catch (err) {
-    console.warn('Failed to parse fruit-atlas-session from localStorage:', err);
-  }
-  return null;
+const buildPersistedPayload = (state: SessionState) => ({
+  schemaVersion: SCHEMA_VERSION,
+  hasSavedSession: state.hasSavedSession,
+  savedStep: state.savedStep,
+  selectedFruits: state.selectedFruits,
+  candidatePool: state.candidatePool,
+  discoverySources: state.discoverySources,
+  fruitStats: state.fruitStats,
+  comparisons: state.comparisons,
+  seenPairs: state.seenPairs,
+  currentPair: state.currentPair,
+  validComparisonsCount: state.validComparisonsCount,
+  isFinished: state.isFinished,
+  provisionalResult: state.provisionalResult,
+  winningFruit: state.winningFruit,
+});
+
+let saveTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingPayload: ReturnType<typeof buildPersistedPayload> | null = null;
+
+const flushPersistedState = () => {
+  if (!pendingPayload) return;
+  const payload = pendingPayload;
+  pendingPayload = null;
+  void setLocalData(STORAGE_KEY, payload);
 };
 
+// 使用平台本地缓存（window.xhs.miniTool），做轻量防抖，避免高频写入。
 const savePersistedState = (state: SessionState) => {
-  if (typeof window === 'undefined') return;
-  try {
-    const payload = {
-      schemaVersion: SCHEMA_VERSION,
-      hasSavedSession: state.hasSavedSession,
-      savedStep: state.savedStep,
-      selectedFruits: state.selectedFruits,
-      candidatePool: state.candidatePool,
-      discoverySources: state.discoverySources,
-      fruitStats: state.fruitStats,
-      comparisons: state.comparisons,
-      seenPairs: state.seenPairs,
-      currentPair: state.currentPair,
-      validComparisonsCount: state.validComparisonsCount,
-      isFinished: state.isFinished,
-      provisionalResult: state.provisionalResult,
-      winningFruit: state.winningFruit,
-    };
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-  } catch (err) {
-    console.warn('Failed to save fruit-atlas-session to localStorage:', err);
-  }
+  pendingPayload = buildPersistedPayload(state);
+  if (saveTimer !== null) clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    flushPersistedState();
+  }, 150);
 };
 
 const clearPersistedStorage = () => {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(STORAGE_KEY);
-  } catch (err) {
-    console.warn('Failed to clear fruit-atlas-session from localStorage:', err);
+  pendingPayload = null;
+  if (saveTimer !== null) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
   }
+  void removeLocalData(STORAGE_KEY);
+};
+
+const loadPersistedState = async (): Promise<Partial<SessionState> | null> => {
+  const { ok, value } = await getLocalData(STORAGE_KEY);
+  if (!ok || !value || typeof value !== 'object') return null;
+  const data = value as Record<string, unknown>;
+  // Discard saves from an incompatible schema instead of producing NaN
+  if (data.schemaVersion !== SCHEMA_VERSION) {
+    void removeLocalData(STORAGE_KEY);
+    return null;
+  }
+  return data as Partial<SessionState>;
 };
 
 export const useSessionStore = create<SessionState>((set, get) => {
-  const persisted = loadPersistedState();
-
   const initialState: SessionState = {
-    hasSavedSession: Boolean(
-      persisted?.hasSavedSession &&
-      persisted.selectedFruits?.length === 4 &&
-      (persisted.candidatePool?.length ?? 0) >= 2
-    ),
-    savedStep: persisted?.savedStep || 'landing',
-    selectedFruits: persisted?.selectedFruits || [],
-    candidatePool: persisted?.candidatePool || [],
-    discoverySources: persisted?.discoverySources || {},
-    fruitStats: persisted?.fruitStats || {},
-    comparisons: persisted?.comparisons || [],
-    seenPairs: persisted?.seenPairs || [],
-    currentPair: persisted?.currentPair || null,
-    validComparisonsCount: persisted?.validComparisonsCount || 0,
-    isFinished: Boolean(persisted?.isFinished),
-    provisionalResult: Boolean(persisted?.provisionalResult),
-    winningFruit: persisted?.winningFruit || null,
+    hasSavedSession: false,
+    savedStep: 'landing',
+    selectedFruits: [],
+    candidatePool: [],
+    discoverySources: {},
+    fruitStats: {},
+    comparisons: [],
+    seenPairs: [],
+    currentPair: null,
+    validComparisonsCount: 0,
+    isFinished: false,
+    provisionalResult: false,
+    winningFruit: null,
 
     toggleFruit: (id: string) => {
       const { selectedFruits } = get();
@@ -885,3 +885,41 @@ export const useSessionStore = create<SessionState>((set, get) => {
 
   return initialState;
 });
+
+// 异步从平台本地缓存恢复会话；仅在用户尚未开始新会话时应用，避免覆盖当前操作。
+export const hydrateSession = async (): Promise<void> => {
+  const persisted = await loadPersistedState();
+  if (!persisted) return;
+
+  const current = useSessionStore.getState();
+  if (
+    current.selectedFruits.length > 0 ||
+    current.candidatePool.length > 0 ||
+    current.savedStep !== 'landing'
+  ) {
+    return;
+  }
+
+  const selectedFruits = persisted.selectedFruits || [];
+  useSessionStore.setState({
+    hasSavedSession: Boolean(
+      persisted.hasSavedSession &&
+        selectedFruits.length === 4 &&
+        (persisted.candidatePool?.length ?? 0) >= 2
+    ),
+    savedStep: persisted.savedStep || 'landing',
+    selectedFruits,
+    candidatePool: persisted.candidatePool || [],
+    discoverySources: persisted.discoverySources || {},
+    fruitStats: persisted.fruitStats || {},
+    comparisons: persisted.comparisons || [],
+    seenPairs: persisted.seenPairs || [],
+    currentPair: persisted.currentPair || null,
+    validComparisonsCount: persisted.validComparisonsCount || 0,
+    isFinished: Boolean(persisted.isFinished),
+    provisionalResult: Boolean(persisted.provisionalResult),
+    winningFruit: persisted.winningFruit || null,
+  });
+};
+
+void hydrateSession();

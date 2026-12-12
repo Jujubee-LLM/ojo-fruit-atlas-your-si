@@ -102,19 +102,8 @@ const packageJsonPath = path.resolve(__dirname, 'package.json');
 const postcssConfigPath = path.resolve(__dirname, 'postcss.config.js');
 const tailwindConfigPath = path.resolve(__dirname, 'tailwind.config.ts');
 const supabaseRuntimeConfigPath = path.resolve(__dirname, 'supabase.config.json');
-const normalizePageId = (value: string | undefined) =>
-  (value || '')
-    .trim()
-    .replace(/^\/+|\/+$/g, '')
-    .replace(/\//g, '-')
-    .replace(/[^A-Za-z0-9_-]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .toLowerCase();
-const buildTargetPage = normalizePageId(process.env.IRISE_BUILD_PAGE);
-const isPageScopedBuild = Boolean(buildTargetPage);
-const isFastPageScopedBuild = isPageScopedBuild && process.env.IRISE_BUILD_FAST === '1';
 const isSharedBundleBuild = process.env.IRISE_BUILD_SHARED === '1';
-const isFastBundleBuild = isFastPageScopedBuild || isSharedBundleBuild;
+const isFastBundleBuild = isSharedBundleBuild;
 const buildOutputPath = process.env.IRISE_BUILD_OUTPUT_DIR
   ? path.resolve(__dirname, process.env.IRISE_BUILD_OUTPUT_DIR)
   : path.resolve(__dirname, isSharedBundleBuild ? '.irise/shared-build' : 'dist');
@@ -124,46 +113,6 @@ const themeArtifactPath = path.resolve(__dirname, 'delivery/artifacts/theme.json
 const reactPackageRoot = path.dirname(require.resolve('react/package.json'));
 const reactDomPackageRoot = path.dirname(require.resolve('react-dom/package.json'));
 const reactDomClientEntry = require.resolve('react-dom/client');
-
-const pagesDir = path.resolve(__dirname, 'src/pages');
-if (!isSharedBundleBuild && !fs.existsSync(pagesDir)) {
-  throw new Error(`Pages directory not found: ${pagesDir}`);
-}
-
-const pageEntryFileNames = new Set(['entry.page.tsx', 'index.page.tsx']);
-
-const discoverPageFiles = () => {
-  const pages: Array<{ name: string; path: string }> = [];
-  const seen = new Set<string>();
-  const addPage = (name: string, filePath: string) => {
-    const normalizedName = normalizePageId(name);
-    if (!normalizedName || seen.has(normalizedName)) {
-      return;
-    }
-    seen.add(normalizedName);
-    pages.push({ name: normalizedName, path: filePath });
-  };
-
-  for (const entry of fs.readdirSync(pagesDir, { withFileTypes: true })) {
-    if (entry.isFile() && entry.name.endsWith('.page.tsx')) {
-      addPage(entry.name.replace(/\.page\.tsx$/, ''), path.resolve(pagesDir, entry.name));
-      continue;
-    }
-    if (!entry.isDirectory()) {
-      continue;
-    }
-    const pageDir = path.resolve(pagesDir, entry.name);
-    for (const pageEntryName of pageEntryFileNames) {
-      const pageEntryPath = path.resolve(pageDir, pageEntryName);
-      if (fs.existsSync(pageEntryPath) && fs.statSync(pageEntryPath).isFile()) {
-        addPage(entry.name, pageEntryPath);
-        break;
-      }
-    }
-  }
-
-  return pages;
-};
 
 const readRequiredJson = (filePath: string) => {
   if (!fs.existsSync(filePath)) {
@@ -188,14 +137,9 @@ const resolvePrototypeVersion = () => {
 };
 
 const prototypeVersion = resolvePrototypeVersion();
-const buildCacheMode = isSharedBundleBuild ? 'shared' : isPageScopedBuild ? 'page' : 'full';
-// Tailwind compiles global.css using IRISE_BUILD_PAGE. File snapshots alone
-// cannot detect this environment-dependent change. Isolate page caches, including
-// their storage, so sequential and concurrent builds cannot reuse sibling CSS.
-const buildCacheScope = buildTargetPage || 'all';
-const buildCacheOutputScope = isPageScopedBuild
-  ? 'page-output-independent'
-  : buildOutputCacheKey || 'dist';
+const buildCacheMode = isSharedBundleBuild ? 'shared' : 'full';
+const buildCacheScope = 'spa';
+const buildCacheOutputScope = buildOutputCacheKey || 'dist';
 const buildCacheName = ['prototype', buildCacheMode, buildCacheScope].join('-');
 const buildCacheVersion = [
   prototypeVersion,
@@ -224,59 +168,6 @@ const appRuntimeConfig = {
   supabaseUrl: typeof supabaseRuntimeConfig.supabaseUrl === 'string' ? supabaseRuntimeConfig.supabaseUrl : '',
   supabaseAnonKey: typeof supabaseRuntimeConfig.supabaseAnonKey === 'string' ? supabaseRuntimeConfig.supabaseAnonKey : '',
 };
-
-const allPageFiles = isSharedBundleBuild ? [] : discoverPageFiles();
-
-const pageFiles = isSharedBundleBuild
-  ? []
-  : buildTargetPage
-    ? allPageFiles.filter((page) => page.name === buildTargetPage)
-    : allPageFiles;
-
-if (!isSharedBundleBuild && pageFiles.length === 0) {
-  const available = allPageFiles.map((page) => page.name).sort().join(', ');
-  throw new Error(
-    buildTargetPage
-      ? `No .page.tsx file found for IRISE_BUILD_PAGE="${buildTargetPage}". Available pages: ${available || '(none)'}`
-      : `No .page.tsx files found in pages directory: ${pagesDir}`
-  );
-}
-
-const validateAppEntryPageForBuild = () => {
-  const appDataPath = path.resolve(__dirname, 'src/data/app.json');
-  const appData = readRequiredJson(appDataPath) as {
-    entryPage?: unknown;
-    pages?: unknown;
-  };
-
-  const entryPage =
-    typeof appData.entryPage === 'string' ? appData.entryPage.trim() : '';
-  if (!entryPage) {
-    throw new Error(`Invalid app.json: "entryPage" is required and must be a non-empty string. File: ${appDataPath}`);
-  }
-
-  if (buildTargetPage) {
-    return;
-  }
-
-  const compiledPageNames = new Set(allPageFiles.map((page) => page.name));
-  if (!compiledPageNames.has(entryPage)) {
-    throw new Error(
-      `Invalid app.json: entryPage "${entryPage}" does not exist in src/pages (*.page.tsx). ` +
-        `Available pages: ${Array.from(compiledPageNames).sort().join(', ')}`
-    );
-  }
-
-  if (Array.isArray(appData.pages) && !appData.pages.includes(entryPage)) {
-    throw new Error(
-      `Invalid app.json: entryPage "${entryPage}" is not included in app.json pages.`
-    );
-  }
-};
-
-if (!isSharedBundleBuild) {
-  validateAppEntryPageForBuild();
-}
 
 const tempEntriesDir = path.resolve(__dirname, '.temp-entries');
 if (!fs.existsSync(tempEntriesDir)) {
@@ -327,77 +218,18 @@ if (__sharedKitExportNames.length === 0) {
   return { shared: wrapperPath };
 };
 
+// ── Standard SPA entry (single-page build) ──
+const spaEntryPath = path.resolve(__dirname, 'src/index.tsx');
+if (!isSharedBundleBuild && !fs.existsSync(spaEntryPath)) {
+  throw new Error(`SPA entry not found: ${spaEntryPath}`);
+}
 const entry = isSharedBundleBuild
   ? buildSharedKitEntry()
-  : pageFiles.reduce(
-      (acc, page) => {
-        const wrapperPath = path.resolve(tempEntriesDir, `${page.name}.ts`);
-        const pageRelativePath = path
-          .relative(tempEntriesDir, page.path)
-          .replace(/\\/g, '/');
-        const normalizedPagePath = pageRelativePath.startsWith('.')
-          ? pageRelativePath
-          : `./${pageRelativePath}`;
+  : { index: spaEntryPath };
 
-        // NOTE: rspack 2.x defaults ``module.parser.javascript.exportsPresence``
-        // to ``'error'``, which means a *static* reference to any export that the
-        // source file does not actually export can become a hard
-        // ``ESModulesLinkingError``. We therefore avoid statically naming even
-        // ``default`` and read it through a computed property before falling
-        // back to PascalCase named-export shapes.
-        const wrapperContent = `// Auto-generated wrapper entry for ${page.name}
-import { initPage } from '../src/core/page-entry';
-import '../src/global.css';
-import * as PageModule from '${normalizedPagePath}';
-
-const pageModule = PageModule as Record<string, unknown>;
-const defaultExport = pageModule["default"];
-
-const exportedComponents = Object.values(PageModule).filter(
-  (exp) => typeof exp === 'function' && /^[A-Z]/.test(exp.name || '')
-);
-
-const PageComponent =
-  (typeof defaultExport === 'function' ? defaultExport : undefined) ??
-  exportedComponents[0];
-
-if (!PageComponent) {
-  throw new Error(
-    'No React page component export found in ${normalizedPagePath}. ' +
-      'Available exports: ' +
-      Object.keys(PageModule).join(', ')
-  );
-}
-
-initPage(PageComponent);
-`;
-
-        writeFileIfChanged(wrapperPath, wrapperContent);
-        acc[page.name] = wrapperPath;
-        return acc;
-      },
-      {} as Record<string, string>
-    );
-// ── Standard SPA entry (for static hosting: Vercel / Netlify / Cloudflare) ──
-const spaEntryPath = path.resolve(__dirname, 'src/index.tsx');
-const spaEntry = fs.existsSync(spaEntryPath) ? { index: spaEntryPath } : {};
-
-const { pageTemplate, legacyStylesheetPatterns } = require('./tools/page-html-template.cjs')(__dirname);
-const htmlPlugins = isSharedBundleBuild
+const spaHtmlPlugin = isSharedBundleBuild
   ? []
-  : pageFiles.map((page) => {
-      const pageTitle = `${page.name.charAt(0).toUpperCase() + page.name.slice(1)} - App`;
-      return new rspack.HtmlRspackPlugin({
-        template: pageTemplate(page.name),
-        filename: `${page.name}.html`,
-        chunks: [page.name],
-        inject: 'body',
-        templateParameters: { title: pageTitle },
-        minify: !isDev,
-      });
-    });
-const spaHtmlPlugin = fs.existsSync(spaEntryPath)
-  ? [
+  : [
       new rspack.HtmlRspackPlugin({
         template: path.resolve(__dirname, 'index.html'),
         filename: 'index.html',
@@ -405,16 +237,12 @@ const spaHtmlPlugin = fs.existsSync(spaEntryPath)
         inject: 'body',
         minify: !isDev,
       }),
-    ]
-  : [];
-
-const publicStylesheets = legacyStylesheetPatterns(pageFiles.map((page) => page.name));
+    ];
 
 class InlineAssetsPlugin {
   // @ts-ignore - Compiler type compatibility issue in rspack definitions.
   apply(compiler: rspack.Compiler) {
     if (isDev) return;
-    if (isFastPageScopedBuild) return;
     if (isSharedBundleBuild) return;
 
     compiler.hooks.afterEmit.tapAsync('InlineAssetsPlugin', (compilation, callback) => {
@@ -448,32 +276,7 @@ class InlineAssetsPlugin {
             const htmlPath = path.resolve(outputPath, htmlFile);
             let html = fs.readFileSync(htmlPath, 'utf-8');
 
-            if (storeData || themeData) {
-              const jsonScript = `
-  <script>
-    window.__INLINE_DATA__ = {
-      store: ${JSON.stringify(storeData)},
-      theme: ${JSON.stringify(themeData)}
-    };
-  </script>`;
-
-              if (html.includes('</head>')) {
-                html = html.replace('</head>', `${jsonScript}\n</head>`);
-              } else if (html.includes('<body')) {
-                html = html.replace(/<body([^>]*)>/, `${jsonScript}\n<body$1>`);
-              }
-            }
-
-            html = html.replace(
-              /<script[^>]*src="([^"]+\.js)"[^>]*><\/script>/gi,
-              (match, src) => {
-                if (src.startsWith('http://') || src.startsWith('https://')) return match;
-                const jsPath = path.resolve(outputPath, src.replace(/^\//, ''));
-                if (!fs.existsSync(jsPath)) return match;
-                return `<script>${fs.readFileSync(jsPath, 'utf-8')}</script>`;
-              }
-            );
-
+            // 小工具容器禁止内联脚本，也不允许注入内联数据脚本；脚本保持外置 <script src>。
             html = html.replace(
               /<link[^>]*href="([^"]+\.css)"[^>]*>/gi,
               (match, href) => {
@@ -489,7 +292,6 @@ class InlineAssetsPlugin {
 
           fs.readdirSync(outputPath).forEach((file) => {
             if (
-              file.endsWith('.js') ||
               file.endsWith('.js.map') ||
               file.endsWith('.css') ||
               file.endsWith('.css.map')
@@ -497,12 +299,6 @@ class InlineAssetsPlugin {
               fs.unlinkSync(path.resolve(outputPath, file));
             }
           });
-
-          if (isPageScopedBuild) {
-            // Page-scoped builds emit only the HTML frame and directly referenced assets.
-            callback();
-            return;
-          }
 
           const copyJsonDir = (fromDir: string, toDir: string) => {
             if (!fs.existsSync(fromDir)) return;
@@ -609,12 +405,14 @@ class InlineAssetsPlugin {
 export default defineConfig({
   name: buildCacheName,
   bail: true,
+  // 小工具容器基线为 Android 8.1 出场 WebView / Chrome 61，产物目标 ES2017。
+  target: ['web', 'es2017'],
   stats: {
     preset: 'errors-warnings',
     errorDetails: true,
     moduleTrace: true,
   },
-  entry: { ...entry, ...spaEntry },
+  entry,
   output: {
     path: buildOutputPath,
     filename: isDev || isFastBundleBuild ? '[name].js' : '[name].[contenthash].js',
@@ -656,13 +454,14 @@ export default defineConfig({
         ],
       },
       {
-        test: /\.tsx?$/,
+        test: /\.[jt]sx?$/,
         exclude: /node_modules/,
         use: [
           {
             loader: 'builtin:swc-loader',
             options: {
               jsc: {
+                target: 'es2017',
                 parser: {
                   syntax: 'typescript',
                   tsx: true,
@@ -685,6 +484,26 @@ export default defineConfig({
         type: 'javascript/auto',
       },
       {
+        // 依赖可能携带 ES2018+ 语法（可选链 / 空值合并等），需一并转译到 Chrome 61 / ES2017，
+        // 否则最终 bundle 在 Chrome 61 解析阶段直接失败。
+        test: /\.(?:cjs|mjs|js)$/,
+        include: /node_modules/,
+        use: [
+          {
+            loader: 'builtin:swc-loader',
+            options: {
+              jsc: {
+                target: 'es2017',
+                parser: {
+                  syntax: 'ecmascript',
+                  jsx: false,
+                },
+              },
+            },
+          },
+        ],
+      },
+      {
         test: /\.css$/,
         use: ['style-loader', 'css-loader', 'postcss-loader'],
       },
@@ -699,12 +518,10 @@ export default defineConfig({
     ],
   },
   plugins: [
-    ...htmlPlugins,
     ...spaHtmlPlugin,
-    ...(publicStylesheets.length ? [new rspack.CopyRspackPlugin({ patterns: publicStylesheets })] : []),
     new InlineAssetsPlugin(),
-    ...(!isDev && !isSharedBundleBuild && !isFastPageScopedBuild
-      ? [new rspack.optimize.LimitChunkCountPlugin({ maxChunks: pageFiles.length + (fs.existsSync(spaEntryPath) ? 1 : 0) })]
+    ...(!isDev && !isSharedBundleBuild
+      ? [new rspack.optimize.LimitChunkCountPlugin({ maxChunks: 1 })]
       : []),
     new rspack.NormalModuleReplacementPlugin(
       /^react\/jsx-dev-runtime$/,
