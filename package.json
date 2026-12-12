@@ -3,5 +3,6 @@
   "private": true,
   "scripts": {
     "build": "cd prototype && npm ci && npm run build"
-  }
+  },
+  "type": "module"
 }
