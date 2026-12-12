@@ -123,3 +123,79 @@ canvas {
   --safe-area-inset-right: env(safe-area-inset-right, 0px);
 }
 /* irise-theme-vars:end */
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 700;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 700;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+.font-serif {
+  font-family: "EB Garamond", serif;
+}
+
+html {
+  font-synthesis-style: none;
+}
+
+:lang(zh), [lang=zh] {
+  font-synthesis: none;
+}

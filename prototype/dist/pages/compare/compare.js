@@ -479,83 +479,6 @@ video {
   display: none;
 }
 :root{
-  --accent-primary: #2D5016;
-  --accent-secondary: #4A7C2F;
-  --accent-tertiary: #6B1E2E;
-  --background-app: #F7F0E6;
-  --background-surface: #FDFAF5;
-  --border-color: #8B7355;
-  --coverage: Latin;
-  --fallback: serif;
-  --family: "EB Garamond", serif;
-  --font-family-body: "EB Garamond", serif;
-  --font-family-body-lg: "EB Garamond", serif;
-  --font-family-button: "Playfair Display", serif;
-  --font-family-caption: "EB Garamond", serif;
-  --font-family-display: "Playfair Display", serif;
-  --font-family-h1: "Playfair Display", serif;
-  --font-family-h2: "Playfair Display", serif;
-  --font-family-h3: "Playfair Display", serif;
-  --font-size-body: 1rem;
-  --font-size-body-lg: 1.125rem;
-  --font-size-button: 1.125rem;
-  --font-size-caption: 0.875rem;
-  --font-size-display: 3.5rem;
-  --font-size-h1: 2.5rem;
-  --font-size-h2: 2rem;
-  --font-size-h3: 1.5rem;
-  --font-weight-body: 400;
-  --font-weight-body-lg: 400;
-  --font-weight-button: 500;
-  --font-weight-caption: 400;
-  --font-weight-display: 700;
-  --font-weight-h1: 600;
-  --font-weight-h2: 500;
-  --font-weight-h3: 500;
-  --letter-spacing-body: normal;
-  --letter-spacing-body-lg: normal;
-  --letter-spacing-button: 0.02em;
-  --letter-spacing-caption: normal;
-  --letter-spacing-display: -0.02em;
-  --letter-spacing-h1: -0.01em;
-  --letter-spacing-h2: normal;
-  --letter-spacing-h3: normal;
-  --line-height-body: 1.6;
-  --line-height-body-lg: 1.6;
-  --line-height-button: 1.2;
-  --line-height-caption: 1.5;
-  --line-height-display: 1.1;
-  --line-height-h1: 1.2;
-  --line-height-h2: 1.3;
-  --line-height-h3: 1.4;
-  --nav-height: 4rem;
-  --reading-width: 65ch;
-  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-area-inset-left: env(safe-area-inset-left, 0px);
-  --safe-area-inset-right: env(safe-area-inset-right, 0px);
-  --safe-area-inset-top: env(safe-area-inset-top, 0px);
-  --source: https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400 0,500 0,600 0,700 1,400 1,500 1,600 1,700&display=swap;
-  --spacing-base: 1.5rem;
-  --spacing-comfortable: 2rem;
-  --spacing-loose: 3rem;
-  --spacing-macro: 6rem;
-  --spacing-micro: 0.25rem;
-  --spacing-section: 4rem;
-  --spacing-section-y: 5rem;
-  --spacing-snug: 1rem;
-  --spacing-tight: 0.5rem;
-  --text-inverse: #F7F0E6;
-  --text-primary: #2C1810;
-  --text-secondary: #4A7C2F;
-  --backgroundApp: #F7F0E6;
-  --backgroundSurface: #FDFAF5;
-  --textPrimary: #2C1810;
-  --textSecondary: #4A7C2F;
-  --textInverse: #F7F0E6;
-  --accentPrimary: #2D5016;
-  --accentSecondary: #4A7C2F;
-  --accentTertiary: #6B1E2E;
-  --borderColor: #8B7355;
   --color-background-app: 35.294 51.515% 93.529%;
   --color-backgroundApp: 35.294 51.515% 93.529%;
   --color-bg-app: 35.294 51.515% 93.529%;
@@ -600,6 +523,15 @@ video {
   --color-accentTertiary-alpha: 1;
   --color-border-color-alpha: 1;
   --color-borderColor-alpha: 1;
+  --spacing-micro: 0.25rem;
+  --spacing-tight: 0.5rem;
+  --spacing-snug: 1rem;
+  --spacing-base: 1.5rem;
+  --spacing-comfortable: 2rem;
+  --spacing-loose: 3rem;
+  --spacing-section: 4rem;
+  --spacing-section-y: 5rem;
+  --spacing-macro: 6rem;
 }
 .container{
   width: 100%;
@@ -650,35 +582,62 @@ video {
 .sticky{
   position: sticky;
 }
-.inset-\\[8\\%\\]{
-  inset: 8%;
+.-bottom-6{
+  bottom: -1.5rem;
 }
-.-bottom-2{
-  bottom: -0.5rem;
+.-left-2{
+  left: -0.5rem;
 }
 .-right-1{
   right: -0.25rem;
 }
+.-right-3{
+  right: -0.75rem;
+}
 .-top-1{
   top: -0.25rem;
 }
-.-top-2{
-  top: -0.5rem;
+.-top-4{
+  top: -1rem;
+}
+.bottom-0{
+  bottom: 0px;
 }
 .bottom-2\\.5{
   bottom: 0.625rem;
 }
+.bottom-\\[15\\%\\]{
+  bottom: 15%;
+}
+.left-0{
+  left: 0px;
+}
+.left-1\\/2{
+  left: 50%;
+}
 .left-2\\.5{
   left: 0.625rem;
 }
+.right-0{
+  right: 0px;
+}
 .right-2\\.5{
   right: 0.625rem;
+}
+.top-0{
+  top: 0px;
+}
+.top-1\\/2{
+  top: 50%;
 }
 .top-2\\.5{
   top: 0.625rem;
 }
 .z-10{
   z-index: 10;
+}
+.z-20{
+  z-index: 20;
 }
 .mx-auto{
   margin-left: auto;
@@ -798,6 +757,9 @@ video {
 .h-\\[1px\\]{
   height: 1px;
 }
+.h-\\[30\\%\\]{
+  height: 30%;
+}
 .h-full{
   height: 100%;
 }
@@ -831,6 +793,15 @@ video {
 .w-8{
   width: 2rem;
 }
+.w-\\[1px\\]{
+  width: 1px;
+}
+.w-\\[30\\%\\]{
+  width: 30%;
+}
+.w-\\[35\\%\\]{
+  width: 35%;
+}
 .w-full{
   width: 100%;
 }
@@ -861,17 +832,16 @@ video {
 .flex-1{
   flex: 1 1 0%;
 }
-.-rotate-\\[45deg\\]{
-  --tw-rotate: -45deg;
+.-translate-x-1\\/2{
+  --tw-translate-x: -50%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-.rotate-\\[135deg\\]{
-  --tw-rotate: 135deg;
+.-translate-y-1\\/2{
+  --tw-translate-y: -50%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-.scale-110{
-  --tw-scale-x: 1.1;
-  --tw-scale-y: 1.1;
+.rotate-\\[12deg\\]{
+  --tw-rotate: 12deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 .scale-\\[1\\.01\\]{
@@ -942,6 +912,9 @@ video {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.whitespace-nowrap{
+  white-space: nowrap;
+}
 .rounded{
   border-radius: 0.25rem;
 }
@@ -953,6 +926,9 @@ video {
 }
 .rounded-full{
   border-radius: 9999px;
+}
+.rounded-sm{
+  border-radius: 0.125rem;
 }
 .rounded-xl{
   border-radius: 0.75rem;
@@ -1013,6 +989,9 @@ video {
 }
 .bg-\\[var\\(--background-surface\\)\\]{
   background-color: var(--background-surface);
+}
+.bg-\\[var\\(--border-color\\)\\]{
+  background-color: var(--border-color);
 }
 .bg-gradient-to-r{
   background-image: linear-gradient(to right, var(--tw-gradient-stops));
@@ -1088,6 +1067,10 @@ video {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
 }
+.py-\\[2px\\]{
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
 .pb-2{
   padding-bottom: 0.5rem;
 }
@@ -1105,6 +1088,9 @@ video {
 }
 .font-\\[family-name\\:var\\(--font-family-button\\)\\]{
   font-family: var(--font-family-button);
+}
+.font-\\[family-name\\:var\\(--font-family-caption\\)\\]{
+  font-family: var(--font-family-caption);
 }
 .font-\\[family-name\\:var\\(--font-family-display\\)\\]{
   font-family: var(--font-family-display);
@@ -1139,6 +1125,9 @@ video {
 }
 .text-\\[8rem\\]{
   font-size: 8rem;
+}
+.text-\\[9px\\]{
+  font-size: 9px;
 }
 .text-base{
   font-size: 1rem;
@@ -1235,6 +1224,9 @@ video {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
+.opacity-25{
+  opacity: 0.25;
+}
 .opacity-40{
   opacity: 0.4;
 }
@@ -1246,12 +1238,6 @@ video {
 }
 .opacity-75{
   opacity: 0.75;
-}
-.opacity-80{
-  opacity: 0.8;
-}
-.opacity-95{
-  opacity: 0.95;
 }
 .shadow-inner{
   --tw-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
@@ -1273,23 +1259,17 @@ video {
   --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-.ring{
-  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
-}
-.ring-2{
-  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
-}
 .ring-4{
   --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
-.drop-shadow-sm{
-  --tw-drop-shadow: drop-shadow(0 1px 1px rgb(0 0 0 / 0.05));
+.drop-shadow{
+  --tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.sepia{
+  --tw-sepia: sepia(100%);
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 .filter{
@@ -1445,67 +1425,160 @@ canvas {
   --safe-area-inset-right: env(safe-area-inset-right, 0px);
 }
 /* irise-theme-vars:end */
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 700;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 700;
+  src: local("Noto Serif SC"), local("Source Han Serif SC"), local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+.font-serif {
+  font-family: "EB Garamond", serif;
+}
+
+html {
+  font-synthesis-style: none;
+}
+
+:lang(zh), [lang=zh] {
+  font-synthesis: none;
+}
+
 .hover\\:scale-110:hover{
   --tw-scale-x: 1.1;
   --tw-scale-y: 1.1;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
+
 .hover\\:border-\\[var\\(--accent-primary\\)\\]:hover{
   border-color: var(--accent-primary);
 }
+
 .hover\\:border-\\[var\\(--accent-secondary\\)\\]:hover{
   border-color: var(--accent-secondary);
 }
+
 .hover\\:bg-\\[var\\(--accent-secondary\\)\\]:hover{
   background-color: var(--accent-secondary);
 }
+
 .hover\\:bg-\\[var\\(--background-app\\)\\]:hover{
   background-color: var(--background-app);
 }
+
 .hover\\:bg-\\[var\\(--background-surface\\)\\]:hover{
   background-color: var(--background-surface);
 }
+
 .hover\\:text-\\[var\\(--accent-primary\\)\\]:hover{
   color: var(--accent-primary);
 }
+
 .hover\\:text-\\[var\\(--accent-tertiary\\)\\]:hover{
   color: var(--accent-tertiary);
 }
+
 .hover\\:shadow-md:hover{
   --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
+
 .focus\\:outline-none:focus{
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
+
 .focus\\:ring-2:focus{
   --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
+
 .active\\:scale-95:active{
   --tw-scale-x: .95;
   --tw-scale-y: .95;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
+
 .active\\:scale-\\[0\\.98\\]:active{
   --tw-scale-x: 0.98;
   --tw-scale-y: 0.98;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
+
 .group:hover .group-hover\\:scale-105{
   --tw-scale-x: 1.05;
   --tw-scale-y: 1.05;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
+
 .group:hover .group-hover\\:bg-\\[var\\(--accent-primary\\)\\]{
   background-color: var(--accent-primary);
 }
+
 .group:hover .group-hover\\:text-\\[var\\(--text-inverse\\)\\]{
   color: var(--text-inverse);
 }
+
 @media (min-width: 640px){
   .sm\\:mb-8{
     margin-bottom: 2rem;
@@ -1570,6 +1643,7 @@ canvas {
     line-height: 1rem;
   }
 }
+
 @media (min-width: 768px){
   .md\\:mb-3{
     margin-bottom: 0.75rem;
@@ -19883,15 +19957,20 @@ function sessionStore_unsupported_iterable_to_array(o, minLen) {
 
 
 var STORAGE_KEY = 'fruit-atlas-session';
+var SCHEMA_VERSION = 1;
 var sessionStore_loadPersistedState = function loadPersistedState() {
     if (typeof window === 'undefined') return null;
     try {
         var raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) return null;
         var data = JSON.parse(raw);
-        if (data && (typeof data === "undefined" ? "undefined" : sessionStore_type_of(data)) === 'object') {
-            return data;
+        if (!data || (typeof data === "undefined" ? "undefined" : sessionStore_type_of(data)) !== 'object') return null;
+        // Discard saves from an incompatible schema instead of producing NaN
+        if (data.schemaVersion !== SCHEMA_VERSION) {
+            window.localStorage.removeItem(STORAGE_KEY);
+            return null;
         }
+        return data;
     } catch (err) {
         console.warn('Failed to parse fruit-atlas-session from localStorage:', err);
     }
@@ -19901,6 +19980,7 @@ var sessionStore_savePersistedState = function savePersistedState(state) {
     if (typeof window === 'undefined') return;
     try {
         var payload = {
+            schemaVersion: SCHEMA_VERSION,
             hasSavedSession: state.hasSavedSession,
             savedStep: state.savedStep,
             selectedFruits: state.selectedFruits,
@@ -19929,10 +20009,11 @@ var sessionStore_clearPersistedStorage = function clearPersistedStorage() {
     }
 };
 var useSessionStore = zustand_wrapper_create(function(set, get) {
-    var _persisted_selectedFruits;
+    var _ref;
+    var _persisted_selectedFruits, _persisted_candidatePool;
     var persisted = sessionStore_loadPersistedState();
     var initialState = {
-        hasSavedSession: Boolean((persisted === null || persisted === void 0 ? void 0 : persisted.hasSavedSession) && ((_persisted_selectedFruits = persisted.selectedFruits) === null || _persisted_selectedFruits === void 0 ? void 0 : _persisted_selectedFruits.length) === 4),
+        hasSavedSession: Boolean((persisted === null || persisted === void 0 ? void 0 : persisted.hasSavedSession) && ((_persisted_selectedFruits = persisted.selectedFruits) === null || _persisted_selectedFruits === void 0 ? void 0 : _persisted_selectedFruits.length) === 4 && ((_ref = (_persisted_candidatePool = persisted.candidatePool) === null || _persisted_candidatePool === void 0 ? void 0 : _persisted_candidatePool.length) !== null && _ref !== void 0 ? _ref : 0) >= 2),
         savedStep: (persisted === null || persisted === void 0 ? void 0 : persisted.savedStep) || 'landing',
         selectedFruits: (persisted === null || persisted === void 0 ? void 0 : persisted.selectedFruits) || [],
         candidatePool: (persisted === null || persisted === void 0 ? void 0 : persisted.candidatePool) || [],
@@ -19969,6 +20050,12 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
             });
         },
         setSavedStep: function setSavedStep(step) {
+            set({
+                savedStep: step
+            });
+            sessionStore_savePersistedState(get());
+        },
+        setStep: function setStep(step) {
             set({
                 savedStep: step
             });
@@ -20052,8 +20139,8 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                     }
                 }
             };
-            // 1. Similarity Strategy (25% -> 4 fruits)
-            pickCandidates('Similarity', 4, function(f) {
+            // 1. Similarity Strategy (25% -> 5 fruits)
+            pickCandidates('Similarity', 5, function(f) {
                 var score = 0;
                 if (seedCategories.has(f.category)) score += 3;
                 if (f.relatedFruitIds.some(function(r) {
@@ -20068,43 +20155,92 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 }).length;
             });
             // 3. Texture Strategy (15% -> 3 fruits)
+            // Require at least 2 shared texture tags, not just 1.
             pickCandidates('Texture Affinity', 3, function(f) {
-                return f.textureTags.filter(function(t) {
+                var shared = f.textureTags.filter(function(t) {
                     return seedTextures.has(t);
                 }).length;
+                return shared >= 2 ? shared : 0;
             });
             // 4. Visual Strategy (10% -> 2 fruits)
             pickCandidates('Visual Harmony', 2, function(f) {
-                return seedColors.has(f.color) ? 2 : 1;
-            });
-            // 5. Season & Context Strategy (10% -> 2 fruits)
-            pickCandidates('Seasonal Context', 2, function(f) {
                 var score = 0;
-                if (seedSeasons.has(f.season)) score += 1;
-                score += f.contextTags.filter(function(c) {
-                    return seedContexts.has(c);
-                }).length;
-                return score;
-            });
-            // 6. Serendipity Strategy (20% -> 2 fruits)
-            pickCandidates('Serendipity', 2, function(f) {
-                var score = 1;
+                if (seedColors.has(f.color)) score += 3;
                 score += f.vibeTags.filter(function(v) {
                     return seedVibes.has(v);
                 }).length;
                 return score;
-            }, function(f) {
-                return !seedCategories.has(f.category);
             });
-            // Fallback if pool is under 20: fill with highest serendipity
-            while(pool.size < 20){
+            // 5. Season & Context Strategy (10% -> 2 fruits)
+            // Require a shared season AND a shared context tag.
+            pickCandidates('Seasonal Context', 2, function(f) {
+                var seasonMatch = seedSeasons.has(f.season) ? 1 : 0;
+                var contextMatch = f.contextTags.filter(function(c) {
+                    return seedContexts.has(c);
+                }).length;
+                return seasonMatch + contextMatch >= 2 ? seasonMatch + contextMatch : 0;
+            });
+            // 6. Serendipity Strategy (10% -> 1 fruit)
+            // Narrowed: prefer a different category that still shares a flavor or
+            // texture trait, instead of excluding the seed category entirely.
+            pickCandidates('Serendipity', 1, function(f) {
+                var score = 1;
+                score += f.vibeTags.filter(function(v) {
+                    return seedVibes.has(v);
+                }).length;
+                score += f.flavorTags.filter(function(t) {
+                    return seedFlavors.has(t);
+                }).length * 2;
+                return score;
+            }, function(f) {
+                return !seedCategories.has(f.category) && (f.flavorTags.some(function(t) {
+                    return seedFlavors.has(t);
+                }) || f.textureTags.some(function(t) {
+                    return seedTextures.has(t);
+                }));
+            });
+            // Deterministic fallback: fill by multi-dimensional similarity to the
+            // user's seeds, never randomly. Category match weighs most, then flavor,
+            // then texture, then vibe.
+            if (pool.size < 20) {
                 var remaining = fruitsData.filter(function(f) {
                     return !pool.has(f.id);
+                }).map(function(f) {
+                    return {
+                        fruit: f,
+                        score: (seedCategories.has(f.category) ? 3 : 0) + f.flavorTags.filter(function(t) {
+                            return seedFlavors.has(t);
+                        }).length * 2 + f.textureTags.filter(function(t) {
+                            return seedTextures.has(t);
+                        }).length + f.vibeTags.filter(function(v) {
+                            return seedVibes.has(v);
+                        }).length
+                    };
+                }).sort(function(a, b) {
+                    return b.score - a.score || a.fruit.id.localeCompare(b.fruit.id);
                 });
-                if (remaining.length === 0) break;
-                var nextFruit = remaining[Math.floor(Math.random() * remaining.length)];
-                pool.add(nextFruit.id);
-                discoverySources[nextFruit.id] = 'Serendipity';
+                var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
+                try {
+                    for(var _iterator = remaining[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true){
+                        var item = _step.value;
+                        if (pool.size >= 20) break;
+                        pool.add(item.fruit.id);
+                        discoverySources[item.fruit.id] = 'Similarity';
+                    }
+                } catch (err) {
+                    _didIteratorError = true;
+                    _iteratorError = err;
+                } finally{
+                    try {
+                        if (!_iteratorNormalCompletion && _iterator.return != null) {
+                            _iterator.return();
+                        }
+                    } finally{
+                        if (_didIteratorError) {
+                            throw _iteratorError;
+                        }
+                    }
+                }
             }
             var candidateList = Array.from(pool);
             // Fair baseline ranking: ALL candidates start at EQUAL 1000 rating & 350 uncertainty
@@ -20124,6 +20260,7 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 };
             });
             var nextState = {
+                selectedFruits: selectedFruits,
                 candidatePool: candidateList,
                 discoverySources: discoverySources,
                 fruitStats: initialStats,
@@ -20142,31 +20279,140 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
             get().nextRound();
         },
         nextRound: function nextRound() {
+            var _ref, _ref1;
+            var _fruitStats_chosen_, _fruitStats_chosen_1;
             var _get = get(), candidatePool = _get.candidatePool, fruitStats = _get.fruitStats, validComparisonsCount = _get.validComparisonsCount, seenPairs = _get.seenPairs, prevPair = _get.currentPair;
             if (candidatePool.length < 2) return;
+            // Stopping Condition 0: Absolute total-round ceiling.
+            // Skip does not increment validComparisonsCount, so without this a user
+            // who skips repeatedly could loop far past the intended length.
+            var totalRounds = get().comparisons.length;
+            if (totalRounds >= 36) {
+                get().finishGame();
+                return;
+            }
             // Stopping Condition 1: Absolute ceiling of 24 valid comparisons
             if (validComparisonsCount >= 24) {
                 get().finishGame();
                 return;
             }
-            // Stopping Condition 2: Min 12, typically 12-20 valid comparisons with clear decisive winner
+            // Stopping Condition 2: Min 12, typically 12-20 valid comparisons.
+            // Uses confidence intervals instead of a fixed rating gap, because the
+            // Elo K-factor (up to 48) can open 40+ points in a single match — a fixed
+            // 80-point threshold would stop too early on thin evidence.
             if (validComparisonsCount >= 12) {
-                var _fruitStats_leader, _fruitStats_runnerUp, _fruitStats_leader1;
                 var sorted = _to_consumable_array(candidatePool).sort(function(a, b) {
                     var _fruitStats_b, _fruitStats_a;
                     return (((_fruitStats_b = fruitStats[b]) === null || _fruitStats_b === void 0 ? void 0 : _fruitStats_b.rating) || 0) - (((_fruitStats_a = fruitStats[a]) === null || _fruitStats_a === void 0 ? void 0 : _fruitStats_a.rating) || 0);
                 });
                 var leader = sorted[0];
                 var runnerUp = sorted[1];
-                var diff = (((_fruitStats_leader = fruitStats[leader]) === null || _fruitStats_leader === void 0 ? void 0 : _fruitStats_leader.rating) || 0) - (((_fruitStats_runnerUp = fruitStats[runnerUp]) === null || _fruitStats_runnerUp === void 0 ? void 0 : _fruitStats_runnerUp.rating) || 0);
-                var leaderGames = ((_fruitStats_leader1 = fruitStats[leader]) === null || _fruitStats_leader1 === void 0 ? void 0 : _fruitStats_leader1.comparisons) || 0;
-                // Decisive win: separation > 80 rating points and leader has played at least 3 matches
-                if (validComparisonsCount >= 20 || diff >= 80 && leaderGames >= 3 && validComparisonsCount >= 14) {
-                    get().finishGame();
-                    return;
+                var leaderStats = fruitStats[leader];
+                var runnerUpStats = fruitStats[runnerUp];
+                if (leaderStats && runnerUpStats) {
+                    var diff = leaderStats.rating - runnerUpStats.rating;
+                    var leaderGames = leaderStats.comparisons || 0;
+                    // Standard error approximated as uncertainty / 2
+                    var combinedSe = (leaderStats.uncertainty + runnerUpStats.uncertainty) / 4;
+                    // Statistically separable: gap exceeds combined standard error,
+                    // leader has played enough matches, and we are past the minimum.
+                    var isSeparable = diff > combinedSe && leaderGames >= 3;
+                    if (validComparisonsCount >= 20 || isSeparable && validComparisonsCount >= 14) {
+                        get().finishGame();
+                        return;
+                    }
                 }
             }
+            var _get1 = get(), comparisons = _get1.comparisons, selectedFruits = _get1.selectedFruits;
+            // Seed coverage guarantee: in the first 8 rounds, any seed fruit that
+            // has not yet appeared gets priority. This ensures the user's own
+            // selections are always actually tested, regardless of scoring.
+            var seedCoveragePair = function() {
+                if (validComparisonsCount >= 8) return null;
+                // Fall back to the first 4 pool entries if selectedFruits is missing,
+                // because confirmSelection always seeds the pool with them first.
+                var seeds = selectedFruits.length === 4 ? selectedFruits : candidatePool.slice(0, 4);
+                var uncovered = seeds.filter(function(id) {
+                    var _fruitStats_id;
+                    return (((_fruitStats_id = fruitStats[id]) === null || _fruitStats_id === void 0 ? void 0 : _fruitStats_id.comparisons) || 0) === 0;
+                });
+                if (uncovered.length === 0) return null;
+                var seedId = uncovered[0];
+                // Pair with the most relevant partner: prefer same category, then
+                // shared flavor, then shared texture. Uncertainty is useless here
+                // because all candidates start at an identical 350.
+                var seedFruit = fruitMap[seedId];
+                var seedCats = new Set(seeds.map(function(id) {
+                    var _fruitMap_id;
+                    return (_fruitMap_id = fruitMap[id]) === null || _fruitMap_id === void 0 ? void 0 : _fruitMap_id.category;
+                }).filter(Boolean));
+                var seedFlav = new Set(seeds.flatMap(function(id) {
+                    var _fruitMap_id;
+                    return ((_fruitMap_id = fruitMap[id]) === null || _fruitMap_id === void 0 ? void 0 : _fruitMap_id.flavorTags) || [];
+                }));
+                var seedTex = new Set(seeds.flatMap(function(id) {
+                    var _fruitMap_id;
+                    return ((_fruitMap_id = fruitMap[id]) === null || _fruitMap_id === void 0 ? void 0 : _fruitMap_id.textureTags) || [];
+                }));
+                var partners = candidatePool.filter(function(id) {
+                    return id !== seedId;
+                }).filter(function(id) {
+                    return !seenPairs.includes([
+                        seedId,
+                        id
+                    ].sort().join('::'));
+                }).map(function(id) {
+                    var f = fruitMap[id];
+                    var relevance = 0;
+                    if (f && seedCats.has(f.category)) relevance += 3;
+                    if (f) relevance += f.flavorTags.filter(function(t) {
+                        return seedFlav.has(t);
+                    }).length * 2;
+                    if (f) relevance += f.textureTags.filter(function(t) {
+                        return seedTex.has(t);
+                    }).length;
+                    return {
+                        id: id,
+                        relevance: relevance
+                    };
+                }).sort(function(a, b) {
+                    return b.relevance - a.relevance || a.id.localeCompare(b.id);
+                }).map(function(item) {
+                    return item.id;
+                });
+                if (partners.length === 0) return null;
+                return [
+                    seedId,
+                    partners[0]
+                ];
+            }();
+            if (seedCoveragePair) {
+                var _ref2, _ref3;
+                var _fruitStats_sa, _fruitStats_sb;
+                var _seedCoveragePair = sessionStore_sliced_to_array(seedCoveragePair, 2), sa = _seedCoveragePair[0], sb = _seedCoveragePair[1];
+                var ra = (_ref2 = (_fruitStats_sa = fruitStats[sa]) === null || _fruitStats_sa === void 0 ? void 0 : _fruitStats_sa.rating) !== null && _ref2 !== void 0 ? _ref2 : 1000;
+                var rb = (_ref3 = (_fruitStats_sb = fruitStats[sb]) === null || _fruitStats_sb === void 0 ? void 0 : _fruitStats_sb.rating) !== null && _ref3 !== void 0 ? _ref3 : 1000;
+                var ordered = ra > rb || ra === rb && sa < sb ? [
+                    sa,
+                    sb
+                ] : [
+                    sb,
+                    sa
+                ];
+                set({
+                    currentPair: ordered,
+                    savedStep: 'compare'
+                });
+                sessionStore_savePersistedState(get());
+                return;
+            }
             var availablePairs = [];
+            // Count how often the user actually chose each fruit
+            var chosenCount = {};
+            comparisons.forEach(function(c) {
+                if (c.choice === 'A') chosenCount[c.pair[0]] = (chosenCount[c.pair[0]] || 0) + 1;
+                else if (c.choice === 'B') chosenCount[c.pair[1]] = (chosenCount[c.pair[1]] || 0) + 1;
+            });
             for(var i = 0; i < candidatePool.length; i++){
                 for(var j = i + 1; j < candidatePool.length; j++){
                     var idA = candidatePool[i];
@@ -20191,21 +20437,26 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                     var explorationBonus = (1 / (1 + statsA.comparisons) + 1 / (1 + statsB.comparisons)) * 40;
                     // 2. Ranking uncertainty
                     var uncertaintyBonus = (statsA.uncertainty + statsB.uncertainty) / 700 * 30;
-                    // 3. Competitive potential
+                    // 3. Competitive potential (no rating-based self-reinforcement)
                     var competitiveBonus = 0;
                     if (validComparisonsCount >= 6) {
                         var ratingDiff = Math.abs(statsA.rating - statsB.rating);
                         competitiveBonus = Math.max(0, 30 - ratingDiff / 10);
-                        if (statsA.rating > 1050 && statsB.rating > 1050) {
-                            competitiveBonus += 25;
-                        }
                     }
                     // 4. Consecutive repetition penalty
                     var recencyPenalty = 0;
                     if (prevPair && (prevPair.includes(idA) || prevPair.includes(idB))) {
                         recencyPenalty = -25;
                     }
-                    var score = explorationBonus + uncertaintyBonus + competitiveBonus + recencyPenalty;
+                    // 5. User preference signal: decays over rounds so late-stage
+                    //    selection is driven by uncertainty, not by past choices.
+                    var preferenceBonus = 0;
+                    var seedA = selectedFruits.includes(idA) ? 1 : 0;
+                    var seedB = selectedFruits.includes(idB) ? 1 : 0;
+                    var decay = Math.max(0, 1 - validComparisonsCount / 24);
+                    preferenceBonus += (seedA + seedB) * 16 * decay;
+                    preferenceBonus += Math.min(20, ((chosenCount[idA] || 0) + (chosenCount[idB] || 0)) * 6) * decay;
+                    var score = explorationBonus + uncertaintyBonus + competitiveBonus + recencyPenalty + preferenceBonus;
                     availablePairs.push({
                         pair: [
                             idA,
@@ -20220,10 +20471,13 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 return;
             }
             availablePairs.sort(function(a, b) {
-                return b.score - a.score + (Math.random() * 4 - 2);
+                return b.score - a.score;
             });
             var chosen = availablePairs[0].pair;
-            var finalPair = Math.random() > 0.5 ? [
+            // Deterministic ordering: higher-rated fruit on the left, id as tiebreak
+            var ratingA = (_ref = (_fruitStats_chosen_ = fruitStats[chosen[0]]) === null || _fruitStats_chosen_ === void 0 ? void 0 : _fruitStats_chosen_.rating) !== null && _ref !== void 0 ? _ref : 1000;
+            var ratingB = (_ref1 = (_fruitStats_chosen_1 = fruitStats[chosen[1]]) === null || _fruitStats_chosen_1 === void 0 ? void 0 : _fruitStats_chosen_1.rating) !== null && _ref1 !== void 0 ? _ref1 : 1000;
+            var finalPair = ratingA > ratingB || ratingA === ratingB && chosen[0] < chosen[1] ? [
                 chosen[0],
                 chosen[1]
             ] : [
@@ -20307,8 +20561,14 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 } else if (choice === 'Neither') {
                     statsA.neitherCount += 1;
                     statsB.neitherCount += 1;
-                    statsA.rating = Math.max(600, statsA.rating - 25);
-                    statsB.rating = Math.max(600, statsB.rating - 25);
+                    // Model "Neither" as both fruits losing to a virtual neutral baseline.
+                    // This keeps the penalty proportional to each fruit's current rating
+                    // and still creates no relative ranking between A and B.
+                    var VIRTUAL_BASELINE = 1200;
+                    var expectedAvsBaseline = 1 / (1 + Math.pow(10, (VIRTUAL_BASELINE - statsA.rating) / 400));
+                    var expectedBvsBaseline = 1 / (1 + Math.pow(10, (VIRTUAL_BASELINE - statsB.rating) / 400));
+                    statsA.rating = Math.round(statsA.rating + kA * (0 - expectedAvsBaseline));
+                    statsB.rating = Math.round(statsB.rating + kB * (0 - expectedBvsBaseline));
                     statsA.uncertainty = Math.max(50, Math.round(statsA.uncertainty * 0.92));
                     statsB.uncertainty = Math.max(50, Math.round(statsB.uncertainty * 0.92));
                 }
@@ -20340,10 +20600,20 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 var _fruitStats_b, _fruitStats_a;
                 return (((_fruitStats_b = fruitStats[b]) === null || _fruitStats_b === void 0 ? void 0 : _fruitStats_b.rating) || 0) - (((_fruitStats_a = fruitStats[a]) === null || _fruitStats_a === void 0 ? void 0 : _fruitStats_a.rating) || 0);
             });
-            var topFruit = sorted[0] || null;
-            var runnerUp = sorted[1] || null;
+            // Champion must be a fruit the user actually chose (win or tie).
+            // Fruits only ever skipped/neither'd cannot win.
+            var eligible = sorted.filter(function(id) {
+                var s = fruitStats[id];
+                return s && (s.wins > 0 || s.ties > 0);
+            });
+            var ranking = eligible.length > 0 ? eligible : sorted;
+            var topFruit = ranking[0] || null;
+            var runnerUp = ranking[1] || null;
             var gap = topFruit && runnerUp ? (((_fruitStats_topFruit = fruitStats[topFruit]) === null || _fruitStats_topFruit === void 0 ? void 0 : _fruitStats_topFruit.rating) || 0) - (((_fruitStats_runnerUp = fruitStats[runnerUp]) === null || _fruitStats_runnerUp === void 0 ? void 0 : _fruitStats_runnerUp.rating) || 0) : 100;
-            var isProvisional = validComparisonsCount < 16 && gap < 70;
+            var topStats = topFruit ? fruitStats[topFruit] : null;
+            var runnerStats = runnerUp ? fruitStats[runnerUp] : null;
+            var combinedSe = topStats && runnerStats ? (topStats.uncertainty + runnerStats.uncertainty) / 4 : 0;
+            var isProvisional = eligible.length === 0 || validComparisonsCount < 14 || gap <= combinedSe;
             set({
                 isFinished: true,
                 provisionalResult: isProvisional,
@@ -20394,7 +20664,7 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 },
                 {
                     name: 'Similarity',
-                    weight: '25%'
+                    weight: '30%'
                 },
                 {
                     name: 'Flavor Profile',
@@ -20414,7 +20684,7 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 },
                 {
                     name: 'Serendipity',
-                    weight: '20%'
+                    weight: '5%'
                 }
             ];
             return strategies.map(function(param) {
@@ -20461,8 +20731,14 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 var _fruitStats_b, _fruitStats_a;
                 return (((_fruitStats_b = fruitStats[b]) === null || _fruitStats_b === void 0 ? void 0 : _fruitStats_b.rating) || 0) - (((_fruitStats_a = fruitStats[a]) === null || _fruitStats_a === void 0 ? void 0 : _fruitStats_a.rating) || 0);
             });
-            var winnerId = winningFruit || sorted[0];
-            if (!winnerId || !fruitMap[winnerId]) return null;
+            // Mirror finishGame's eligibility rule so the card never shows a fruit
+            // the user never actually chose.
+            var eligible = sorted.filter(function(id) {
+                var s = fruitStats[id];
+                return s && (s.wins > 0 || s.ties > 0);
+            });
+            var ranking = eligible.length > 0 ? eligible : sorted;
+            var winnerId = winningFruit || ranking[0];
             var champion = fruitMap[winnerId];
             var stats = fruitStats[winnerId] || {
                 id: winnerId,
@@ -20476,7 +20752,7 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
                 skippedCount: 0,
                 discoverySource: discoverySources[winnerId] || 'Initial Selection'
             };
-            var runnerUpId = sorted.find(function(id) {
+            var runnerUpId = ranking.find(function(id) {
                 return id !== winnerId;
             });
             var runnerUpFruit = runnerUpId ? fruitMap[runnerUpId] : null;
@@ -20582,73 +20858,94 @@ var useSessionStore = zustand_wrapper_create(function(set, get) {
 ;// CONCATENATED MODULE: ./src/components/BotanicalFruitFrame.tsx
 
 
-
 function BotanicalFruitFrame(param) {
-    var emoji = param.emoji, _param_size = param.size, size = _param_size === void 0 ? 'md' : _param_size, _param_shape = param.shape, shape = _param_shape === void 0 ? 'circle' : _param_shape, _param_highlighted = param.highlighted, highlighted = _param_highlighted === void 0 ? false : _param_highlighted, _param_showFlourishes = param.showFlourishes, showFlourishes = _param_showFlourishes === void 0 ? true : _param_showFlourishes, _param_className = param.className, className = _param_className === void 0 ? '' : _param_className, ariaLabel = param.ariaLabel;
+    var emoji = param.emoji, _param_size = param.size, size = _param_size === void 0 ? 'md' : _param_size, _param_shape = param.shape, shape = _param_shape === void 0 ? 'circle' : _param_shape, _param_highlighted = param.highlighted, highlighted = _param_highlighted === void 0 ? false : _param_highlighted, _param_showFlourishes = param.showFlourishes, showFlourishes = _param_showFlourishes === void 0 ? true : _param_showFlourishes, _param_className = param.className, className = _param_className === void 0 ? '' : _param_className, ariaLabel = param.ariaLabel, plateNo = param.plateNo, caption = param.caption;
     var sizeClasses = {
         sm: shape === 'oval' ? 'w-16 h-20 text-3xl' : 'w-16 h-16 text-3xl',
         md: shape === 'oval' ? 'w-24 h-28 text-5xl' : 'w-24 h-24 text-5xl',
         lg: shape === 'oval' ? 'w-40 h-48 text-7xl' : 'w-40 h-40 text-7xl',
         xl: shape === 'oval' ? 'w-56 h-64 text-[8rem]' : 'w-56 h-56 text-[8rem]'
     };
-    var leafSize = size === 'sm' ? 12 : size === 'md' ? 16 : 24;
     var radiusClass = shape === 'oval' ? 'rounded-[48%]' : 'rounded-full';
     return /*#__PURE__*/ jsxDEV("div", {
         role: "img",
         "aria-label": ariaLabel || emoji,
-        className: "relative flex items-center justify-center bg-[var(--background-surface)] transition-all duration-400 ease-out select-none ".concat(radiusClass, " ").concat(sizeClasses[size], " ").concat(highlighted ? 'border-2 border-[var(--accent-tertiary)] shadow-md ring-2 ring-[var(--accent-tertiary)]/30' : 'border-2 border-[var(--border-color)] shadow-sm', " ").concat(className),
+        className: "relative flex items-center justify-center bg-[var(--background-surface)] transition-all duration-400 ease-out select-none ".concat(radiusClass, " ").concat(sizeClasses[size], " ").concat(highlighted ? 'border-2 border-[var(--accent-tertiary)] shadow-md' : 'border-2 border-[var(--border-color)] shadow-sm', " ").concat(className),
         children: [
             /*#__PURE__*/ jsxDEV("div", {
-                className: "absolute inset-[8%] ".concat(radiusClass, " border border-[var(--border-color)] opacity-40 border-dashed pointer-events-none")
+                className: "absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-[30%] bg-[var(--border-color)] opacity-25 pointer-events-none"
             }, void 0, false, {
                 fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
-                lineNumber: 44,
+                lineNumber: 46,
                 columnNumber: 7
             }, this),
-            showFlourishes && /*#__PURE__*/ jsxDEV(Fragment, {
-                children: [
-                    /*#__PURE__*/ jsxDEV("div", {
-                        className: "absolute -top-2 text-[var(--accent-secondary)] opacity-80 rotate-[135deg] pointer-events-none transition-transform duration-400 ".concat(highlighted ? 'text-[var(--accent-tertiary)] opacity-95 scale-110' : ''),
-                        children: /*#__PURE__*/ jsxDEV(Leaf, {
-                            size: leafSize
-                        }, void 0, false, {
-                            fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
-                            lineNumber: 56,
-                            columnNumber: 13
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
-                        lineNumber: 51,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ jsxDEV("div", {
-                        className: "absolute -bottom-2 text-[var(--accent-secondary)] opacity-80 -rotate-[45deg] pointer-events-none transition-transform duration-400 ".concat(highlighted ? 'text-[var(--accent-tertiary)] opacity-95 scale-110' : ''),
-                        children: /*#__PURE__*/ jsxDEV(Leaf, {
-                            size: leafSize
-                        }, void 0, false, {
-                            fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
-                            lineNumber: 63,
-                            columnNumber: 13
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
-                        lineNumber: 58,
-                        columnNumber: 11
-                    }, this)
-                ]
-            }, void 0, true),
+            /*#__PURE__*/ jsxDEV("div", {
+                className: "absolute bottom-0 left-1/2 -translate-x-1/2 w-[1px] h-[30%] bg-[var(--border-color)] opacity-25 pointer-events-none"
+            }, void 0, false, {
+                fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
+                lineNumber: 47,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ jsxDEV("div", {
+                className: "absolute left-0 top-1/2 -translate-y-1/2 h-[1px] w-[30%] bg-[var(--border-color)] opacity-25 pointer-events-none"
+            }, void 0, false, {
+                fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
+                lineNumber: 48,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ jsxDEV("div", {
+                className: "absolute right-0 top-1/2 -translate-y-1/2 h-[1px] w-[30%] bg-[var(--border-color)] opacity-25 pointer-events-none"
+            }, void 0, false, {
+                fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
+                lineNumber: 49,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ jsxDEV("div", {
+                className: "absolute bottom-[15%] left-1/2 -translate-x-1/2 w-[35%] h-[1px] bg-[var(--border-color)] opacity-40 pointer-events-none"
+            }, void 0, false, {
+                fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
+                lineNumber: 52,
+                columnNumber: 7
+            }, this),
+            plateNo && /*#__PURE__*/ jsxDEV("div", {
+                className: "absolute -top-4 -left-2 text-[10px] uppercase font-[family-name:var(--font-family-caption)] text-[var(--text-secondary)] whitespace-nowrap pointer-events-none",
+                children: plateNo
+            }, void 0, false, {
+                fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
+                lineNumber: 56,
+                columnNumber: 9
+            }, this),
+            caption && /*#__PURE__*/ jsxDEV("div", {
+                className: "absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs italic font-[family-name:var(--font-family-caption)] text-[var(--text-secondary)] whitespace-nowrap pointer-events-none",
+                children: caption
+            }, void 0, false, {
+                fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
+                lineNumber: 63,
+                columnNumber: 9
+            }, this),
+            highlighted && /*#__PURE__*/ jsxDEV("div", {
+                className: "absolute -top-1 -right-3 rotate-[12deg] text-[var(--accent-tertiary)] text-[9px] font-bold border border-[var(--accent-tertiary)] rounded-sm px-1 py-[2px] bg-[var(--background-surface)] shadow-sm z-20 pointer-events-none leading-none tracking-wider",
+                children: "✓ SEED"
+            }, void 0, false, {
+                fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
+                lineNumber: 70,
+                columnNumber: 9
+            }, this),
             /*#__PURE__*/ jsxDEV("span", {
-                className: "relative z-10 leading-none filter drop-shadow-sm transition-transform duration-400 ease-out hover:scale-110",
+                className: "relative z-10 leading-none transition-transform duration-400 ease-out hover:scale-110",
+                style: {
+                    filter: 'saturate(0.82) sepia(0.12) contrast(1.05) drop-shadow(2px 2px 2px color-mix(in srgb, var(--text-primary) 18%, transparent))'
+                },
                 children: emoji
             }, void 0, false, {
                 fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
-                lineNumber: 69,
+                lineNumber: 76,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "/workspace/prototype/src/components/BotanicalFruitFrame.tsx",
-        lineNumber: 34,
+        lineNumber: 36,
         columnNumber: 5
     }, this);
 }
@@ -20943,7 +21240,7 @@ var source_FruitPanel = function FruitPanel(param) {
 };
 function ComparePage() {
     var _this = this;
-    var _useSessionStore = useSessionStore(), currentPair = _useSessionStore.currentPair, validComparisonsCount = _useSessionStore.validComparisonsCount, isFinished = _useSessionStore.isFinished, provisionalResult = _useSessionStore.provisionalResult, fruitStats = _useSessionStore.fruitStats, candidatePool = _useSessionStore.candidatePool, selectedFruits = _useSessionStore.selectedFruits, seenPairs = _useSessionStore.seenPairs, comparisons = _useSessionStore.comparisons, winningFruit = _useSessionStore.winningFruit;
+    var _useSessionStore = useSessionStore(), currentPair = _useSessionStore.currentPair, validComparisonsCount = _useSessionStore.validComparisonsCount, isFinished = _useSessionStore.isFinished, provisionalResult = _useSessionStore.provisionalResult, fruitStats = _useSessionStore.fruitStats, candidatePool = _useSessionStore.candidatePool, selectedFruits = _useSessionStore.selectedFruits, seenPairs = _useSessionStore.seenPairs, comparisons = _useSessionStore.comparisons, winningFruit = _useSessionStore.winningFruit, setStep = _useSessionStore.setStep;
     var _useState = source_sliced_to_array((0,react.useState)(null), 2), lastAction = _useState[0], setLastAction = _useState[1];
     var _useState1 = source_sliced_to_array((0,react.useState)(false), 2), isCommitting = _useState1[0], setIsCommitting = _useState1[1];
     var _useState2 = source_sliced_to_array((0,react.useState)(false), 2), isInitialized = _useState2[0], setIsInitialized = _useState2[1];
@@ -20964,7 +21261,7 @@ function ComparePage() {
             });
         }
         // Verify selected 4 seeds
-        var seeds = store.selectedFruits;
+        var seeds = useSessionStore.getState().selectedFruits;
         if (!seeds || seeds.length !== 4) {
             try {
                 var raw = window.localStorage.getItem('fruit-atlas-session');
@@ -20981,7 +21278,7 @@ function ComparePage() {
             // Fallback
             }
         }
-        // If still empty (e.g. direct URL entry), pick 4 diverse fruit anchors across families
+        // Only use fallback seeds when there is genuinely no selection at all
         if (!seeds || seeds.length !== 4) {
             seeds = [
                 'mango',
@@ -20994,26 +21291,26 @@ function ComparePage() {
             });
         }
         // Ensure candidatePool exists and includes the chosen seeds
-        var needsPool = !store.candidatePool || store.candidatePool.length < 2 || !seeds.every(function(s) {
-            return store.candidatePool.includes(s);
+        var live = useSessionStore.getState();
+        var poolHasSeeds = live.candidatePool && live.candidatePool.length >= 2 && seeds.every(function(s) {
+            return live.candidatePool.includes(s);
         });
-        if (needsPool) {
-            store.confirmSelection();
-        } else if (!store.currentPair) {
-            store.nextRound();
+        if (!poolHasSeeds) {
+            live.confirmSelection();
+        } else if (!live.currentPair) {
+            live.nextRound();
         }
         setIsInitialized(true);
     }, []);
     // 2. Navigation to reveal when comparison is legitimately completed (at least 12 valid rounds)
     (0,react.useEffect)(function() {
         if (isFinished && validComparisonsCount >= 12) {
-            var _window_App;
-            (_window_App = // @ts-ignore
-            window.App) === null || _window_App === void 0 ? void 0 : _window_App.transitionTo('reveal');
+            setStep('reveal');
         }
     }, [
         isFinished,
-        validComparisonsCount
+        validComparisonsCount,
+        setStep
     ]);
     // Derived Fruit Objects
     var fruitA = (0,react.useMemo)(function() {
@@ -21129,10 +21426,8 @@ function ComparePage() {
     ]);
     // Manual reset / restart clean session
     var handleStartOver = function handleStartOver() {
-        var _window_App;
         useSessionStore.getState().startOver();
-        (_window_App = // @ts-ignore
-        window.App) === null || _window_App === void 0 ? void 0 : _window_App.transitionTo('select_fruits');
+        setStep('select_fruits');
     };
     // Loading state if pair is resolving
     if (!currentPair || !fruitA || !fruitB) {
@@ -21143,7 +21438,7 @@ function ComparePage() {
                     className: "w-12 h-12 rounded-full border-2 border-[var(--border-color)] border-t-[var(--accent-primary)] animate-spin mb-4"
                 }, void 0, false, {
                     fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                    lineNumber: 331,
+                    lineNumber: 335,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ jsxDEV("div", {
@@ -21151,7 +21446,7 @@ function ComparePage() {
                     children: "Distilling Taste Archetypes..."
                 }, void 0, false, {
                     fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                    lineNumber: 332,
+                    lineNumber: 336,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ jsxDEV("p", {
@@ -21159,13 +21454,13 @@ function ComparePage() {
                     children: "Calculating botanical preferences across 60 specimen dimensions."
                 }, void 0, false, {
                     fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                    lineNumber: 335,
+                    lineNumber: 339,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-            lineNumber: 330,
+            lineNumber: 334,
             columnNumber: 7
         }, this);
     }
@@ -21188,7 +21483,7 @@ function ComparePage() {
                                 className: "w-4 h-4 text-[var(--accent-primary)]"
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 355,
+                                lineNumber: 359,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("span", {
@@ -21196,13 +21491,13 @@ function ComparePage() {
                                 children: "FRUIT ATLAS • Botanical Arena"
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 356,
+                                lineNumber: 360,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 354,
+                        lineNumber: 358,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ jsxDEV("button", {
@@ -21215,26 +21510,26 @@ function ComparePage() {
                                 size: 12
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 367,
+                                lineNumber: 371,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("span", {
                                 children: "Re-select 4 Seeds • 重新选择"
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 368,
+                                lineNumber: 372,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 361,
+                        lineNumber: 365,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                lineNumber: 353,
+                lineNumber: 357,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ jsxDEV("header", {
@@ -21248,7 +21543,7 @@ function ComparePage() {
                                 children: "Pairwise Preference Learning"
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 375,
+                                lineNumber: 379,
                                 columnNumber: 11
                             }, this),
                             provisionalResult && /*#__PURE__*/ jsxDEV("span", {
@@ -21258,14 +21553,14 @@ function ComparePage() {
                                         size: 11
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 381,
+                                        lineNumber: 385,
                                         columnNumber: 15
                                     }, this),
                                     "Provisional Stage • 初步研判"
                                 ]
                             }, void 0, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 380,
+                                lineNumber: 384,
                                 columnNumber: 13
                             }, this),
                             !provisionalResult && isConfidenceEmerging && /*#__PURE__*/ jsxDEV("span", {
@@ -21275,20 +21570,20 @@ function ComparePage() {
                                         size: 11
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 388,
+                                        lineNumber: 392,
                                         columnNumber: 15
                                     }, this),
                                     "Palate Signal Emerging • 本命轮廓初现"
                                 ]
                             }, void 0, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 387,
+                                lineNumber: 391,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 374,
+                        lineNumber: 378,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ jsxDEV("h1", {
@@ -21296,7 +21591,7 @@ function ComparePage() {
                         children: "Which Speaks to Your Palate?"
                     }, void 0, false, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 394,
+                        lineNumber: 398,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ jsxDEV("div", {
@@ -21312,7 +21607,7 @@ function ComparePage() {
                                 ]
                             }, void 0, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 399,
+                                lineNumber: 403,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("span", {
@@ -21320,7 +21615,7 @@ function ComparePage() {
                                 children: "•"
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 402,
+                                lineNumber: 406,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("span", {
@@ -21328,13 +21623,13 @@ function ComparePage() {
                                 children: contextualMessage
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 403,
+                                lineNumber: 407,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 398,
+                        lineNumber: 402,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ jsxDEV("div", {
@@ -21349,12 +21644,12 @@ function ComparePage() {
                                     }
                                 }, void 0, false, {
                                     fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                    lineNumber: 409,
+                                    lineNumber: 413,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 408,
+                                lineNumber: 412,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("div", {
@@ -21364,7 +21659,7 @@ function ComparePage() {
                                         children: "Min 12 comparisons"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 415,
+                                        lineNumber: 419,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ jsxDEV("span", {
@@ -21372,32 +21667,32 @@ function ComparePage() {
                                         children: "Target 12–20"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 416,
+                                        lineNumber: 420,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ jsxDEV("span", {
                                         children: "Max 24 ceiling"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 417,
+                                        lineNumber: 421,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 414,
+                                lineNumber: 418,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 407,
+                        lineNumber: 411,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                lineNumber: 373,
+                lineNumber: 377,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ jsxDEV("main", {
@@ -21438,7 +21733,7 @@ function ComparePage() {
                                     disabled: isCommitting
                                 }, void 0, false, {
                                     fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                    lineNumber: 433,
+                                    lineNumber: 437,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ jsxDEV("div", {
@@ -21448,7 +21743,7 @@ function ComparePage() {
                                             className: "h-[1px] md:h-20 w-16 md:w-[1px] bg-[var(--border-color)]/40 md:mb-3"
                                         }, void 0, false, {
                                             fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                            lineNumber: 444,
+                                            lineNumber: 448,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ jsxDEV("div", {
@@ -21458,25 +21753,25 @@ function ComparePage() {
                                                 children: "vs"
                                             }, void 0, false, {
                                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                                lineNumber: 446,
+                                                lineNumber: 450,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                            lineNumber: 445,
+                                            lineNumber: 449,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ jsxDEV("div", {
                                             className: "h-[1px] md:h-20 w-16 md:w-[1px] bg-[var(--border-color)]/40 md:mt-3"
                                         }, void 0, false, {
                                             fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                            lineNumber: 450,
+                                            lineNumber: 454,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                    lineNumber: 443,
+                                    lineNumber: 447,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ jsxDEV(source_FruitPanel, {
@@ -21490,18 +21785,18 @@ function ComparePage() {
                                     disabled: isCommitting
                                 }, void 0, false, {
                                     fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                    lineNumber: 453,
+                                    lineNumber: 457,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, "".concat(fruitA.id, "-").concat(fruitB.id), true, {
                             fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                            lineNumber: 425,
+                            lineNumber: 429,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 424,
+                        lineNumber: 428,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ jsxDEV("div", {
@@ -21521,14 +21816,14 @@ function ComparePage() {
                                         className: "text-[var(--accent-tertiary)] fill-[var(--accent-tertiary)]/20"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 477,
+                                        lineNumber: 481,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ jsxDEV("span", {
                                         children: "Both Appeal • 难分伯仲"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 478,
+                                        lineNumber: 482,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ jsxDEV("span", {
@@ -21536,13 +21831,13 @@ function ComparePage() {
                                         children: "(3)"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 479,
+                                        lineNumber: 483,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 466,
+                                lineNumber: 470,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("button", {
@@ -21559,14 +21854,14 @@ function ComparePage() {
                                         className: "text-[var(--text-secondary)]"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 493,
+                                        lineNumber: 497,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ jsxDEV("span", {
                                         children: "Neither • 皆不心动"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 494,
+                                        lineNumber: 498,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ jsxDEV("span", {
@@ -21574,13 +21869,13 @@ function ComparePage() {
                                         children: "(4)"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 495,
+                                        lineNumber: 499,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 482,
+                                lineNumber: 486,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("button", {
@@ -21596,26 +21891,26 @@ function ComparePage() {
                                         children: "Skip / 跳过"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 507,
+                                        lineNumber: 511,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ jsxDEV(ArrowRight, {
                                         size: 13
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 508,
+                                        lineNumber: 512,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 498,
+                                lineNumber: 502,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 465,
+                        lineNumber: 469,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ jsxDEV("p", {
@@ -21623,13 +21918,13 @@ function ComparePage() {
                         children: "Neither records low preference without forced relative bias. Skip does not affect scores."
                     }, void 0, false, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 512,
+                        lineNumber: 516,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                lineNumber: 423,
+                lineNumber: 427,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ jsxDEV("footer", {
@@ -21642,7 +21937,7 @@ function ComparePage() {
                                 className: "flex-1 h-[1px] bg-[var(--border-color)]/30"
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 520,
+                                lineNumber: 524,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("div", {
@@ -21652,7 +21947,7 @@ function ComparePage() {
                                         size: 13
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 522,
+                                        lineNumber: 526,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ jsxDEV("h3", {
@@ -21660,26 +21955,26 @@ function ComparePage() {
                                         children: "Live Bradley-Terry Standings • 实时领先果格"
                                     }, void 0, false, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 523,
+                                        lineNumber: 527,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 521,
+                                lineNumber: 525,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ jsxDEV("div", {
                                 className: "flex-1 h-[1px] bg-[var(--border-color)]/30"
                             }, void 0, false, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 527,
+                                lineNumber: 531,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 519,
+                        lineNumber: 523,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ jsxDEV("div", {
@@ -21699,12 +21994,12 @@ function ComparePage() {
                                                     children: f.emoji
                                                 }, void 0, false, {
                                                     fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                                    lineNumber: 542,
+                                                    lineNumber: 546,
                                                     columnNumber: 19
                                                 }, _this)
                                             }, void 0, false, {
                                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                                lineNumber: 541,
+                                                lineNumber: 545,
                                                 columnNumber: 17
                                             }, _this),
                                             /*#__PURE__*/ jsxDEV("div", {
@@ -21712,13 +22007,13 @@ function ComparePage() {
                                                 children: idx + 1
                                             }, void 0, false, {
                                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                                lineNumber: 544,
+                                                lineNumber: 548,
                                                 columnNumber: 17
                                             }, _this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 540,
+                                        lineNumber: 544,
                                         columnNumber: 15
                                     }, _this),
                                     /*#__PURE__*/ jsxDEV("div", {
@@ -21735,13 +22030,13 @@ function ComparePage() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                                lineNumber: 556,
+                                                lineNumber: 560,
                                                 columnNumber: 26
                                             }, _this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 555,
+                                        lineNumber: 559,
                                         columnNumber: 15
                                     }, _this),
                                     /*#__PURE__*/ jsxDEV("div", {
@@ -21754,7 +22049,7 @@ function ComparePage() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                                lineNumber: 560,
+                                                lineNumber: 564,
                                                 columnNumber: 17
                                             }, _this),
                                             stats.wins > 0 && /*#__PURE__*/ jsxDEV("span", {
@@ -21766,43 +22061,43 @@ function ComparePage() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                                lineNumber: 562,
+                                                lineNumber: 566,
                                                 columnNumber: 19
                                             }, _this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                        lineNumber: 559,
+                                        lineNumber: 563,
                                         columnNumber: 15
                                     }, _this)
                                 ]
                             }, f.id, true, {
                                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                                lineNumber: 532,
+                                lineNumber: 536,
                                 columnNumber: 13
                             }, _this);
                         })
                     }, void 0, false, {
                         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                        lineNumber: 530,
+                        lineNumber: 534,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-                lineNumber: 518,
+                lineNumber: 522,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "/workspace/prototype/src/pages/compare/source/index.tsx",
-        lineNumber: 343,
+        lineNumber: 347,
         columnNumber: 5
     }, this);
 }
 
 ;// CONCATENATED MODULE: ./src/pages/compare/entry.page.tsx
-var _ref;
+var entry_page_ref;
 // Auto-generated by build_prototype from prototype/src/pages/compare/source/index.tsx; do not hand-edit.
 
 
@@ -21811,7 +22106,7 @@ var defaultExport = pageModule["default"];
 var exportedComponents = Object.values(source_namespaceObject).filter(function(exp) {
     return typeof exp === 'function' && /^[A-Z]/.test(exp.name || '');
 });
-var entry_page_PageComponent = (_ref = typeof defaultExport === 'function' ? defaultExport : undefined) !== null && _ref !== void 0 ? _ref : exportedComponents[0];
+var entry_page_PageComponent = (entry_page_ref = typeof defaultExport === 'function' ? defaultExport : undefined) !== null && entry_page_ref !== void 0 ? entry_page_ref : exportedComponents[0];
 if (!entry_page_PageComponent) {
     throw new Error('No React page component export found in prototype/src/pages/compare/source/index.tsx');
 }
