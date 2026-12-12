@@ -12,5 +12,12 @@
     "env": {
       "AI_REPORT_ENDPOINT": "/api/ai-report"
     }
+  },
+  "functions": {
+    "api/ai-report.ts": {
+      "includeFiles": [
+        "api/_data/report-data/**"
+      ]
+    }
   }
 }
