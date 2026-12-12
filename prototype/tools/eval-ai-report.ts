@@ -136,7 +136,10 @@ async function main() {
     return;
   }
   const limit = Number(process.env.EVAL_LIMIT || 20);
-  const cases = buildCases(limit);
+  const offset = Number(process.env.EVAL_START || 0);
+  const cases = buildCases(offset + limit).slice(offset);
+  const delayMs = Number(process.env.EVAL_DELAY_MS || 0);
+  let samplePrinted = false;
 
   let ok = 0;
   let fallback = 0;
@@ -144,6 +147,12 @@ async function main() {
   let citations = 0;
   let personalized = 0;
   let latency = 0;
+  let sections = 0;
+  let claimsWithRounds = 0;
+  let tensions = 0;
+  let shareCards = 0;
+  let generic = 0;
+  let chars = 0;
   const failures: any[] = [];
 
   for (let i = 0; i < cases.length; i += 1) {
@@ -167,7 +176,20 @@ async function main() {
       const cs = Array.isArray(report.claims) ? report.claims.length : 0;
       claims += cs;
       citations += Array.isArray(report.citations) ? report.citations.length : 0;
-      const text = `${report.headline || ''}\n${report.summary || ''}\n${(report.takeaways || []).join('\n')}`;
+      sections += Array.isArray(report.sections) ? report.sections.length : 0;
+      claimsWithRounds += Array.isArray(report.claims)
+        ? report.claims.filter((claim: any) => Array.isArray(claim.roundRefs) && claim.roundRefs.length > 0).length
+        : 0;
+      tensions += report.tension ? 1 : 0;
+      shareCards += report.shareCard ? 1 : 0;
+      const text = `${report.verdict || report.headline || ''}\n${report.summary || ''}\n${(report.sections || []).map((s: any) => s.body).join('\n')}\n${report.tension?.body || ''}\n${(report.claims || []).map((c: any) => c.text).join('\n')}`;
+      chars += text.length;
+      generic += ['温柔','顾家','务实','善良','敏感','坚强','独立','完美主义','热爱生活','内心丰富','注重细节','有责任心','向往自由','追求稳定','慢热','佛系','自律','情绪稳定','安全感','重感情']
+        .reduce((count, word) => count + (text.split(word).length - 1), 0);
+      if (process.env.EVAL_SHOW === '1' && !samplePrinted) {
+        samplePrinted = true;
+        console.log('--- SAMPLE ---\n' + JSON.stringify(report, null, 2));
+      }
       const champion = fruitsData.find((f) => f.id === c.championId);
       const runner = fruitsData.find((f) => f.id === c.runnerUpId);
       if (
@@ -181,6 +203,9 @@ async function main() {
       fallback += 1;
       failures.push({ case: i, reason: out.reason || 'unknown' });
     }
+    if (delayMs > 0 && i < cases.length - 1) {
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
   }
 
   const n = cases.length;
@@ -191,6 +216,12 @@ async function main() {
     okRate: n ? Number((ok / n).toFixed(3)) : 0,
     avgClaimsPerReport: ok ? Number((claims / ok).toFixed(2)) : 0,
     avgCitationsPerReport: ok ? Number((citations / ok).toFixed(2)) : 0,
+    avgSectionsPerReport: ok ? Number((sections / ok).toFixed(2)) : 0,
+    claimsWithRoundsRate: claims ? Number((claimsWithRounds / claims).toFixed(3)) : 0,
+    tensionRate: ok ? Number((tensions / ok).toFixed(3)) : 0,
+    shareCardRate: ok ? Number((shareCards / ok).toFixed(3)) : 0,
+    avgGenericWords: ok ? Number((generic / ok).toFixed(2)) : 0,
+    avgReportChars: ok ? Math.round(chars / ok) : 0,
     personalizationRate: ok ? Number((personalized / ok).toFixed(3)) : 0,
     avgLatencyMs: n ? Math.round(latency / n) : 0,
     provider: process.env.AI_REPORT_PROVIDER || 'auto',

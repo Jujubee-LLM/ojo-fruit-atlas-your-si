@@ -4,6 +4,7 @@ import p3 from './part-03.js';
 import p4 from './part-04.js';
 import p5 from './part-05.js';
 import p6 from './part-06.js';
+import traits from './traits.js';
 
 const reportData: any = {
   source: '知乎',
@@ -15,6 +16,7 @@ const reportData: any = {
   ...p5,
   ...p6,
   },
+  traits,
 };
 
 export default reportData;
