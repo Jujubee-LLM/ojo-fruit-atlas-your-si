@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Loader2, RefreshCw, Copy, Check, ArrowUpRight } from 'lucide-react';
 import { AI_REPORT_ENDPOINT } from '@/config';
+import { buildLocalDeepReport } from '@/lib/deepReport';
 
 export type AiReportPayload = {
   championId: string;
@@ -232,6 +233,13 @@ function AiReportInner({ payload }: { payload: AiReportPayload }) {
   const [fallback, setFallback] = useState(false);
 
   const generate = async () => {
+    const local = buildLocalDeepReport(payload) as AiReport;
+    if (!AI_REPORT_ENDPOINT) {
+      setReport(local);
+      setFallback(false);
+      setStatus('done');
+      return;
+    }
     setStatus('loading');
     setFallback(false);
     try {
@@ -244,15 +252,13 @@ function AiReportInner({ payload }: { payload: AiReportPayload }) {
       if (json?.ok && json.report) {
         setReport(json.report as AiReport);
         setStatus('done');
-      } else if (json?.fallback) {
-        setReport(json.fallback as AiReport);
-        setFallback(true);
-        setStatus('done');
       } else {
-        setStatus('error');
+        setReport(local);
+        setStatus('done');
       }
     } catch {
-      setStatus('error');
+      setReport(local);
+      setStatus('done');
     }
   };
 
@@ -300,6 +306,5 @@ function AiReportInner({ payload }: { payload: AiReportPayload }) {
 }
 
 export function AiReportSection({ payload }: { payload: AiReportPayload }) {
-  if (!AI_REPORT_ENDPOINT) return null;
   return <AiReportInner payload={payload} />;
 }
