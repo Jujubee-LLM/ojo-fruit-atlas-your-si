@@ -15,9 +15,7 @@
   },
   "functions": {
     "api/ai-report.ts": {
-      "includeFiles": [
-        "api/_data/report-data/**"
-      ]
+      "includeFiles": "api/_data/report-data/**"
     }
   }
 }
