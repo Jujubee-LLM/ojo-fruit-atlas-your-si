@@ -1,0 +1,7 @@
+{
+  "name": "ojo-fruit-atlas-your-si",
+  "private": true,
+  "scripts": {
+    "build": "cd prototype && npm ci && npm run build"
+  }
+}

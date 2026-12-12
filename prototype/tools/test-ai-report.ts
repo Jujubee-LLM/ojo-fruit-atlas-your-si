@@ -5,7 +5,12 @@ const handler: any =
   (apiModule as any).default?.default ??
   (apiModule as any).default ??
   (apiModule as any)['module.exports']?.default;
-import data from '../../api/_data/zhihu-report-data.json';
+import * as dataModule from '../../api/_data/report-data';
+
+const data: any =
+  (dataModule as any).default?.default ??
+  (dataModule as any).default ??
+  dataModule;
 
 function mockResponse() {
   let statusCode = 0;
