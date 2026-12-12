@@ -124,10 +124,10 @@ function validateReport(raw: any, citations: Citation[]): Report | null {
     if (!item || typeof item !== 'object') continue;
     const text = String(item.text || '').slice(0, 90);
     const quote = String(item.quote || '').slice(0, 140);
-    const ids = Array.isArray(item.citationIds)
-      ? item.citationIds
-          .map(Number)
-          .filter((n: number) => Number.isInteger(n) && n >= 1 && n <= citations.length)
+    const ids: number[] = Array.isArray(item.citationIds)
+      ? (item.citationIds as unknown[])
+          .map((n) => Number(n))
+          .filter((n) => Number.isInteger(n) && n >= 1 && n <= citations.length)
       : [];
     if (!text || ids.length === 0) continue;
     const excerpts = ids.map((i: number) => citations[i - 1]?.excerpt || '');

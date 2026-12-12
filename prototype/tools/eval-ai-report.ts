@@ -1,4 +1,9 @@
-import handler from '../../api/ai-report';
+import * as apiModule from '../../api/ai-report.ts';
+
+const handler: any =
+  (apiModule as any).default?.default ??
+  (apiModule as any).default ??
+  (apiModule as any)['module.exports']?.default;
 import { fruitsData } from '../src/stores/fruitsData';
 
 type Case = {
