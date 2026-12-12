@@ -24,18 +24,53 @@
     "prototype/src/pages/reveal/entry.page.tsx",
     "prototype/src/pages/select_fruits/dist/select_fruits.html",
     "prototype/src/pages/select_fruits/dist/select_fruits.js",
-    "prototype/src/pages/select_fruits/entry.page.tsx"
+    "prototype/src/pages/select_fruits/entry.page.tsx",
+    "prototype/src/global.css",
+    "prototype/src/pages/card/dist/index.js",
+    "prototype/src/pages/compare/dist/index.js",
+    "prototype/src/pages/discover/dist/index.js",
+    "prototype/src/pages/landing/dist/index.js",
+    "prototype/src/pages/reveal/dist/index.js",
+    "prototype/src/pages/select_fruits/dist/index.js",
+    "prototype/src/components/BotanicalFruitFrame.tsx"
   ],
   "delivery_plan": {
-    "current_stage": "card",
+    "current_stage": "select_fruits",
     "path": "prototype/delivery/artifacts/page-plan.json"
   },
   "delivery_review": {
+    "acceptance": {
+      "actual_source_sha256": "4d07908b6c8bf952d4f2ae6d3e44d7c323c4ff53a8834b85cf442e11906866ca",
+      "evidence_kind": "source_diff_review_and_build",
+      "review": {
+        "preserve_passed": true,
+        "reason": "Compiled edit accepted without blocking LLM diff review",
+        "source_sha256": "12b73d72f43f1bbc21a922dc51e0358790d362647954c1e00e5f6a456dcc380c",
+        "target_passed": true
+      },
+      "scope_passed": true,
+      "target_passed": true,
+      "unexpected_paths": []
+    },
+    "builds": {
+      "behavior_checks": {
+        "card": [],
+        "compare": [],
+        "discover": [],
+        "landing": [],
+        "reveal": [],
+        "select_fruits": []
+      },
+      "complete": true,
+      "errors": [],
+      "stale_page_ids": []
+    },
     "complete": true,
     "contract": "compact_v1",
+    "edit_id": "cb0bc197ff7a99d2e6b6e8bb7e8bdafd47715584e3629eb81e06fe73a6305dfd",
     "evidence_kind": "source_and_build",
     "plan_path": "prototype/delivery/artifacts/page-plan.json",
-    "pruned_review": true,
+    "qualification_kind": "independent_edit_v1",
     "qualified_page_ids": [
       "landing",
       "select_fruits",
@@ -53,8 +88,8 @@
   },
   "mark_ready": {
     "publish_step_id": "publish_prototype_dist",
-    "route_path": "/card",
-    "stage_id": "card",
+    "route_path": "/select_fruits",
+    "stage_id": "select_fruits",
     "status": "passed",
     "summary": "prototype dist package assembled and validated by mark_prototype_stage_ready"
   },
@@ -107,8 +142,8 @@
   "stage_verification": {
     "plan_path": "prototype/delivery/artifacts/page-plan.json",
     "receipt_path": "prototype/delivery/artifacts/receipt.json",
-    "route_path": "/card",
-    "stage_id": "card",
+    "route_path": "/select_fruits",
+    "stage_id": "select_fruits",
     "status": "passed"
   }
 }

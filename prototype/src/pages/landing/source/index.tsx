@@ -1,6 +1,7 @@
 import React from 'react';
-import { Leaf, Sprout } from 'lucide-react';
+import { Leaf } from 'lucide-react';
 import { useSessionStore } from '@/stores/sessionStore';
+import { fruitsData } from '@/stores/fruitsData';
 
 export default function LandingPage() {
   const { hasSavedSession, isFinished, candidatePool, startOver, setStep } = useSessionStore();
@@ -40,91 +41,99 @@ export default function LandingPage() {
           right: 'calc(var(--spacing-snug) + var(--safe-area-inset-right, 0px))',
         }}
       />
-      
-      {/* Corner flourishes */}
-      <div 
-        className="absolute text-[var(--accent-secondary)] opacity-80 pointer-events-none"
-        style={{
-          top: 'calc(var(--spacing-base) + var(--safe-area-inset-top, 0px))',
-          left: 'calc(var(--spacing-base) + var(--safe-area-inset-left, 0px))',
-        }}
-      >
-        <Leaf size={28} className="rotate-[135deg]" />
-      </div>
-      <div 
-        className="absolute text-[var(--accent-secondary)] opacity-80 pointer-events-none"
-        style={{
-          top: 'calc(var(--spacing-base) + var(--safe-area-inset-top, 0px))',
-          right: 'calc(var(--spacing-base) + var(--safe-area-inset-right, 0px))',
-        }}
-      >
-        <Leaf size={28} className="rotate-[-135deg]" />
-      </div>
-      <div 
-        className="absolute text-[var(--accent-secondary)] opacity-80 pointer-events-none"
-        style={{
-          bottom: 'calc(var(--spacing-base) + var(--safe-area-inset-bottom, 0px))',
-          left: 'calc(var(--spacing-base) + var(--safe-area-inset-left, 0px))',
-        }}
-      >
-        <Leaf size={28} className="rotate-[45deg]" />
-      </div>
-      <div 
-        className="absolute text-[var(--accent-secondary)] opacity-80 pointer-events-none"
-        style={{
-          bottom: 'calc(var(--spacing-base) + var(--safe-area-inset-bottom, 0px))',
-          right: 'calc(var(--spacing-base) + var(--safe-area-inset-right, 0px))',
-        }}
-      >
-        <Leaf size={28} className="rotate-[-45deg]" />
-      </div>
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-2xl px-6 w-full">
-        <div className="mb-6 flex justify-center text-[var(--accent-primary)] opacity-90">
-          <Sprout size={48} strokeWidth={1.5} />
-        </div>
-        
-        <h1 
-          className="text-[var(--text-primary)] mb-4 drop-shadow-sm text-center font-[family-name:var(--font-family-display)] text-[length:calc(var(--font-size-display)*0.8)] sm:text-[length:var(--font-size-display)] font-[number:var(--font-weight-display)] tracking-[var(--letter-spacing-display)] leading-[var(--line-height-display)]"
-        >
-          FRUIT ATLAS
-        </h1>
-        
-        <h2
-          className="text-[var(--accent-secondary)] italic mb-8 font-[family-name:var(--font-family-h2)] text-[length:var(--font-size-h2)] font-[number:var(--font-weight-h2)] tracking-[var(--letter-spacing-h2)] leading-[var(--line-height-h2)]"
-        >
-          寻找你的本命水果
-        </h2>
-        
-        <p 
-          className="text-[var(--text-primary)] mb-12 max-w-sm mx-auto opacity-90 font-[family-name:var(--font-family-body-lg)] text-[length:var(--font-size-body-lg)] font-[number:var(--font-weight-body-lg)] tracking-[var(--letter-spacing-body-lg)] leading-[var(--line-height-body-lg)]"
-        >
-          A playful botanical journey to discover your true fruit personality through the art of choice.
-        </p>
-
-        <div className="flex flex-col items-center gap-4 w-full sm:max-w-xs">
-          <button 
-            onClick={handleStart}
-            className="w-full bg-[var(--accent-primary)] text-[var(--text-inverse)] py-4 px-8 rounded-full hover:bg-[var(--accent-primary)]/90 transition-all shadow-md active:scale-95 flex items-center justify-center font-[family-name:var(--font-family-button)] text-[length:var(--font-size-button)] font-[number:var(--font-weight-button)] tracking-[var(--letter-spacing-button)] leading-[var(--line-height-button)] cursor-pointer"
+      <div className="relative z-10 w-full max-w-6xl px-6 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Left Column */}
+        <div className="md:col-span-5 flex flex-col justify-center items-start text-left py-8">
+          <div className="text-[var(--text-secondary)] text-sm tracking-[0.2em] uppercase mb-8 font-[family-name:var(--font-family-caption)]">
+            FOLIO I · HERBARIUM OF TASTE
+          </div>
+          
+          <div className="flex flex-row items-start mb-8">
+            <h1 
+              className="text-[var(--text-primary)] font-[family-name:var(--font-family-display)] font-[number:var(--font-weight-display)] leading-[1.1]"
+              style={{ fontSize: 'clamp(4rem, 8vw, 7.5rem)', letterSpacing: 'var(--letter-spacing-display)' }}
+            >
+              FRUIT<br />ATLAS
+            </h1>
+            <h2
+              className="text-[var(--accent-tertiary)] font-[family-name:var(--font-family-h2)] text-[length:var(--font-size-h2)] font-[number:var(--font-weight-h2)] tracking-[var(--letter-spacing-h2)] ml-6 mt-4"
+              style={{ writingMode: 'vertical-rl' }}
+            >
+              寻找你的本命水果
+            </h2>
+          </div>
+          
+          <p 
+            className="text-[var(--text-primary)] mb-10 max-w-sm opacity-90 font-[family-name:var(--font-family-body-lg)] text-[length:var(--font-size-body-lg)] font-[number:var(--font-weight-body-lg)] tracking-[var(--letter-spacing-body-lg)] leading-[var(--line-height-body-lg)]"
           >
-            Begin Your Journey
-          </button>
+            A playful botanical journey to discover your true fruit personality through the art of choice.
+          </p>
 
-          {hasSavedSession && (
-            <div className="w-full mt-2 bg-[var(--background-surface)] border border-[var(--border-color)] rounded-xl p-4 flex flex-col items-center gap-3 shadow-sm">
-              <span 
-                className="text-[var(--text-secondary)] opacity-90 font-[family-name:var(--font-family-caption)] text-[length:var(--font-size-caption)] font-[number:var(--font-weight-caption)]"
-              >
-                You have a journey in progress
-              </span>
-              <button 
-                onClick={handleResume}
-                className="w-full bg-transparent text-[var(--accent-primary)] py-2 px-6 rounded-full border border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--text-inverse)] transition-all active:scale-95 flex items-center justify-center font-[family-name:var(--font-family-button)] text-base font-[number:var(--font-weight-button)] tracking-[var(--letter-spacing-button)] cursor-pointer"
-              >
-                Resume Journey
-              </button>
+          <div className="flex flex-col items-start gap-4 w-full max-w-xs">
+            <button 
+              onClick={handleStart}
+              className="w-full bg-[var(--accent-primary)] text-[var(--text-inverse)] py-4 px-8 rounded-full hover:bg-[var(--accent-primary)]/90 transition-all shadow-md active:scale-95 flex items-center justify-center font-[family-name:var(--font-family-button)] text-[length:var(--font-size-button)] font-[number:var(--font-weight-button)] tracking-[var(--letter-spacing-button)] leading-[var(--line-height-button)] cursor-pointer"
+            >
+              Begin Your Journey
+            </button>
+
+            {hasSavedSession && (
+              <div className="w-full mt-2 bg-[var(--background-surface)] border border-[var(--border-color)] rounded-xl p-4 flex flex-col items-start gap-3 shadow-sm">
+                <span 
+                  className="text-[var(--text-secondary)] opacity-90 font-[family-name:var(--font-family-caption)] text-[length:var(--font-size-caption)] font-[number:var(--font-weight-caption)] w-full text-center"
+                >
+                  You have a journey in progress
+                </span>
+                <button 
+                  onClick={handleResume}
+                  className="w-full bg-transparent text-[var(--accent-primary)] py-2 px-6 rounded-full border border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--text-inverse)] transition-all active:scale-95 flex items-center justify-center font-[family-name:var(--font-family-button)] text-base font-[number:var(--font-weight-button)] tracking-[var(--letter-spacing-button)] cursor-pointer"
+                >
+                  Resume Journey
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right Column */}
+        <div className="md:col-span-7 flex flex-col justify-center py-8">
+          <div className="text-center text-[var(--text-secondary)] tracking-[0.1em] text-sm mb-6 uppercase font-[family-name:var(--font-family-caption)]">
+            PLATE INDEX · 60 SPECIMENS
+          </div>
+          
+          <div className="grid grid-cols-3 md:grid-cols-4 border-l border-t border-[var(--border-color)]">
+            {fruitsData.slice(0, 12).map((fruit, idx) => {
+              const displayNum = String(idx + 1).padStart(2, '0');
+              return (
+                <div key={fruit.id} className="relative aspect-square border-r border-b border-[var(--border-color)] flex flex-col items-center justify-center p-2 bg-transparent">
+                  <div className="absolute top-2 left-2 text-[10px] text-[var(--text-secondary)] font-[family-name:var(--font-family-caption)]">
+                    Pl. {displayNum}
+                  </div>
+                  <div className="text-[2.5rem] leading-none filter drop-shadow-sm mb-2 opacity-90 transition-transform duration-500 hover:scale-110">
+                    {fruit.emoji}
+                  </div>
+                  <div className="flex flex-col items-center text-center mt-auto">
+                    <span className="text-[10px] uppercase tracking-wider text-[var(--text-primary)] font-[family-name:var(--font-family-caption)] leading-tight">{fruit.name}</span>
+                    <span className="text-[11px] text-[var(--text-secondary)] font-[family-name:var(--font-family-body)] leading-tight">{fruit.nameZh}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 flex flex-col items-center">
+            <div className="text-[var(--text-primary)] font-[family-name:var(--font-family-caption)] tracking-widest text-sm mb-4">
+              I 选四 · II 对决 · III 本命
             </div>
-          )}
+            <div className="flex gap-4">
+              {['I', 'II', 'III', 'IV'].map((label) => (
+                <div key={label} className="w-10 h-10 rounded-full border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] font-[family-name:var(--font-family-caption)] text-xs bg-transparent">
+                  {label}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
