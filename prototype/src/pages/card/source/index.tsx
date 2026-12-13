@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Download, Share2, RotateCcw, Leaf, Sparkles, Compass, Award, Check, AlertCircle, Copy, X } from 'lucide-react';
+import { Download, Share2, RotateCcw, Leaf, Sparkles, Compass, Award, Check, AlertCircle, Copy, X, ExternalLink } from 'lucide-react';
 import { useSessionStore, UserPersonalResult } from '@/stores/sessionStore';
 import { fruitsData, fruitMap, PERSONALITY_DISCLAIMER_ZH, PERSONALITY_DISCLAIMER_EN, Fruit } from '@/stores/fruitsData';
 import { BotanicalFruitFrame } from '@/components';
@@ -16,6 +16,18 @@ export default function CardPage() {
   const [manualShareText, setManualShareText] = useState<string | null>(null);
   const [exportPreview, setExportPreview] = useState<{ dataUrl: string; filename: string; blob: Blob; file: File } | null>(null);
   const [previewNotice, setPreviewNotice] = useState('');
+  const isAiWorksHost =
+    typeof window !== 'undefined' && /(^|\.)aiworks\.site$/.test(window.location.hostname);
+  const isEmbedded = (() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.self !== window.top;
+    } catch {
+      return true;
+    }
+  })();
+  const aiWorksProjectUrl = 'https://www.zhihu.com/project/detail/241026';
+  const aiWorksStandaloneUrl = 'https://qcznmiau4jnz.aiworks.site';
   const [previewCopied, setPreviewCopied] = useState(false);
 
   // Retrieve user personal result or build fallback
@@ -344,7 +356,11 @@ export default function CardPage() {
           const file = new File([blob], filename, { type: 'image/png' });
           setExportPreview({ dataUrl, filename, blob, file });
           setPreviewCopied(false);
-          setPreviewNotice('长按图片保存，或右键选择“图片另存为”。');
+          setPreviewNotice(
+            isEmbedded
+              ? '当前在知乎项目页内，浏览器限制了复制/系统分享；请长按或右键保存，或到独立页使用复制/分享。'
+              : '长按图片保存，或右键选择“图片另存为”。'
+          );
           setStatus({ kind: 'info', message: '已打开图片预览：长按图片保存，或右键选择“图片另存为”。' });
         }
       } catch (err) {
@@ -364,7 +380,11 @@ export default function CardPage() {
     const part1 = `【我的本命水果 · ${fruit.name} ${fruit.nameZh}】\n${fruit.personalityTitleZh} · ${fruit.personalityTitleEn}\n“${fruit.personalityTaglineEn}”\n${result.matchRationaleZh}`;
 
     // PART 2: invitation
-    const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
+    const shareUrl = isAiWorksHost
+      ? aiWorksProjectUrl
+      : typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}`
+        : '';
     const part2 = `— — —\n想知道你的本命水果是哪一颗吗？\n来「果相图鉴」寻找你的本命水果${shareUrl ? `\n${shareUrl}` : ''}`;
 
     const shareText = `${part1}\n\n${part2}`;
@@ -803,22 +823,37 @@ export default function CardPage() {
                 </p>
               )}
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={copyPreviewImage}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-black text-xs font-[family-name:var(--font-family-button)]"
-                >
-                  {previewCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {previewCopied ? '已复制' : '复制图片'}
-                </button>
-                <button
-                  type="button"
-                  onClick={sharePreviewImage}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/50 text-white text-xs font-[family-name:var(--font-family-button)]"
-                >
-                  <Share2 className="w-3.5 h-3.5" />
-                  系统分享
-                </button>
+                {!isEmbedded && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={copyPreviewImage}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-black text-xs font-[family-name:var(--font-family-button)]"
+                    >
+                      {previewCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      {previewCopied ? '已复制' : '复制图片'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={sharePreviewImage}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/50 text-white text-xs font-[family-name:var(--font-family-button)]"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      系统分享
+                    </button>
+                  </>
+                )}
+                {isEmbedded && (
+                  <a
+                    href={aiWorksStandaloneUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-black text-xs font-[family-name:var(--font-family-button)]"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    在独立页复制/分享
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => setExportPreview(null)}
