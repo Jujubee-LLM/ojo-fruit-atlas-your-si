@@ -14,7 +14,8 @@ export default function CardPage() {
   const [exporting, setExporting] = useState(false);
   const [status, setStatus] = useState<{ kind: 'success' | 'error' | 'info'; message: string } | null>(null);
   const [manualShareText, setManualShareText] = useState<string | null>(null);
-  const [exportPreview, setExportPreview] = useState<{ dataUrl: string; filename: string } | null>(null);
+  const [exportPreview, setExportPreview] = useState<{ dataUrl: string; filename: string; blob: Blob; file: File } | null>(null);
+  const [previewNotice, setPreviewNotice] = useState('');
   const [previewCopied, setPreviewCopied] = useState(false);
 
   // Retrieve user personal result or build fallback
@@ -339,8 +340,11 @@ export default function CardPage() {
         } else if (outcome === 'shared') {
           setStatus({ kind: 'success', message: 'Save/share panel opened. • 已打开保存/分享面板' });
         } else {
-          setExportPreview({ dataUrl, filename });
+          const blob = await (await fetch(dataUrl)).blob();
+          const file = new File([blob], filename, { type: 'image/png' });
+          setExportPreview({ dataUrl, filename, blob, file });
           setPreviewCopied(false);
+          setPreviewNotice('长按图片保存，或右键选择“图片另存为”。');
           setStatus({ kind: 'info', message: '已打开图片预览：长按图片保存，或右键选择“图片另存为”。' });
         }
       } catch (err) {
@@ -389,34 +393,58 @@ export default function CardPage() {
 
   const copyPreviewImage = async () => {
     if (!exportPreview) return;
+    setPreviewNotice('');
     try {
-      const blob = await (await fetch(exportPreview.dataUrl)).blob();
       const ClipboardItemCtor = (window as any).ClipboardItem;
       if (!navigator.clipboard?.write || !ClipboardItemCtor) throw new Error('unsupported');
-      await navigator.clipboard.write([new ClipboardItemCtor({ 'image/png': blob })]);
+      // Blob 已在打开预览时准备好；这里立即调用，避免 await 丢失用户手势。
+      const item = new ClipboardItemCtor({ 'image/png': exportPreview.blob });
+      await navigator.clipboard.write([item]);
       setPreviewCopied(true);
       setTimeout(() => setPreviewCopied(false), 1800);
+      setPreviewNotice('图片已复制，可直接粘贴。');
       setStatus({ kind: 'success', message: 'Image copied. • 图片已复制，可直接粘贴。' });
     } catch {
-      setStatus({ kind: 'info', message: '当前浏览器不支持复制图片，请长按图片或右键另存为。' });
+      try {
+        const image = document.getElementById('export-preview-image') as HTMLImageElement | null;
+        if (image) {
+          const range = document.createRange();
+          range.selectNode(image);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          const copied = document.execCommand('copy');
+          selection?.removeAllRanges();
+          if (copied) {
+            setPreviewNotice('已尝试复制图片；如未生效，请长按/右键保存。');
+            return;
+          }
+        }
+      } catch {
+        // fall through
+      }
+      setPreviewNotice('当前环境不支持复制图片，请长按图片或右键“图片另存为”。');
     }
   };
 
   const sharePreviewImage = async () => {
     if (!exportPreview) return;
+    setPreviewNotice('');
     try {
-      const response = await fetch(exportPreview.dataUrl);
-      const blob = await response.blob();
-      const file = new File([blob], exportPreview.filename, { type: 'image/png' });
       const nav = navigator as any;
-      if (typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files: [file] })) {
-        await nav.share({ files: [file], title: '果相图鉴' });
-        return;
+      if (
+        typeof nav.share !== 'function' ||
+        typeof nav.canShare !== 'function' ||
+        !nav.canShare({ files: [exportPreview.file] })
+      ) {
+        throw new Error('unsupported');
       }
+      // 不再在点击后 fetch；File 已准备好，保留用户手势。
+      await nav.share({ files: [exportPreview.file], title: '果相图鉴' });
+      setPreviewNotice('已打开系统分享。');
     } catch {
-      // fall through
+      setPreviewNotice('当前环境不支持系统分享，请长按图片或右键“图片另存为”。');
     }
-    await copyPreviewImage();
   };
 
   const handleStartOver = () => {
@@ -760,6 +788,7 @@ export default function CardPage() {
           >
             <div className="w-full max-w-sm flex flex-col items-center gap-3">
               <img
+                id="export-preview-image"
                 src={exportPreview.dataUrl}
                 alt="果相图鉴结果海报"
                 className="max-h-[68vh] w-auto rounded-sm shadow-2xl bg-white"
@@ -768,6 +797,11 @@ export default function CardPage() {
               <p className="text-center text-xs leading-relaxed text-white/90 font-[family-name:var(--font-family-body)]">
                 长按图片保存到相册；桌面端右键选择“图片另存为”。
               </p>
+              {previewNotice && (
+                <p className="text-center text-[11px] leading-relaxed text-white/70 font-[family-name:var(--font-family-caption)]">
+                  {previewNotice}
+                </p>
+              )}
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
