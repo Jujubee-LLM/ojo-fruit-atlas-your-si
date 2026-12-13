@@ -1,0 +1,142 @@
+{
+  "source": "知乎",
+  "note": "草稿：在关键词口味印象之外，新增“知乎画像”补充。高数据水果（>=10）与低数据但含人格描述的水果都纳入；内容不相关的水果不添加。",
+  "portraits": {
+    "apple": {
+      "knowledgeCount": 41,
+      "basis": "personality",
+      "portrait": "喜欢苹果的人常被形容为温柔、顾家、务实，偏爱熟悉可靠、经得起时间的选择。"
+    },
+    "watermelon": {
+      "knowledgeCount": 71,
+      "basis": "personality",
+      "portrait": "喜欢西瓜的人多半随和爽朗、重情谊，追求简单直接的快乐，也愿意把清凉分享给身边的人。"
+    },
+    "banana": {
+      "knowledgeCount": 48,
+      "basis": "personality",
+      "portrait": "喜欢香蕉的人常被看作简单随和、讨厌麻烦，不争不抢，却把温柔和体贴藏在日常里。"
+    },
+    "pear": {
+      "knowledgeCount": 56,
+      "basis": "taste-memory",
+      "portrait": "喜欢梨的人偏爱清甜细腻、不张扬的味道，关于梨的记忆常和季节、家常与童年连在一起。"
+    },
+    "dragon_fruit": {
+      "knowledgeCount": 38,
+      "basis": "personality",
+      "portrait": "喜欢火龙果的人常显得外冷内热、细腻而直接，不追求浓烈，却偏爱清淡有层次的口感。"
+    },
+    "pomelo": {
+      "knowledgeCount": 37,
+      "basis": "taste-personality",
+      "portrait": "喜欢柚子的人务实、耐得住时间，偏爱清爽微苦回甘的层次，也看重方便与分享。"
+    },
+    "tangerine": {
+      "knowledgeCount": 34,
+      "basis": "personality",
+      "portrait": "喜欢柑橘的人常被认为善良、好相处、简单直接，像一颗好剥的橘子，愿意把甜分享给别人。"
+    },
+    "grape": {
+      "knowledgeCount": 31,
+      "basis": "taste-memory",
+      "portrait": "喜欢葡萄的人认真、直接，对喜欢的事物有长久的情感，愿意为一串好葡萄等待整个季节。"
+    },
+    "mangosteen": {
+      "knowledgeCount": 28,
+      "basis": "taste-personality",
+      "portrait": "喜欢山竹的人偏爱清甜多汁、带一点酸爽的层次，懂得用清爽平衡生活里的浓烈。"
+    },
+    "durian": {
+      "knowledgeCount": 28,
+      "basis": "personality",
+      "portrait": "喜欢榴莲的人常被形容为爱憎分明、外冷内热、有反差萌，不讨好所有人，却把柔软留给懂的人。"
+    },
+    "mango": {
+      "knowledgeCount": 27,
+      "basis": "taste-personality",
+      "portrait": "喜欢芒果的人偏爱浓郁、柔软、多汁的热带风味，对热烈明亮的事物有天然的亲近感。"
+    },
+    "lychee": {
+      "knowledgeCount": 25,
+      "basis": "taste-memory",
+      "portrait": "喜欢荔枝的人常带着夏天的记忆与地域情感，偏爱花香清甜和多汁的瞬间，愿意为一口鲜甜等待一年。"
+    },
+    "orange": {
+      "knowledgeCount": 22,
+      "basis": "personality",
+      "portrait": "喜欢甜橙的人常被认为善良、简单、好相处，偏爱清甜多汁、剥开就能分享的快乐。"
+    },
+    "kiwi": {
+      "knowledgeCount": 21,
+      "basis": "taste-personality",
+      "portrait": "喜欢猕猴桃的人偏爱酸爽与清甜交织的层次，愿意为一口好风味追根溯源，认真对待产地与季节。"
+    },
+    "peach": {
+      "knowledgeCount": 15,
+      "basis": "taste-personality",
+      "portrait": "喜欢水蜜桃的人偏爱柔软多汁、香甜细腻的口感，对触感和短暂的季节格外敏感。"
+    },
+    "strawberry": {
+      "knowledgeCount": 13,
+      "basis": "taste-personality",
+      "portrait": "喜欢草莓的人常被形容为直接、浪漫，偏爱酸甜交织的滋味，也愿意为短暂的季节心动。"
+    },
+    "pineapple": {
+      "knowledgeCount": 9,
+      "basis": "personality",
+      "portrait": "喜欢菠萝的人常被形容为热情、专注、有梦想，喜欢新鲜与变化，讨厌一成不变的生活。"
+    },
+    "cherry": {
+      "knowledgeCount": 8,
+      "basis": "personality",
+      "portrait": "喜欢樱桃的人常被认为头脑灵活、善于规划，外表热闹，内心却保留着自己的小世界。"
+    },
+    "lemon": {
+      "knowledgeCount": 7,
+      "basis": "personality",
+      "portrait": "喜欢柠檬的人情绪雷达很灵敏，心思细腻、共情力强，容易想多，却也真诚而敏锐。"
+    },
+    "cantaloupe": {
+      "knowledgeCount": 6,
+      "basis": "personality",
+      "portrait": "喜欢哈密瓜的人外表典雅内敛，内心却有远大理想，属于积极向上的类型。"
+    },
+    "grapefruit": {
+      "knowledgeCount": 2,
+      "basis": "personality",
+      "portrait": "喜欢西柚的人对健康与美有很高的要求，是理想主义的浪漫派，讨厌平凡，求知欲强。"
+    }
+  },
+  "optionalPortraits": {
+    "pomegranate": {
+      "knowledgeCount": 2,
+      "basis": "taste-memory",
+      "portrait": "喜欢石榴的人愿意为一口满足花时间，认真、有仪式感，讲究过程与心意。"
+    },
+    "raspberry": {
+      "knowledgeCount": 2,
+      "basis": "memory",
+      "portrait": "喜欢覆盆子的人常把味道留在童年的山坡上，念旧、重感情，珍惜记忆里的甜。"
+    }
+  },
+  "excluded": [
+    { "id": "persimmon", "knowledgeCount": 10, "reason": "内容多为玩梗/非人格，建议不加画像" },
+    { "id": "tomato", "knowledgeCount": 7, "reason": "内容为营养/完美水果讨论，无相关人格描述" },
+    { "id": "date", "knowledgeCount": 7, "reason": "内容为水果清单，无相关人格描述" },
+    { "id": "plum", "knowledgeCount": 6, "reason": "内容为口味/清单，无相关人格描述" },
+    { "id": "coconut", "knowledgeCount": 3, "reason": "仅出现在测试选项，无人格描述" },
+    { "id": "fig", "knowledgeCount": 3, "reason": "内容为口感/健康，无相关人格描述" },
+    { "id": "passion_fruit", "knowledgeCount": 3, "reason": "内容为口味/清单，无相关人格描述" },
+    { "id": "blueberry", "knowledgeCount": 3, "reason": "内容为应季清单/控糖，无相关人格描述" },
+    { "id": "loquat", "knowledgeCount": 3, "reason": "内容为清单/去火，无相关人格描述" },
+    { "id": "rambutan", "knowledgeCount": 2, "reason": "内容为清单，无相关人格描述" },
+    { "id": "blood_orange", "knowledgeCount": 2, "reason": "内容为品种描述，无相关人格描述" },
+    { "id": "guava", "knowledgeCount": 2, "reason": "内容为口感，无相关人格描述" },
+    { "id": "jackfruit", "knowledgeCount": 2, "reason": "内容为清单/控糖，无相关人格描述" },
+    { "id": "starfruit", "knowledgeCount": 2, "reason": "内容为口感，无相关人格描述" },
+    { "id": "apricot", "knowledgeCount": 2, "reason": "内容为水果史，无相关人格描述" },
+    { "id": "honeydew", "knowledgeCount": 1, "reason": "仅一条顺带提及，无相关人格描述" },
+    { "id": "avocado", "knowledgeCount": 1, "reason": "内容为控糖/营养，无相关人格描述" }
+  ]
+}

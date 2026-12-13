@@ -4,7 +4,6 @@
 node_modules/
 prototype/node_modules/
 
-prototype/dist/
 prototype/src/pages/*/dist/
 prototype/.rspack-cache/
 prototype/.temp-entries/

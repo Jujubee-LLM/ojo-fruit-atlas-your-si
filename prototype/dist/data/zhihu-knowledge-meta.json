@@ -1,0 +1,8 @@
+{
+ "source": "知乎",
+ "knowledgeTotal": 3123,
+ "answers": 2170,
+ "articles": 953,
+ "fruitsWithNotes": 60,
+ "generatedBy": "tools/build-zhihu-notes.py"
+}

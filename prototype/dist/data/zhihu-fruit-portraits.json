@@ -1,0 +1,306 @@
+{
+ "source": "知乎",
+ "note": "由知乎相关内容归纳的画像，作为关键词口味印象之外的补充；不替换原关键词模板。",
+ "portraits": {
+  "apple": {
+   "knowledgeCount": 41,
+   "basis": "personality",
+   "portrait": "喜欢苹果的人常被形容为温柔、顾家、务实，偏爱熟悉可靠、经得起时间的选择。"
+  },
+  "watermelon": {
+   "knowledgeCount": 71,
+   "basis": "personality",
+   "portrait": "喜欢西瓜的人多半随和爽朗、重情谊，追求简单直接的快乐，也愿意把清凉分享给身边的人。"
+  },
+  "banana": {
+   "knowledgeCount": 48,
+   "basis": "personality",
+   "portrait": "喜欢香蕉的人常被看作简单随和、讨厌麻烦，不争不抢，却把温柔和体贴藏在日常里。"
+  },
+  "pear": {
+   "knowledgeCount": 56,
+   "basis": "taste-memory",
+   "portrait": "喜欢梨的人偏爱清甜细腻、不张扬的味道，关于梨的记忆常和季节、家常与童年连在一起。"
+  },
+  "dragon_fruit": {
+   "knowledgeCount": 38,
+   "basis": "personality",
+   "portrait": "喜欢火龙果的人常显得外冷内热、细腻而直接，不追求浓烈，却偏爱清淡有层次的口感。"
+  },
+  "pomelo": {
+   "knowledgeCount": 37,
+   "basis": "taste-personality",
+   "portrait": "喜欢柚子的人务实、耐得住时间，偏爱清爽微苦回甘的层次，也看重方便与分享。"
+  },
+  "tangerine": {
+   "knowledgeCount": 34,
+   "basis": "personality",
+   "portrait": "喜欢柑橘的人常被认为善良、好相处、简单直接，像一颗好剥的橘子，愿意把甜分享给别人。"
+  },
+  "grape": {
+   "knowledgeCount": 31,
+   "basis": "taste-memory",
+   "portrait": "喜欢葡萄的人认真、直接，对喜欢的事物有长久的情感，愿意为一串好葡萄等待整个季节。"
+  },
+  "mangosteen": {
+   "knowledgeCount": 28,
+   "basis": "taste-personality",
+   "portrait": "喜欢山竹的人偏爱清甜多汁、带一点酸爽的层次，懂得用清爽平衡生活里的浓烈。"
+  },
+  "durian": {
+   "knowledgeCount": 28,
+   "basis": "personality",
+   "portrait": "喜欢榴莲的人常被形容为爱憎分明、外冷内热、有反差萌，不讨好所有人，却把柔软留给懂的人。"
+  },
+  "mango": {
+   "knowledgeCount": 27,
+   "basis": "taste-personality",
+   "portrait": "喜欢芒果的人偏爱浓郁、柔软、多汁的热带风味，对热烈明亮的事物有天然的亲近感。"
+  },
+  "lychee": {
+   "knowledgeCount": 25,
+   "basis": "taste-memory",
+   "portrait": "喜欢荔枝的人常带着夏天的记忆与地域情感，偏爱花香清甜和多汁的瞬间，愿意为一口鲜甜等待一年。"
+  },
+  "orange": {
+   "knowledgeCount": 22,
+   "basis": "personality",
+   "portrait": "喜欢甜橙的人常被认为善良、简单、好相处，偏爱清甜多汁、剥开就能分享的快乐。"
+  },
+  "kiwi": {
+   "knowledgeCount": 21,
+   "basis": "taste-personality",
+   "portrait": "喜欢猕猴桃的人偏爱酸爽与清甜交织的层次，愿意为一口好风味追根溯源，认真对待产地与季节。"
+  },
+  "peach": {
+   "knowledgeCount": 15,
+   "basis": "taste-personality",
+   "portrait": "喜欢水蜜桃的人偏爱柔软多汁、香甜细腻的口感，对触感和短暂的季节格外敏感。"
+  },
+  "strawberry": {
+   "knowledgeCount": 13,
+   "basis": "taste-personality",
+   "portrait": "喜欢草莓的人常被形容为直接、浪漫，偏爱酸甜交织的滋味，也愿意为短暂的季节心动。"
+  },
+  "pineapple": {
+   "knowledgeCount": 9,
+   "basis": "personality",
+   "portrait": "喜欢菠萝的人常被形容为热情、专注、有梦想，喜欢新鲜与变化，讨厌一成不变的生活。"
+  },
+  "cherry": {
+   "knowledgeCount": 8,
+   "basis": "personality",
+   "portrait": "喜欢樱桃的人常被认为头脑灵活、善于规划，外表热闹，内心却保留着自己的小世界。"
+  },
+  "lemon": {
+   "knowledgeCount": 7,
+   "basis": "personality",
+   "portrait": "喜欢柠檬的人情绪雷达很灵敏，心思细腻、共情力强，容易想多，却也真诚而敏锐。"
+  },
+  "cantaloupe": {
+   "knowledgeCount": 6,
+   "basis": "personality",
+   "portrait": "喜欢哈密瓜的人外表典雅内敛，内心却有远大理想，属于积极向上的类型。"
+  },
+  "grapefruit": {
+   "knowledgeCount": 2,
+   "basis": "personality",
+   "portrait": "喜欢西柚的人对健康与美有很高的要求，是理想主义的浪漫派，讨厌平凡，求知欲强。"
+  },
+  "pomegranate": {
+   "knowledgeCount": 2,
+   "basis": "taste-memory",
+   "portrait": "喜欢石榴的人愿意为一口满足花时间，认真、有仪式感，讲究过程与心意。"
+  },
+  "raspberry": {
+   "knowledgeCount": 2,
+   "basis": "memory",
+   "portrait": "喜欢覆盆子的人常把味道留在童年的山坡上，念旧、重感情，珍惜记忆里的甜。"
+  },
+  "avocado": {
+   "knowledgeCount": 27,
+   "basis": "personality",
+   "portrait": "喜欢牛油果的人常被形容为务实、低调、不甜腻，外表普通却很有内核，关键时刻靠得住。"
+  },
+  "coconut": {
+   "knowledgeCount": 34,
+   "basis": "personality",
+   "portrait": "喜欢椰子的人常被形容为温和、人畜无害，外表普通却内有清甜，像海岛旅行里的一颗椰子，给人踏实又放松的感觉。"
+  },
+  "blueberry": {
+   "knowledgeCount": 166,
+   "basis": "personality",
+   "portrait": "喜欢蓝莓的人常被认为有个性、不太随大流，初见有点距离感，熟悉后却能发现他们的细腻与可塑性。"
+  },
+  "passion_fruit": {
+   "knowledgeCount": 27,
+   "basis": "personality",
+   "portrait": "喜欢百香果的人常被形容为低调而有魅力，像它聚集多种果香一样，博览群书、慢慢沉淀自己的内涵。"
+  },
+  "nectarine": {
+   "knowledgeCount": 45,
+   "basis": "personality",
+   "portrait": "喜欢油桃的人常被形容为干脆利落、爽快直接，像“无毛一身轻”的猴哥，脆甜多汁不拖泥带水。"
+  },
+  "persimmon": {
+   "knowledgeCount": 0,
+   "basis": "personality",
+   "portrait": "像“软柿子”一样的人常被形容为温和、好说话、心软，但也需要学会保留自己的边界。"
+  },
+  "cranberry": {
+   "knowledgeCount": 0,
+   "basis": "personality",
+   "portrait": "喜欢蔓越莓的人常被形容为活泼开朗、自来熟，像一颗有社交能量的小浆果。"
+  },
+  "fig": {
+   "knowledgeCount": 0,
+   "basis": "personality",
+   "portrait": "喜欢无花果的人常被联想到成熟、乐观，懂得在转念之间看见事情好的一面。"
+  },
+  "quince": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢榅桲的人，往往偏爱酸甜、花香与硬实、紧实的口感。"
+  },
+  "loquat": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢枇杷的人，往往偏爱酸爽、清甜与细嫩、多汁的口感。"
+  },
+  "medlar": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢欧楂的人，往往偏爱清甜、酒香与柔软、软糯的口感。"
+  },
+  "crabapple": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢海棠果的人，往往偏爱酸甜、涩感与爽脆、硬实的口感。"
+  },
+  "papaya": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢木瓜的人，往往偏爱清淡、清甜与奶油般、柔软的口感。"
+  },
+  "guava": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢番石榴的人，往往偏爱清甜、麝香与沙沙感、柔软的口感。"
+  },
+  "jackfruit": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢菠萝蜜的人，往往偏爱清甜、热带果香与纤维感、有嚼劲的口感。"
+  },
+  "starfruit": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢杨桃的人，往往偏爱清爽、酸甜与脆爽、水润的口感。"
+  },
+  "rambutan": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢红毛丹的人，往往偏爱清甜、清淡与柔软、多汁的口感。"
+  },
+  "blackberry": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢黑莓的人，往往偏爱浓郁、泥土感与柔软、带籽感的口感。"
+  },
+  "gooseberry": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢鹅莓的人，往往偏爱酸甜、微酸与硬实、多汁的口感。"
+  },
+  "boysenberry": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢波森莓的人，往往偏爱清甜、酸爽与柔软、带籽感的口感。"
+  },
+  "mulberry": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢桑葚的人，往往偏爱清甜、清淡与柔软、多汁的口感。"
+  },
+  "elderberry": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢接骨木莓的人，往往偏爱泥土感、酸甜与Small、多汁的口感。"
+  },
+  "lingonberry": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢越橘的人，往往偏爱酸甜、锐利与硬实、多汁的口感。"
+  },
+  "lime": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢青柠的人，往往偏爱微酸、微苦与多汁、硬实的口感。"
+  },
+  "clementine": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢小蜜柑的人，往往偏爱蜜甜、清淡与多汁、细嫩的口感。"
+  },
+  "blood_orange": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢血橙的人，往往偏爱莓果香、柑橘香与多汁、果肉感的口感。"
+  },
+  "yuzu": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢日本香柚的人，往往偏爱酸甜、香气足与多汁、硬实的口感。"
+  },
+  "kumquat": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢金桔的人，往往偏爱微酸、清甜与有嚼劲、多汁的口感。"
+  },
+  "plum": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢李子的人，往往偏爱清甜、酸甜与柔软、多汁的口感。"
+  },
+  "apricot": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢杏的人，往往偏爱清淡、清甜与柔软、丝绒感的口感。"
+  },
+  "date": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢椰枣的人，往往偏爱蜜甜、浓郁与有嚼劲、黏糯的口感。"
+  },
+  "olive": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢橄榄的人，往往偏爱咸鲜、微苦与硬实、油润的口感。"
+  },
+  "pluot": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢杏李的人，往往偏爱清甜、层次丰富与硬实、多汁的口感。"
+  },
+  "honeydew": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢白兰瓜的人，往往偏爱清淡、清甜与顺滑、硬实的口感。"
+  },
+  "canary_melon": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢金丝甜瓜的人，往往偏爱清甜、酸爽与硬实、多汁的口感。"
+  },
+  "galia_melon": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢加利亚甜瓜的人，往往偏爱清甜、香气足与柔软、多汁的口感。"
+  },
+  "tomato": {
+   "knowledgeCount": 0,
+   "basis": "taste",
+   "portrait": "喜欢番茄的人，往往偏爱咸鲜、酸爽与柔软、多汁的口感。"
+  }
+ }
+}
