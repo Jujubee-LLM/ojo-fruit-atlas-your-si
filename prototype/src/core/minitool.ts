@@ -231,9 +231,29 @@ export const canSaveImageToAlbum = (): boolean => {
   return Boolean(miniTool && typeof miniTool.saveImageToPhotosAlbum === 'function');
 };
 
-export type ExportOutcome = 'album' | 'downloaded' | 'manual';
+export type ExportOutcome = 'album' | 'downloaded' | 'shared' | 'manual';
 
-// 小工具：保存到相册；网页：走浏览器下载。
+const isEmbedded = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+};
+
+const isAiWorksHost = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  return /(^|\.)aiworks\.site$/.test(window.location.hostname);
+};
+
+const dataUrlToFile = async (dataUrl: string, filename: string): Promise<File> => {
+  const response = await fetch(dataUrl);
+  const blob = await response.blob();
+  return new File([blob], filename, { type: blob.type || 'image/png' });
+};
+
+// 小工具：保存到相册；AI Works/iframe：优先系统保存/分享，失败则返回 manual 由页面展示可长按保存的预览；普通网页：浏览器下载。
 export const exportImage = async (dataUrl: string, filename: string): Promise<ExportOutcome> => {
   const miniTool = getMiniTool();
   if (miniTool) {
@@ -251,17 +271,53 @@ export const exportImage = async (dataUrl: string, filename: string): Promise<Ex
     return 'manual';
   }
 
-  try {
-    const link = document.createElement('a');
-    link.href = dataUrl;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    return 'downloaded';
-  } catch {
-    return 'manual';
+  const nav = typeof navigator !== 'undefined' ? (navigator as any) : null;
+  const embedded = isEmbedded() || isAiWorksHost();
+
+  if (embedded) {
+    try {
+      const file = await dataUrlToFile(dataUrl, filename);
+      if (nav && typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files: [file] })) {
+        await nav.share({ files: [file], title: '果相图鉴' });
+        return 'shared';
+      }
+    } catch {
+      // 用户取消或环境不支持，继续尝试原生保存。
+    }
+
+    try {
+      const picker = (window as any).showSaveFilePicker;
+      if (typeof picker === 'function') {
+        const handle = await picker({
+          suggestedName: filename,
+          types: [{ description: 'PNG 图片', accept: { 'image/png': ['.png'] } }],
+        });
+        const writable = await handle.createWritable();
+        const blob = await (await fetch(dataUrl)).blob();
+        await writable.write(blob);
+        await writable.close();
+        return 'downloaded';
+      }
+    } catch {
+      // File System Access API 在 iframe 中可能被限制，交给页面预览兜底。
+    }
   }
+
+  if (!embedded) {
+    try {
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return 'downloaded';
+    } catch {
+      // fall through
+    }
+  }
+
+  return 'manual';
 };
 
 // 兼容旧调用

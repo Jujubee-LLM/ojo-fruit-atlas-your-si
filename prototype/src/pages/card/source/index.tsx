@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Download, Share2, RotateCcw, Leaf, Sparkles, Compass, Award, Check, AlertCircle } from 'lucide-react';
+import { Download, Share2, RotateCcw, Leaf, Sparkles, Compass, Award, Check, AlertCircle, Copy, X } from 'lucide-react';
 import { useSessionStore, UserPersonalResult } from '@/stores/sessionStore';
 import { fruitsData, fruitMap, PERSONALITY_DISCLAIMER_ZH, PERSONALITY_DISCLAIMER_EN, Fruit } from '@/stores/fruitsData';
 import { BotanicalFruitFrame } from '@/components';
@@ -14,6 +14,8 @@ export default function CardPage() {
   const [exporting, setExporting] = useState(false);
   const [status, setStatus] = useState<{ kind: 'success' | 'error' | 'info'; message: string } | null>(null);
   const [manualShareText, setManualShareText] = useState<string | null>(null);
+  const [exportPreview, setExportPreview] = useState<{ dataUrl: string; filename: string } | null>(null);
+  const [previewCopied, setPreviewCopied] = useState(false);
 
   // Retrieve user personal result or build fallback
   const result: UserPersonalResult = useMemo(() => {
@@ -326,7 +328,7 @@ export default function CardPage() {
         ctx.fillText(PERSONALITY_DISCLAIMER_EN, canvas.width / 2, canvas.height - 58);
         ctx.globalAlpha = 1.0;
 
-        // 小工具：保存到相册；网页：浏览器下载。
+        // 小工具：保存到相册；AI Works/iframe：系统保存/分享或应用内预览；普通网页：浏览器下载。
         const dataUrl = canvas.toDataURL('image/png');
         const filename = `fruit-atlas-${fruit.name.toLowerCase().replace(/\s+/g, '-')}-card.png`;
         const outcome = await exportImage(dataUrl, filename);
@@ -334,8 +336,12 @@ export default function CardPage() {
           setStatus({ kind: 'success', message: 'Saved to album. • 海报已保存到相册' });
         } else if (outcome === 'downloaded') {
           setStatus({ kind: 'success', message: 'Monograph PNG downloaded. • 海报已下载' });
+        } else if (outcome === 'shared') {
+          setStatus({ kind: 'success', message: 'Save/share panel opened. • 已打开保存/分享面板' });
         } else {
-          setStatus({ kind: 'info', message: '当前环境不支持直接保存，请在小红书 App 内重试。' });
+          setExportPreview({ dataUrl, filename });
+          setPreviewCopied(false);
+          setStatus({ kind: 'info', message: '已打开图片预览：长按图片保存，或右键选择“图片另存为”。' });
         }
       } catch (err) {
         console.error('Failed to export canvas:', err);
@@ -354,13 +360,15 @@ export default function CardPage() {
     const part1 = `【我的本命水果 · ${fruit.name} ${fruit.nameZh}】\n${fruit.personalityTitleZh} · ${fruit.personalityTitleEn}\n“${fruit.personalityTaglineEn}”\n${result.matchRationaleZh}`;
 
     // PART 2: invitation
-    const part2 = `— — —\n想知道你的本命水果是哪一颗吗？\n来小红书小工具 FRUIT ATLAS 寻找你的本命水果`;
+    const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
+    const part2 = `— — —\n想知道你的本命水果是哪一颗吗？\n来「果相图鉴」寻找你的本命水果${shareUrl ? `\n${shareUrl}` : ''}`;
 
     const shareText = `${part1}\n\n${part2}`;
 
     const outcome = await shareResult({
       title: `我的本命水果是 ${fruit.name}（${fruit.nameZh}）· 果相图鉴`,
       text: shareText,
+      url: shareUrl || undefined,
     });
     if (outcome === 'shared') {
       setStatus({ kind: 'success', message: 'Share panel opened. • 已拉起分享面板' });
@@ -377,6 +385,38 @@ export default function CardPage() {
       kind: 'info',
       message: '当前环境不支持一键分享，请长按选择并复制下方文本。',
     });
+  };
+
+  const copyPreviewImage = async () => {
+    if (!exportPreview) return;
+    try {
+      const blob = await (await fetch(exportPreview.dataUrl)).blob();
+      const ClipboardItemCtor = (window as any).ClipboardItem;
+      if (!navigator.clipboard?.write || !ClipboardItemCtor) throw new Error('unsupported');
+      await navigator.clipboard.write([new ClipboardItemCtor({ 'image/png': blob })]);
+      setPreviewCopied(true);
+      setTimeout(() => setPreviewCopied(false), 1800);
+      setStatus({ kind: 'success', message: 'Image copied. • 图片已复制，可直接粘贴。' });
+    } catch {
+      setStatus({ kind: 'info', message: '当前浏览器不支持复制图片，请长按图片或右键另存为。' });
+    }
+  };
+
+  const sharePreviewImage = async () => {
+    if (!exportPreview) return;
+    try {
+      const response = await fetch(exportPreview.dataUrl);
+      const blob = await response.blob();
+      const file = new File([blob], exportPreview.filename, { type: 'image/png' });
+      const nav = navigator as any;
+      if (typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files: [file] })) {
+        await nav.share({ files: [file], title: '果相图鉴' });
+        return;
+      }
+    } catch {
+      // fall through
+    }
+    await copyPreviewImage();
   };
 
   const handleStartOver = () => {
@@ -710,6 +750,53 @@ export default function CardPage() {
             </div>
           )}
         </div>
+
+        {exportPreview && (
+          <div
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="保存结果图片"
+          >
+            <div className="w-full max-w-sm flex flex-col items-center gap-3">
+              <img
+                src={exportPreview.dataUrl}
+                alt="果相图鉴结果海报"
+                className="max-h-[68vh] w-auto rounded-sm shadow-2xl bg-white"
+                draggable
+              />
+              <p className="text-center text-xs leading-relaxed text-white/90 font-[family-name:var(--font-family-body)]">
+                长按图片保存到相册；桌面端右键选择“图片另存为”。
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={copyPreviewImage}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white text-black text-xs font-[family-name:var(--font-family-button)]"
+                >
+                  {previewCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {previewCopied ? '已复制' : '复制图片'}
+                </button>
+                <button
+                  type="button"
+                  onClick={sharePreviewImage}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/50 text-white text-xs font-[family-name:var(--font-family-button)]"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  系统分享
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExportPreview(null)}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/30 text-white/80 text-xs font-[family-name:var(--font-family-button)]"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  关闭
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
       </div>
     </div>
