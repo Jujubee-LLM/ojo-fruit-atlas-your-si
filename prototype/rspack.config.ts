@@ -218,26 +218,34 @@ if (__sharedKitExportNames.length === 0) {
   return { shared: wrapperPath };
 };
 
-// ── Standard SPA entry (single-page build) ──
-const spaEntryPath = path.resolve(__dirname, 'src/index.tsx');
-if (!isSharedBundleBuild && !fs.existsSync(spaEntryPath)) {
-  throw new Error(`SPA entry not found: ${spaEntryPath}`);
+// ── Page-level entries (OJO page-scoped build) ──
+const pagesDir = path.resolve(__dirname, 'src/pages');
+const pageEntries: Record<string, string> = {};
+if (fs.existsSync(pagesDir)) {
+  for (const dir of fs.readdirSync(pagesDir)) {
+    const entryFile = path.resolve(pagesDir, dir, 'entry.page.tsx');
+    if (fs.existsSync(entryFile)) {
+      pageEntries[dir] = entryFile;
+    }
+  }
 }
-const entry = isSharedBundleBuild
-  ? buildSharedKitEntry()
-  : { index: spaEntryPath };
+if (!isSharedBundleBuild && Object.keys(pageEntries).length === 0) {
+  throw new Error(`No page entries found under: ${pagesDir}`);
+}
+const entry = isSharedBundleBuild ? buildSharedKitEntry() : pageEntries;
 
 const spaHtmlPlugin = isSharedBundleBuild
   ? []
-  : [
-      new rspack.HtmlRspackPlugin({
-        template: path.resolve(__dirname, 'index.html'),
-        filename: 'index.html',
-        chunks: ['index'],
-        inject: 'body',
-        minify: !isDev,
-      }),
-    ];
+  : Object.keys(pageEntries).map(
+      (page) =>
+        new rspack.HtmlRspackPlugin({
+          template: path.resolve(__dirname, 'index.html'),
+          filename: `${page}.html`,
+          chunks: [page],
+          inject: 'body',
+          minify: !isDev,
+        })
+    );
 
 class InlineAssetsPlugin {
   // @ts-ignore - Compiler type compatibility issue in rspack definitions.
